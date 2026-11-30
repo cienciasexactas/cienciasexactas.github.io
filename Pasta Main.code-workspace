@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"name": "Site-Home",
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.root": "/www"
+	}
+}
