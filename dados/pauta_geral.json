@@ -9055,7 +9055,7 @@
       "exame": "4.75",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Reprovado (8)",
+      "situacao": "Reprovado (5)",
       "_valorNota": 8
     },
     {
@@ -9074,7 +9074,7 @@
       "exame": "5",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Reprovado (8)",
+      "situacao": "Reprovado (5)",
       "_valorNota": 8
     },
     {
@@ -9093,7 +9093,7 @@
       "exame": "5",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Reprovado (8)",
+      "situacao": "Reprovado (5)",
       "_valorNota": 8
     },
     {
@@ -10510,9 +10510,9 @@
       "estatuto": "Repetente",
       "curso": "enfermagem-b",
       "ano": "2026-2027",
-      "presenca": "",
-      "trabInd": "",
-      "trabGrp": "",
+      "presenca": 0,
+      "trabInd": null,
+      "trabGrp": null,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -10547,6 +10547,25 @@
         "grp_Trabalho IV": "",
         "grp_Trabalho V": ""
       },
+      "dataCriacao": 1796256000000,
+      "situacao": "Exame (0)"
+    },
+    {
+      "id": "ENF3060",
+      "senha": "N0E6",
+      "nome": "Izamaura Lima Correia",
+      "cadeira": "Bioestatística",
+      "estatuto": "Novo",
+      "curso": "enfermagem-b",
+      "ano": "2025-2026",
+      "presenca": "",
+      "trabInd": "",
+      "trabGrp": "",
+      "teste1": "",
+      "teste2": "",
+      "exame": "",
+      "notaProf": "",
+      "subNotas": {},
       "dataCriacao": 1796256000000,
       "situacao": "Pendente"
     }
@@ -10874,6 +10893,11 @@
       "Trabalhos de Grupo": []
     },
     "gestao-iscgvsm_2025-2026_estatística_i": {
+      "Presenças": [],
+      "Trabalhos Individuais": [],
+      "Trabalhos de Grupo": []
+    },
+    "enfermagem-b_2025-2026_bioestatística": {
       "Presenças": [],
       "Trabalhos Individuais": [],
       "Trabalhos de Grupo": []
