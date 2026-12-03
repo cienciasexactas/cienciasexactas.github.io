@@ -9035,7 +9035,9 @@
       "teste2": "4.5",
       "exame": "7.5",
       "notaProf": "",
-      "subNotas": {},
+      "subNotas": {
+        "grp_Trabalho I": "9"
+      },
       "situacao": "Reprovado (8)",
       "_valorNota": 8
     },
@@ -9054,7 +9056,9 @@
       "teste2": "9",
       "exame": "4.75",
       "notaProf": "",
-      "subNotas": {},
+      "subNotas": {
+        "grp_Trabalho I": "9"
+      },
       "situacao": "Reprovado (5)",
       "_valorNota": 8
     },
@@ -9073,7 +9077,9 @@
       "teste2": "0",
       "exame": "5",
       "notaProf": "",
-      "subNotas": {},
+      "subNotas": {
+        "grp_Trabalho I": "7"
+      },
       "situacao": "Reprovado (5)",
       "_valorNota": 8
     },
@@ -9092,7 +9098,9 @@
       "teste2": "4",
       "exame": "5",
       "notaProf": "",
-      "subNotas": {},
+      "subNotas": {
+        "grp_Trabalho I": "8"
+      },
       "situacao": "Reprovado (5)",
       "_valorNota": 8
     },
@@ -10565,7 +10573,9 @@
       "teste2": "7",
       "exame": "7.5",
       "notaProf": "",
-      "subNotas": {},
+      "subNotas": {
+        "grp_Trabalho I": "11.5"
+      },
       "dataCriacao": 1796256000000,
       "situacao": "Reprovado (8)"
     }
