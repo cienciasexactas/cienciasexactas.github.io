@@ -10510,7 +10510,7 @@
       "estatuto": "Repetente",
       "curso": "enfermagem-b",
       "ano": "2026-2027",
-      "presenca": 4.44,
+      "presenca": 6,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -10548,7 +10548,7 @@
         "grp_Trabalho V": ""
       },
       "dataCriacao": 1796256000000,
-      "situacao": "Exame (0)"
+      "situacao": "Exame (1)"
     },
     {
       "id": "ENF3060",
@@ -10561,7 +10561,7 @@
       "presenca": "",
       "trabInd": null,
       "trabGrp": null,
-      "teste1": "",
+      "teste1": "3",
       "teste2": "",
       "exame": "",
       "notaProf": "",
