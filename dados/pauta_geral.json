@@ -10698,7 +10698,7 @@
       "ano": "2026-2027",
       "presenca": 0,
       "trabInd": null,
-      "trabGrp": 7.3,
+      "trabGrp": 8.55,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -10713,7 +10713,7 @@
         "pres_23/11/2026": "F",
         "pres_26/11/2026": "F",
         "pres_30/11/2026": "F",
-        "pres_03/12/2026": "",
+        "pres_03/12/2026": "P",
         "pres_10/12/2026": "",
         "pres_14/12/2026": "",
         "pres_17/12/2026": "",
@@ -10733,7 +10733,7 @@
         "grp_Trabalho V": ""
       },
       "dataCriacao": 1796256000000,
-      "situacao": "Exame (4)"
+      "situacao": "Exame (5)"
     }
   ],
   "planilhasColunasPorCadeira": {
