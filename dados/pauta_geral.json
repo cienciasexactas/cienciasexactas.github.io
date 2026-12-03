@@ -9208,7 +9208,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (8)"
+      "situacao": "Aprovado(a) (12)"
     },
     {
       "id": "GES2SAUD002",
@@ -9262,7 +9262,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (7)"
+      "situacao": "Aprovado(a) (10)"
     },
     {
       "id": "GES2SAUD005",
@@ -9283,24 +9283,6 @@
       "situacao": "Reprovado (5)"
     },
     {
-      "id": "GES2SAUD006",
-      "senha": "8AE7",
-      "nome": "Luny Sousa Lopes",
-      "cadeira": "Estatística I",
-      "estatuto": "Novo",
-      "curso": "gestao-iscgvsm",
-      "ano": "2025-2026",
-      "presenca": "",
-      "trabInd": null,
-      "trabGrp": null,
-      "teste1": "",
-      "teste2": "",
-      "exame": "",
-      "notaProf": "",
-      "subNotas": {},
-      "situacao": "Pendente"
-    },
-    {
       "id": "GES2SAUD007",
       "senha": "S02D",
       "nome": "Patricia de Sousa",
@@ -9316,7 +9298,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (5)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "GES2SAUD008",
@@ -9388,7 +9370,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (4)"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD012",
@@ -9406,7 +9388,7 @@
       "exame": "0.5",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Reprovado (3)"
+      "situacao": "Reprovado (4)"
     },
     {
       "id": "GES2SAUD013",
@@ -9424,7 +9406,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (6)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "GES2SAUD014",
@@ -9442,7 +9424,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (4)"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD015",
@@ -9532,7 +9514,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (5)",
+      "situacao": "Exame (8)",
       "_valorNota": 5
     },
     {
@@ -9551,7 +9533,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (4)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD021",
@@ -9569,7 +9551,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (5)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "GES2SAUD022",
@@ -9623,7 +9605,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (4)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD026",
@@ -9641,7 +9623,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (5)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD027",
@@ -9659,7 +9641,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (3)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD029",
