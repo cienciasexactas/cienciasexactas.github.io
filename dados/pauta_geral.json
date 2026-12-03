@@ -9202,15 +9202,15 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11.5,
       "teste1": "12",
       "teste2": "18.25",
       "exame": "",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11.5"
       },
-      "situacao": "Aprovado(a) (12)"
+      "situacao": "Aprovado(a) (14)"
     },
     {
       "id": "GES2SAUD002",
@@ -9222,11 +9222,11 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11,
       "teste1": "3",
       "teste2": "8.5",
       "exame": "8.75",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11"
       },
@@ -9242,7 +9242,7 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 12,
       "teste1": "8.5",
       "teste2": "4",
       "exame": "7.5",
@@ -9262,15 +9262,15 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11,
       "teste1": "9",
       "teste2": "17",
       "exame": "",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11"
       },
-      "situacao": "Aprovado(a) (10)"
+      "situacao": "Aprovado(a) (13)"
     },
     {
       "id": "GES2SAUD005",
@@ -9282,7 +9282,7 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11.5,
       "teste1": "5.25",
       "teste2": "4",
       "exame": "5",
@@ -9290,7 +9290,7 @@
       "subNotas": {
         "grp_Trabalho I": "11.5"
       },
-      "situacao": "Reprovado (5)"
+      "situacao": "Reprovado (6)"
     },
     {
       "id": "GES2SAUD007",
@@ -9302,15 +9302,15 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11.5,
       "teste1": "4.75",
       "teste2": "14.5",
       "exame": "",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11.5"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Aprovado(a) (10)"
     },
     {
       "id": "GES2SAUD008",
@@ -9322,11 +9322,11 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 12,
       "teste1": "1.75",
       "teste2": "8",
       "exame": "8.5",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "12"
       },
@@ -9342,11 +9342,11 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11,
       "teste1": "4",
       "teste2": "5.5",
       "exame": "8.75",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11"
       },
@@ -9362,7 +9362,7 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11,
       "teste1": "3.5",
       "teste2": "8.5",
       "exame": "7.75",
@@ -9382,15 +9382,15 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 12,
       "teste1": "4",
       "teste2": "11.5",
       "exame": "",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "12"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "GES2SAUD012",
@@ -9402,7 +9402,7 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 12,
       "teste1": "8",
       "teste2": "3",
       "exame": "0.5",
@@ -9410,7 +9410,7 @@
       "subNotas": {
         "grp_Trabalho I": "12"
       },
-      "situacao": "Reprovado (4)"
+      "situacao": "Reprovado (7)"
     },
     {
       "id": "GES2SAUD013",
@@ -9422,15 +9422,15 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11,
       "teste1": "8.5",
       "teste2": "14.6",
       "exame": "",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11"
       },
-      "situacao": "Exame (9)"
+      "situacao": "Aprovado(a) (11)"
     },
     {
       "id": "GES2SAUD014",
@@ -9442,15 +9442,15 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11.5,
       "teste1": "5.5",
       "teste2": "10",
       "exame": "",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11.5"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "GES2SAUD015",
@@ -9462,7 +9462,7 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 12,
       "teste1": "0.5",
       "teste2": "5",
       "exame": "6",
@@ -9482,7 +9482,7 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 12,
       "teste1": "0",
       "teste2": "8",
       "exame": "3.5",
@@ -9490,7 +9490,7 @@
       "subNotas": {
         "grp_Trabalho I": "12"
       },
-      "situacao": "Reprovado (4)"
+      "situacao": "Reprovado (6)"
     },
     {
       "id": "GES2SAUD017",
@@ -9502,11 +9502,11 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11.5,
       "teste1": "2.5",
       "teste2": "5",
       "exame": "9",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11.5"
       },
@@ -9522,11 +9522,11 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11,
       "teste1": "2.25",
       "teste2": "7.5",
       "exame": "8.5",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11"
       },
@@ -9542,7 +9542,7 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11.5,
       "teste1": "10",
       "teste2": "10",
       "exame": "",
@@ -9550,7 +9550,7 @@
       "subNotas": {
         "grp_Trabalho I": "11.5"
       },
-      "situacao": "Exame (8)",
+      "situacao": "Aprovado(a) (10)",
       "_valorNota": 5
     },
     {
@@ -9563,15 +9563,15 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11.5,
       "teste1": "8",
       "teste2": "9",
       "exame": "",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11.5"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "GES2SAUD021",
@@ -9583,7 +9583,7 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11,
       "teste1": "9.5",
       "teste2": "10",
       "exame": "",
@@ -9591,7 +9591,7 @@
       "subNotas": {
         "grp_Trabalho I": "11"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Aprovado(a) (10)"
     },
     {
       "id": "GES2SAUD022",
@@ -9603,11 +9603,11 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11,
       "teste1": "0",
       "teste2": "4",
       "exame": "8.75",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11"
       },
@@ -9623,7 +9623,7 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11.5,
       "teste1": "5.5",
       "teste2": "3.5",
       "exame": "6.75",
@@ -9643,15 +9643,15 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11,
       "teste1": "8.5",
       "teste2": "8.5",
       "exame": "",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "GES2SAUD026",
@@ -9663,15 +9663,15 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11,
       "teste1": "4.5",
       "teste2": "14",
       "exame": "",
-      "notaProf": "",
+      "notaProf": "1",
       "subNotas": {
         "grp_Trabalho I": "11"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Aprovado(a) (10)"
     },
     {
       "id": "GES2SAUD027",
@@ -9683,15 +9683,15 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11.5,
       "teste1": "4",
       "teste2": "9.5",
       "exame": "",
-      "notaProf": "",
+      "notaProf": "2",
       "subNotas": {
         "grp_Trabalho I": "11.5"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "GES2SAUD029",
@@ -9703,7 +9703,7 @@
       "ano": "2025-2026",
       "presenca": "",
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 11,
       "teste1": "4.5",
       "teste2": "5.5",
       "exame": "7",
