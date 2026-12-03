@@ -10567,7 +10567,7 @@
       "notaProf": "",
       "subNotas": {},
       "dataCriacao": 1796256000000,
-      "situacao": "Exame (3)"
+      "situacao": "Reprovado (8)"
     }
   ],
   "planilhasColunasPorCadeira": {
@@ -10900,7 +10900,9 @@
     "enfermagem-b_2025-2026_bioestatística": {
       "Presenças": [],
       "Trabalhos Individuais": [],
-      "Trabalhos de Grupo": []
+      "Trabalhos de Grupo": [
+        "Trabalho I"
+      ]
     }
   },
   "percentagens": {
