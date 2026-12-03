@@ -95,7 +95,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 6.3,
+      "trabInd": 8.6,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -126,7 +126,7 @@
         "indiv_Trabalho II": "7.2",
         "indiv_Trabalho III": "13.2"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "ENF3004",
@@ -137,7 +137,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 17.78,
-      "trabInd": 12.6,
+      "trabInd": 13.47,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -179,7 +179,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 18.89,
-      "trabInd": 13.1,
+      "trabInd": 13.85,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -221,7 +221,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 17.78,
-      "trabInd": 6.7,
+      "trabInd": 4.47,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -252,7 +252,7 @@
         "indiv_Trabalho II": "0",
         "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (3)"
     },
     {
       "id": "ENF3007",
@@ -263,7 +263,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 8.88,
+      "trabInd": 5.92,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -294,7 +294,7 @@
         "indiv_Trabalho II": "0",
         "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "ENF3008",
@@ -305,7 +305,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 12.2,
+      "trabInd": 13,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -347,7 +347,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 14.1,
+      "trabInd": 14.37,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -389,7 +389,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 18.89,
-      "trabInd": 11.6,
+      "trabInd": 11.8,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -473,7 +473,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 14.9,
+      "trabInd": 15.35,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -504,7 +504,7 @@
         "indiv_Trabalho II": "13.2",
         "indiv_Trabalho III": "16.25"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "ENF3013",
@@ -515,7 +515,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 18.89,
-      "trabInd": 13.13,
+      "trabInd": 8.75,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -546,7 +546,7 @@
         "indiv_Trabalho II": "10.5",
         "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "ENF3014",
@@ -557,7 +557,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 13.9,
+      "trabInd": 14.82,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -599,7 +599,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 12.3,
+      "trabInd": 12.07,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -641,7 +641,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 12.15,
+      "trabInd": 12.37,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -683,7 +683,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 15.2,
+      "trabInd": 15.6,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -725,7 +725,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 13.4,
+      "trabInd": 13.7,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -809,7 +809,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 13.38,
+      "trabInd": 14.33,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -851,7 +851,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 13,
+      "trabInd": 13.93,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -895,7 +895,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 11,
+      "trabInd": 11.13,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -937,7 +937,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 15.95,
+      "trabInd": 15.9,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -979,7 +979,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 9.75,
+      "trabInd": 9.77,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1021,7 +1021,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 13.8,
+      "trabInd": 14.5,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1063,7 +1063,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 13.4,
+      "trabInd": 14.07,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1105,7 +1105,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 12.1,
+      "trabInd": 12.9,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1173,7 +1173,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "12.6"
       },
       "situacao": "Exame (2)"
     },
@@ -1212,7 +1213,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "12.2"
       },
       "situacao": "Exame (2)"
     },
@@ -1251,7 +1253,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1290,7 +1293,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1329,7 +1333,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1368,7 +1373,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1407,7 +1413,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1446,7 +1453,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "12.4"
       },
       "situacao": "Exame (2)"
     },
@@ -1485,7 +1493,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "10.6"
       },
       "situacao": "Exame (2)"
     },
@@ -1524,7 +1533,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1563,7 +1573,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "9.4"
       },
       "situacao": "Exame (2)"
     },
@@ -1602,7 +1613,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1641,7 +1653,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "12.4"
       },
       "situacao": "Exame (2)"
     },
@@ -1680,7 +1693,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "12.8"
       },
       "situacao": "Exame (2)"
     },
@@ -1719,7 +1733,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "4.6"
       },
       "situacao": "Exame (2)"
     },
@@ -1758,7 +1773,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "9.8"
       },
       "situacao": "Exame (2)"
     },
@@ -1797,7 +1813,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "9.2"
       },
       "situacao": "Exame (2)"
     },
@@ -1836,7 +1853,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "11.6"
       },
       "situacao": "Exame (2)"
     },
@@ -1875,7 +1893,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "3.8"
       },
       "situacao": "Exame (2)"
     },
@@ -1914,7 +1933,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "11.8"
       },
       "situacao": "Exame (2)"
     },
@@ -1953,7 +1973,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1992,7 +2013,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "12.8"
       },
       "situacao": "Exame (2)"
     },
@@ -2031,7 +2053,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "12.4"
       },
       "situacao": "Exame (2)"
     },
@@ -2070,7 +2093,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "14.4"
       },
       "situacao": "Exame (2)"
     },
@@ -2109,7 +2133,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "5.20"
       },
       "situacao": "Exame (2)"
     },
@@ -2148,7 +2173,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "9.4"
       },
       "situacao": "Exame (2)"
     },
@@ -2187,7 +2213,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -2226,7 +2253,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -2265,7 +2293,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "12.8"
       },
       "situacao": "Exame (2)"
     },
@@ -2304,7 +2333,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -2343,7 +2373,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -2382,7 +2413,8 @@
         "pres_11/01/2027": "P",
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P"
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -10733,7 +10765,7 @@
         "pres_07/01/2027": "",
         "pres_11/01/2027": "",
         "pres_14/01/2027": "",
-        "indiv_Trabalho I": "",
+        "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "",
         "indiv_Trabalho III": "",
         "indiv_Trabalho IV": "",
