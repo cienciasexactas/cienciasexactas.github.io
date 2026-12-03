@@ -1147,7 +1147,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 18.82,
-      "trabInd": 12.6,
+      "trabInd": 6.3,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1175,9 +1175,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "12.6",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "ENF3029",
@@ -1188,7 +1189,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 17.65,
-      "trabInd": 12.2,
+      "trabInd": 6.1,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1216,9 +1217,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "12.2",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "ENF3030",
@@ -1257,7 +1259,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1298,7 +1301,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1339,7 +1343,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1380,7 +1385,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1421,7 +1427,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1434,7 +1441,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 18.82,
-      "trabInd": 12.4,
+      "trabInd": 10.1,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1462,9 +1469,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "12.4",
-        "indiv_Trabalho II": "7.8"
+        "indiv_Trabalho II": "7.8",
+        "indiv_Trabalho III": "13.2"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "ENF3036",
@@ -1475,7 +1483,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 18.82,
-      "trabInd": 10.6,
+      "trabInd": 11.2,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1503,7 +1511,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "10.6",
-        "indiv_Trabalho II": "11.8"
+        "indiv_Trabalho II": "11.8",
+        "indiv_Trabalho III": "11.4"
       },
       "situacao": "Exame (5)"
     },
@@ -1544,7 +1553,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "4.2"
       },
       "situacao": "Exame (2)"
     },
@@ -1557,7 +1567,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 9.4,
+      "trabInd": 4.7,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1585,9 +1595,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "9.4",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (3)"
     },
     {
       "id": "ENF3039",
@@ -1626,7 +1637,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -1639,7 +1651,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 12.4,
+      "trabInd": 6.2,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1667,9 +1679,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "12.4",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "ENF3041",
@@ -1680,7 +1693,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 12.8,
+      "trabInd": 10.6,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1708,14 +1721,99 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "12.8",
-        "indiv_Trabalho II": "8.4"
+        "indiv_Trabalho II": "8.4",
+        "indiv_Trabalho III": "9.6"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "ENF3042",
       "senha": "N2E4",
       "nome": "Guilherme Jorge Tavares Vaz Alcantara",
+      "cadeira": "Bioestatística",
+      "estatuto": "Novo",
+      "curso": "enfermagem-b",
+      "ano": "2026-2027",
+      "presenca": 20,
+      "trabInd": 3.7,
+      "trabGrp": null,
+      "teste1": "",
+      "teste2": "",
+      "exame": "",
+      "notaProf": "",
+      "subNotas": {
+        "pres_02/11/2026": "P",
+        "pres_05/11/2026": "P",
+        "pres_09/11/2026": "P",
+        "pres_12/11/2026": "P",
+        "pres_16/11/2026": "P",
+        "pres_19/11/2026": "P",
+        "pres_23/11/2026": "P",
+        "pres_26/11/2026": "P",
+        "pres_30/11/2026": "P",
+        "pres_03/12/2026": "P",
+        "pres_07/12/2026": "P",
+        "pres_10/12/2026": "P",
+        "pres_14/12/2026": "P",
+        "pres_17/12/2026": "P",
+        "pres_04/01/2027": "P",
+        "pres_07/01/2027": "P",
+        "pres_11/01/2027": "P",
+        "pres_14/01/2027": "P",
+        "pres_18/01/2027": "P",
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "4.6",
+        "indiv_Trabalho II": "2.8",
+        "indiv_Trabalho III": "6.4"
+      },
+      "situacao": "Exame (3)"
+    },
+    {
+      "id": "ENF3043",
+      "senha": "E3F0",
+      "nome": "Lindalva dos Santos de Guadalupe",
+      "cadeira": "Bioestatística",
+      "estatuto": "Novo",
+      "curso": "enfermagem-b",
+      "ano": "2026-2027",
+      "presenca": 18.82,
+      "trabInd": 4.9,
+      "trabGrp": null,
+      "teste1": "",
+      "teste2": "",
+      "exame": "",
+      "notaProf": "",
+      "subNotas": {
+        "pres_02/11/2026": "P",
+        "pres_05/11/2026": "P",
+        "pres_09/11/2026": "P",
+        "pres_12/11/2026": "P",
+        "pres_16/11/2026": "F",
+        "pres_19/11/2026": "P",
+        "pres_23/11/2026": "P",
+        "pres_26/11/2026": "P",
+        "pres_30/11/2026": "P",
+        "pres_03/12/2026": "P",
+        "pres_07/12/2026": "P",
+        "pres_10/12/2026": "P",
+        "pres_14/12/2026": "P",
+        "pres_17/12/2026": "P",
+        "pres_04/01/2027": "P",
+        "pres_07/01/2027": "P",
+        "pres_11/01/2027": "P",
+        "pres_14/01/2027": "P",
+        "pres_18/01/2027": "P",
+        "pres_21/01/2027": "P",
+        "indiv_Trabalho I": "9.8",
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
+      },
+      "situacao": "Exame (3)"
+    },
+    {
+      "id": "ENF3044",
+      "senha": "F4N4",
+      "nome": "Clariça Dias Leite",
       "cadeira": "Bioestatística",
       "estatuto": "Novo",
       "curso": "enfermagem-b",
@@ -1748,92 +1846,11 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "indiv_Trabalho I": "4.6",
-        "indiv_Trabalho II": "2.8"
+        "indiv_Trabalho I": "9.2",
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (3)"
-    },
-    {
-      "id": "ENF3043",
-      "senha": "E3F0",
-      "nome": "Lindalva dos Santos de Guadalupe",
-      "cadeira": "Bioestatística",
-      "estatuto": "Novo",
-      "curso": "enfermagem-b",
-      "ano": "2026-2027",
-      "presenca": 18.82,
-      "trabInd": 9.8,
-      "trabGrp": null,
-      "teste1": "",
-      "teste2": "",
-      "exame": "",
-      "notaProf": "",
-      "subNotas": {
-        "pres_02/11/2026": "P",
-        "pres_05/11/2026": "P",
-        "pres_09/11/2026": "P",
-        "pres_12/11/2026": "P",
-        "pres_16/11/2026": "F",
-        "pres_19/11/2026": "P",
-        "pres_23/11/2026": "P",
-        "pres_26/11/2026": "P",
-        "pres_30/11/2026": "P",
-        "pres_03/12/2026": "P",
-        "pres_07/12/2026": "P",
-        "pres_10/12/2026": "P",
-        "pres_14/12/2026": "P",
-        "pres_17/12/2026": "P",
-        "pres_04/01/2027": "P",
-        "pres_07/01/2027": "P",
-        "pres_11/01/2027": "P",
-        "pres_14/01/2027": "P",
-        "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P",
-        "indiv_Trabalho I": "9.8",
-        "indiv_Trabalho II": "0"
-      },
-      "situacao": "Exame (5)"
-    },
-    {
-      "id": "ENF3044",
-      "senha": "F4N4",
-      "nome": "Clariça Dias Leite",
-      "cadeira": "Bioestatística",
-      "estatuto": "Novo",
-      "curso": "enfermagem-b",
-      "ano": "2026-2027",
-      "presenca": 20,
-      "trabInd": 9.2,
-      "trabGrp": null,
-      "teste1": "",
-      "teste2": "",
-      "exame": "",
-      "notaProf": "",
-      "subNotas": {
-        "pres_02/11/2026": "P",
-        "pres_05/11/2026": "P",
-        "pres_09/11/2026": "P",
-        "pres_12/11/2026": "P",
-        "pres_16/11/2026": "P",
-        "pres_19/11/2026": "P",
-        "pres_23/11/2026": "P",
-        "pres_26/11/2026": "P",
-        "pres_30/11/2026": "P",
-        "pres_03/12/2026": "P",
-        "pres_07/12/2026": "P",
-        "pres_10/12/2026": "P",
-        "pres_14/12/2026": "P",
-        "pres_17/12/2026": "P",
-        "pres_04/01/2027": "P",
-        "pres_07/01/2027": "P",
-        "pres_11/01/2027": "P",
-        "pres_14/01/2027": "P",
-        "pres_18/01/2027": "P",
-        "pres_21/01/2027": "P",
-        "indiv_Trabalho I": "9.2",
-        "indiv_Trabalho II": "0"
-      },
-      "situacao": "Exame (5)"
     },
     {
       "id": "ENF3045",
@@ -1844,7 +1861,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 11.6,
+      "trabInd": 5.8,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1872,9 +1889,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "11.6",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "ENF3046",
@@ -1885,7 +1903,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 18.82,
-      "trabInd": 3.8,
+      "trabInd": 5.8,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1913,9 +1931,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "3.8",
-        "indiv_Trabalho II": "7.8"
+        "indiv_Trabalho II": "7.8",
+        "indiv_Trabalho III": "9.2"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "ENF3047",
@@ -1926,7 +1945,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 11.8,
+      "trabInd": 7.8,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -1954,9 +1973,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "11.8",
-        "indiv_Trabalho II": "3.8"
+        "indiv_Trabalho II": "3.8",
+        "indiv_Trabalho III": "7.4"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "ENF3048",
@@ -1995,7 +2015,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -2008,7 +2029,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 12.8,
+      "trabInd": 6.4,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -2036,9 +2057,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "12.8",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "ENF3050",
@@ -2049,7 +2071,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 18.82,
-      "trabInd": 12.4,
+      "trabInd": 6.2,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -2077,9 +2099,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "12.4",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "ENF3051",
@@ -2090,7 +2113,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 14.4,
+      "trabInd": 9.8,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -2118,9 +2141,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "14.4",
-        "indiv_Trabalho II": "5.2"
+        "indiv_Trabalho II": "5.2",
+        "indiv_Trabalho III": "14.8"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "ENF3052",
@@ -2131,7 +2155,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 5.2,
+      "trabInd": 2.6,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -2159,9 +2183,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "5.20",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (3)"
     },
     {
       "id": "ENF3053",
@@ -2172,7 +2197,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 17.65,
-      "trabInd": 9.4,
+      "trabInd": 4.7,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -2200,9 +2225,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "9.4",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (3)"
     },
     {
       "id": "ENF3054",
@@ -2241,7 +2267,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -2282,7 +2309,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -2295,7 +2323,7 @@
       "curso": "enfermagem-b",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 12.8,
+      "trabInd": 6.4,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -2323,9 +2351,10 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "12.8",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "ENF3057",
@@ -2364,7 +2393,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -2405,7 +2435,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -2446,7 +2477,8 @@
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "0"
+        "indiv_Trabalho II": "0",
+        "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -10799,7 +10831,7 @@
         "pres_14/01/2027": "",
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0",
-        "indiv_Trabalho III": "",
+        "indiv_Trabalho III": "0",
         "indiv_Trabalho IV": "",
         "indiv_Trabalho V": "",
         "indiv_Trabalho VI": "",
