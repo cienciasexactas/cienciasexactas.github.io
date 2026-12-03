@@ -2315,7 +2315,7 @@
       "ano": "2026-2027",
       "presenca": 16.47,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.5,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2341,9 +2341,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.5"
+        "grp_Trabalho I": "9.5",
+        "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS002",
@@ -2355,7 +2356,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2381,9 +2382,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.8"
+        "grp_Trabalho I": "7.8",
+        "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS003",
@@ -2395,7 +2397,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2421,9 +2423,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.8"
+        "grp_Trabalho I": "9.8",
+        "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS004",
@@ -2435,7 +2438,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.3,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2461,9 +2464,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.3"
+        "grp_Trabalho I": "7.3",
+        "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS005",
@@ -2475,7 +2479,7 @@
       "ano": "2026-2027",
       "presenca": 18.82,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.5,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2501,9 +2505,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.5"
+        "grp_Trabalho I": "9.5",
+        "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS006",
@@ -2515,7 +2520,7 @@
       "ano": "2026-2027",
       "presenca": 18.82,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.3,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2541,9 +2546,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.3"
+        "grp_Trabalho I": "7.3",
+        "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS007",
@@ -2555,7 +2561,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.3,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2581,9 +2587,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.3"
+        "grp_Trabalho I": "7.3",
+        "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS008",
@@ -2595,7 +2602,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.5,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2621,9 +2628,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.5"
+        "grp_Trabalho I": "9.5",
+        "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS009",
@@ -2635,7 +2643,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.5,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2661,9 +2669,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.5"
+        "grp_Trabalho I": "9.5",
+        "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS010",
@@ -2675,7 +2684,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2701,9 +2710,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.8"
+        "grp_Trabalho I": "7.8",
+        "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS011",
@@ -2715,7 +2725,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2741,9 +2751,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.8"
+        "grp_Trabalho I": "9.8",
+        "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS012",
@@ -2755,7 +2766,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2781,9 +2792,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.8"
+        "grp_Trabalho I": "9.8",
+        "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS013",
@@ -2795,7 +2807,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2821,9 +2833,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.8"
+        "grp_Trabalho I": "7.8",
+        "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS014",
@@ -2835,7 +2848,7 @@
       "ano": "2026-2027",
       "presenca": 17.65,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.5,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2861,9 +2874,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.5"
+        "grp_Trabalho I": "9.5",
+        "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS015",
@@ -2875,7 +2889,7 @@
       "ano": "2026-2027",
       "presenca": 17.65,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2901,9 +2915,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.8"
+        "grp_Trabalho I": "7.8",
+        "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS016",
@@ -2915,7 +2930,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.5,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2941,9 +2956,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.5"
+        "grp_Trabalho I": "9.5",
+        "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS017",
@@ -2955,7 +2971,7 @@
       "ano": "2026-2027",
       "presenca": 18.82,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.3,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -2981,9 +2997,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.3"
+        "grp_Trabalho I": "7.3",
+        "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS018",
@@ -2995,7 +3012,7 @@
       "ano": "2026-2027",
       "presenca": 16.47,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 0,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -3021,7 +3038,8 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "0"
+        "grp_Trabalho I": "0",
+        "grp_Trabalho II": "0"
       },
       "situacao": "Exame (3)"
     },
@@ -3035,7 +3053,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -3061,9 +3079,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.8"
+        "grp_Trabalho I": "9.8",
+        "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS020",
@@ -3075,7 +3094,7 @@
       "ano": "2026-2027",
       "presenca": 17.65,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -3101,9 +3120,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.8"
+        "grp_Trabalho I": "9.8",
+        "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS021",
@@ -3115,7 +3135,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -3141,9 +3161,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.8"
+        "grp_Trabalho I": "7.8",
+        "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS022",
@@ -3155,7 +3176,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -3181,9 +3202,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.8"
+        "grp_Trabalho I": "7.8",
+        "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS023",
@@ -3195,7 +3217,7 @@
       "ano": "2026-2027",
       "presenca": 12.94,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -3221,9 +3243,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.8"
+        "grp_Trabalho I": "9.8",
+        "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS024",
@@ -3235,7 +3258,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.8,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -3261,9 +3284,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.8"
+        "grp_Trabalho I": "9.8",
+        "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS025",
@@ -3275,7 +3299,7 @@
       "ano": "2026-2027",
       "presenca": 20,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 9.5,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -3301,9 +3325,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "9.5"
+        "grp_Trabalho I": "9.5",
+        "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "EB4CNS026",
@@ -3315,7 +3340,7 @@
       "ano": "2026-2027",
       "presenca": 18.82,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.3,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -3341,9 +3366,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.3"
+        "grp_Trabalho I": "7.3",
+        "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "EB4CNS027",
@@ -3355,7 +3381,7 @@
       "ano": "2026-2027",
       "presenca": 17.65,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.3,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -3381,9 +3407,10 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "grp_Trabalho I": "7.3"
+        "grp_Trabalho I": "7.3",
+        "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "ED1INF001",
