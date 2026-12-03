@@ -10696,7 +10696,7 @@
       "estatuto": "Repetente",
       "curso": "cienciasnaturais",
       "ano": "2026-2027",
-      "presenca": 2,
+      "presenca": 4,
       "trabInd": null,
       "trabGrp": 8.55,
       "teste1": "",
@@ -10733,7 +10733,7 @@
         "grp_Trabalho V": ""
       },
       "dataCriacao": 1796256000000,
-      "situacao": "Exame (5)"
+      "situacao": "Exame (6)"
     }
   ],
   "planilhasColunasPorCadeira": {
@@ -11098,9 +11098,9 @@
       "trabGrp": 0.15
     },
     "cienciasnaturais_2026-2027_estatística_mqq": {
-      "presenca": 0.2,
+      "presenca": 0.1,
       "testes": 0,
-      "trabInd": 0.25,
+      "trabInd": 0.35,
       "trabGrp": 0.55
     },
     "gestao-iscgvsm_2026-2027_cálculo_econométrico": {
