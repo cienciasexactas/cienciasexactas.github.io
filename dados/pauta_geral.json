@@ -4449,7 +4449,7 @@
       "curso": "gestao-iscgvsm",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 10,
+      "trabInd": 11,
       "trabGrp": 13.2,
       "teste1": "",
       "teste2": "",
@@ -4533,7 +4533,7 @@
       "curso": "gestao-iscgvsm",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 10,
+      "trabInd": 5,
       "trabGrp": 15,
       "teste1": "",
       "teste2": "",
@@ -4564,7 +4564,7 @@
         "indiv_Trabalho I": "10",
         "indiv_Trabalho II": "0"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD004",
@@ -4575,7 +4575,7 @@
       "curso": "gestao-iscgvsm",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 0,
+      "trabInd": 3.5,
       "trabGrp": 10,
       "teste1": "",
       "teste2": "",
@@ -4606,7 +4606,7 @@
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "7"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "GES2SAUD005",
@@ -4785,7 +4785,7 @@
       "curso": "gestao-iscgvsm",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 10,
+      "trabInd": 8.5,
       "trabGrp": 13.2,
       "teste1": "",
       "teste2": "",
@@ -4827,7 +4827,7 @@
       "curso": "gestao-iscgvsm",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 10,
+      "trabInd": 13,
       "trabGrp": 13.2,
       "teste1": "",
       "teste2": "",
@@ -4858,7 +4858,7 @@
         "indiv_Trabalho I": "10",
         "indiv_Trabalho II": "16"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD011",
@@ -5037,7 +5037,7 @@
       "curso": "gestao-iscgvsm",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 10,
+      "trabInd": 8.5,
       "trabGrp": 10,
       "teste1": "",
       "teste2": "",
@@ -5068,7 +5068,7 @@
         "indiv_Trabalho I": "10",
         "indiv_Trabalho II": "7"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "GES2SAUD016",
@@ -5163,7 +5163,7 @@
       "curso": "gestao-iscgvsm",
       "ano": "2026-2027",
       "presenca": 18.95,
-      "trabInd": 10,
+      "trabInd": 8.5,
       "trabGrp": 10,
       "teste1": "",
       "teste2": "",
@@ -5205,7 +5205,7 @@
       "curso": "gestao-iscgvsm",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 10,
+      "trabInd": 12,
       "trabGrp": 13.2,
       "teste1": "",
       "teste2": "",
@@ -10848,8 +10848,7 @@
         "Trabalho VI",
         "Trabalho VII",
         "Trabalho VIII",
-        "Trabalho IX",
-        "Trabalho X"
+        "Trabalho IX"
       ],
       "Trabalhos de Grupo": [
         "Trabalho I",
