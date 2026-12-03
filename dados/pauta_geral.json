@@ -5236,7 +5236,8 @@
         "indiv_Trabalho I": "10",
         "indiv_Trabalho II": "14"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (5)",
+      "_valorNota": 5
     },
     {
       "id": "GES2SAUD020",
@@ -9207,7 +9208,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (8)"
     },
     {
       "id": "GES2SAUD002",
@@ -9225,7 +9226,7 @@
       "exame": "8.75",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (9)"
     },
     {
       "id": "GES2SAUD003",
@@ -9243,7 +9244,7 @@
       "exame": "7.5",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (8)"
     },
     {
       "id": "GES2SAUD004",
@@ -9261,7 +9262,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD005",
@@ -9279,7 +9280,7 @@
       "exame": "5",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (5)"
     },
     {
       "id": "GES2SAUD006",
@@ -9315,7 +9316,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD008",
@@ -9333,7 +9334,7 @@
       "exame": "8.5",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (9)"
     },
     {
       "id": "GES2SAUD009",
@@ -9351,7 +9352,7 @@
       "exame": "8.75",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (9)"
     },
     {
       "id": "GES2SAUD010",
@@ -9369,7 +9370,7 @@
       "exame": "7.75",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (8)"
     },
     {
       "id": "GES2SAUD011",
@@ -9387,7 +9388,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (4)"
     },
     {
       "id": "GES2SAUD012",
@@ -9405,7 +9406,7 @@
       "exame": "0.5",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (3)"
     },
     {
       "id": "GES2SAUD013",
@@ -9423,7 +9424,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD014",
@@ -9441,7 +9442,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (4)"
     },
     {
       "id": "GES2SAUD015",
@@ -9459,7 +9460,7 @@
       "exame": "6",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (6)"
     },
     {
       "id": "GES2SAUD016",
@@ -9477,7 +9478,7 @@
       "exame": "3.5",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (4)"
     },
     {
       "id": "GES2SAUD017",
@@ -9495,7 +9496,7 @@
       "exame": "9",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (9)"
     },
     {
       "id": "GES2SAUD018",
@@ -9513,7 +9514,7 @@
       "exame": "8.5",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (9)"
     },
     {
       "id": "GES2SAUD019",
@@ -9531,7 +9532,8 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (5)",
+      "_valorNota": 5
     },
     {
       "id": "GES2SAUD020",
@@ -9549,7 +9551,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (4)"
     },
     {
       "id": "GES2SAUD021",
@@ -9567,7 +9569,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD022",
@@ -9585,7 +9587,7 @@
       "exame": "8.75",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (9)"
     },
     {
       "id": "GES2SAUD023",
@@ -9603,7 +9605,7 @@
       "exame": "6.75",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Reprovado (7)"
     },
     {
       "id": "GES2SAUD025",
@@ -9621,7 +9623,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (4)"
     },
     {
       "id": "GES2SAUD026",
@@ -9639,7 +9641,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD027",
@@ -9657,7 +9659,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (3)"
     },
     {
       "id": "GES2SAUD029",
@@ -9694,7 +9696,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD002",
@@ -9712,7 +9714,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD003",
@@ -9730,7 +9732,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (0)"
     },
     {
       "id": "GES2SAUD004",
@@ -9748,7 +9750,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD005",
@@ -9766,7 +9768,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (0)"
     },
     {
       "id": "GES2SAUD006",
@@ -9784,7 +9786,7 @@
       "exame": "16",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Aprovado(a) (16)"
     },
     {
       "id": "GES2SAUD007",
@@ -9802,7 +9804,7 @@
       "exame": "10",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Aprovado(a) (10)"
     },
     {
       "id": "GES2SAUD008",
@@ -9820,7 +9822,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD009",
@@ -9838,7 +9840,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD010",
@@ -9856,7 +9858,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD011",
@@ -9874,7 +9876,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD012",
@@ -9892,7 +9894,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD013",
@@ -9910,7 +9912,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD014",
@@ -9928,7 +9930,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (0)"
     },
     {
       "id": "GES2SAUD015",
@@ -9946,7 +9948,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD016",
@@ -9964,7 +9966,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD017",
@@ -9982,7 +9984,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (8)"
     },
     {
       "id": "GES2SAUD018",
@@ -10000,7 +10002,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD019",
@@ -10018,7 +10020,8 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (7)",
+      "_valorNota": 7
     },
     {
       "id": "GES2SAUD020",
@@ -10036,7 +10039,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD021",
@@ -10054,7 +10057,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD022",
@@ -10072,7 +10075,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD023",
@@ -10090,7 +10093,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD025",
@@ -10108,7 +10111,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (0)"
     },
     {
       "id": "GES2SAUD026",
@@ -10126,7 +10129,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD027",
@@ -10144,7 +10147,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Pendente"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2EMP032",
@@ -10994,6 +10997,11 @@
       "Trabalhos de Grupo": [
         "Trabalho I"
       ]
+    },
+    "gestao-iscgvsm_2025-2026_gestão_orçamental": {
+      "Presenças": [],
+      "Trabalhos Individuais": [],
+      "Trabalhos de Grupo": []
     }
   },
   "percentagens": {
@@ -11064,6 +11072,12 @@
       "trabGrp": 0
     },
     "economia_2025-2026_estatística_ii": {
+      "presenca": 0,
+      "testes": 1,
+      "trabInd": 0,
+      "trabGrp": 0
+    },
+    "gestao-iscgvsm_2025-2026_gestão_orçamental": {
       "presenca": 0,
       "testes": 1,
       "trabInd": 0,
