@@ -10698,7 +10698,7 @@
       "ano": "2026-2027",
       "presenca": 0,
       "trabInd": null,
-      "trabGrp": null,
+      "trabGrp": 7.3,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -10727,13 +10727,13 @@
         "indiv_Trabalho IV": "",
         "indiv_Trabalho V": "",
         "grp_Trabalho I": "7.3",
-        "grp_Trabalho II": "",
+        "grp_Trabalho II": "9.8",
         "grp_Trabalho III": "",
         "grp_Trabalho IV": "",
         "grp_Trabalho V": ""
       },
       "dataCriacao": 1796256000000,
-      "situacao": "Exame (0)"
+      "situacao": "Exame (4)"
     }
   ],
   "planilhasColunasPorCadeira": {
