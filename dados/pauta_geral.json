@@ -9696,7 +9696,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (7)"
+      "situacao": "Aprovado(a) (14)"
     },
     {
       "id": "GES2SAUD002",
@@ -9714,7 +9714,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (6)"
+      "situacao": "Aprovado(a) (12)"
     },
     {
       "id": "GES2SAUD003",
@@ -9750,7 +9750,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (6)"
+      "situacao": "Aprovado(a) (12)"
     },
     {
       "id": "GES2SAUD005",
@@ -9822,7 +9822,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (7)"
+      "situacao": "Aprovado(a) (13)"
     },
     {
       "id": "GES2SAUD009",
@@ -9840,7 +9840,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (7)"
+      "situacao": "Aprovado(a) (13)"
     },
     {
       "id": "GES2SAUD010",
@@ -9858,7 +9858,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (6)"
+      "situacao": "Aprovado(a) (12)"
     },
     {
       "id": "GES2SAUD011",
@@ -9876,7 +9876,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (6)"
+      "situacao": "Aprovado(a) (12)"
     },
     {
       "id": "GES2SAUD012",
@@ -9894,7 +9894,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (5)"
+      "situacao": "Aprovado(a) (10)"
     },
     {
       "id": "GES2SAUD013",
@@ -9912,7 +9912,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (6)"
+      "situacao": "Aprovado(a) (12)"
     },
     {
       "id": "GES2SAUD014",
@@ -9948,7 +9948,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (6)"
+      "situacao": "Aprovado(a) (11)"
     },
     {
       "id": "GES2SAUD016",
@@ -9966,7 +9966,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (5)"
+      "situacao": "Aprovado(a) (11)"
     },
     {
       "id": "GES2SAUD017",
@@ -9984,7 +9984,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (8)"
+      "situacao": "Aprovado(a) (16)"
     },
     {
       "id": "GES2SAUD018",
@@ -10002,7 +10002,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (5)"
+      "situacao": "Aprovado(a) (10)"
     },
     {
       "id": "GES2SAUD019",
@@ -10020,7 +10020,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (7)",
+      "situacao": "Aprovado(a) (15)",
       "_valorNota": 7
     },
     {
@@ -10039,7 +10039,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (7)"
+      "situacao": "Aprovado(a) (14)"
     },
     {
       "id": "GES2SAUD021",
@@ -10057,7 +10057,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (7)"
+      "situacao": "Aprovado(a) (13)"
     },
     {
       "id": "GES2SAUD022",
@@ -10075,7 +10075,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (5)"
+      "situacao": "Aprovado(a) (10)"
     },
     {
       "id": "GES2SAUD023",
@@ -10093,7 +10093,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (7)"
+      "situacao": "Aprovado(a) (13)"
     },
     {
       "id": "GES2SAUD025",
@@ -10129,7 +10129,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (7)"
+      "situacao": "Aprovado(a) (13)"
     },
     {
       "id": "GES2SAUD027",
@@ -10147,7 +10147,7 @@
       "exame": "",
       "notaProf": "",
       "subNotas": {},
-      "situacao": "Exame (6)"
+      "situacao": "Aprovado(a) (12)"
     },
     {
       "id": "GES2EMP032",
@@ -11082,6 +11082,12 @@
       "testes": 1,
       "trabInd": 0,
       "trabGrp": 0
+    },
+    "gestao-iscgvsm_2025-2026_estatística_i": {
+      "presenca": 0,
+      "testes": 0.8,
+      "trabInd": 0,
+      "trabGrp": 0.2
     }
   }
 }
