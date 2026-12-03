@@ -10563,11 +10563,11 @@
       "trabGrp": null,
       "teste1": "3",
       "teste2": "7",
-      "exame": "",
+      "exame": "7.5",
       "notaProf": "",
       "subNotas": {},
       "dataCriacao": 1796256000000,
-      "situacao": "Exame (1)"
+      "situacao": "Exame (3)"
     }
   ],
   "planilhasColunasPorCadeira": {
