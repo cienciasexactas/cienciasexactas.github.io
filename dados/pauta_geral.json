@@ -263,7 +263,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 5.92,
+      "trabInd": 5.57,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -291,7 +291,7 @@
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "16.70",
-        "indiv_Trabalho II": "0",
+        "indiv_Trabalho II": "14.6",
         "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (4)"
@@ -515,7 +515,7 @@
       "curso": "enfermagem-a",
       "ano": "2026-2027",
       "presenca": 17.78,
-      "trabInd": 8.75,
+      "trabInd": 7.88,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -543,7 +543,7 @@
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "13.15",
-        "indiv_Trabalho II": "10.5",
+        "indiv_Trabalho II": "11.40",
         "indiv_Trabalho III": "0"
       },
       "situacao": "Exame (4)"
@@ -585,7 +585,7 @@
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "14.2",
-        "indiv_Trabalho II": "13.6",
+        "indiv_Trabalho II": "12.20",
         "indiv_Trabalho III": "16.65"
       },
       "situacao": "Exame (6)"
