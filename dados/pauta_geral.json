@@ -8245,7 +8245,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 17.89,
-      "trabInd": null,
+      "trabInd": 16.8,
       "trabGrp": null,
       "teste1": "9.5",
       "teste2": "",
@@ -8272,9 +8272,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "16.8"
+        "indiv_Trabalho I": "16.8",
+        "indiv_Trabalho II": "0"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "BIO2002",
@@ -8285,7 +8286,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": null,
+      "trabInd": 9.3,
       "trabGrp": null,
       "teste1": "6.5",
       "teste2": "",
@@ -8312,9 +8313,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "9.3"
+        "indiv_Trabalho I": "9.3",
+        "indiv_Trabalho II": "7.3"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (6)"
     },
     {
       "id": "BIO2003",
@@ -8325,7 +8327,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 15.79,
-      "trabInd": null,
+      "trabInd": 0,
       "trabGrp": null,
       "teste1": "0",
       "teste2": "",
@@ -8352,7 +8354,8 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho II": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -8365,7 +8368,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": null,
+      "trabInd": 17.3,
       "trabGrp": null,
       "teste1": "9.5",
       "teste2": "",
@@ -8392,9 +8395,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "17.3"
+        "indiv_Trabalho I": "17.3",
+        "indiv_Trabalho II": "14.5"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "BIO2005",
@@ -8405,7 +8409,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": null,
+      "trabInd": 17.4,
       "trabGrp": null,
       "teste1": "6.5",
       "teste2": "",
@@ -8432,9 +8436,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "17.4"
+        "indiv_Trabalho I": "17.4",
+        "indiv_Trabalho II": "17.2"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "BIO2006",
@@ -8445,7 +8450,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 16.84,
-      "trabInd": null,
+      "trabInd": 17.5,
       "trabGrp": null,
       "teste1": "5",
       "teste2": "",
@@ -8472,9 +8477,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "17.5"
+        "indiv_Trabalho I": "17.5",
+        "indiv_Trabalho II": "10.4"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "BIO2007",
@@ -8485,7 +8491,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 15.79,
-      "trabInd": null,
+      "trabInd": 0,
       "trabGrp": null,
       "teste1": "5",
       "teste2": "",
@@ -8512,7 +8518,8 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho II": "0"
       },
       "situacao": "Exame (4)"
     },
@@ -8525,7 +8532,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 18.95,
-      "trabInd": null,
+      "trabInd": 18.1,
       "trabGrp": null,
       "teste1": "12.5",
       "teste2": "",
@@ -8552,9 +8559,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "18.1"
+        "indiv_Trabalho I": "18.1",
+        "indiv_Trabalho II": "18.2"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (9)"
     },
     {
       "id": "BIO2009",
@@ -8565,7 +8573,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": null,
+      "trabInd": 18.4,
       "trabGrp": null,
       "teste1": "5.5",
       "teste2": "",
@@ -8592,9 +8600,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "18.4"
+        "indiv_Trabalho I": "18.4",
+        "indiv_Trabalho II": "16.3"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "BIO2010",
@@ -8605,7 +8614,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": null,
+      "trabInd": 17,
       "trabGrp": null,
       "teste1": "6.5",
       "teste2": "",
@@ -8632,9 +8641,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "17"
+        "indiv_Trabalho I": "17",
+        "indiv_Trabalho II": "15"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "BIO2011",
@@ -8645,7 +8655,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": null,
+      "trabInd": 18.5,
       "trabGrp": null,
       "teste1": "12",
       "teste2": "",
@@ -8672,9 +8682,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "18.5"
+        "indiv_Trabalho I": "18.5",
+        "indiv_Trabalho II": "17"
       },
-      "situacao": "Exame (6)",
+      "situacao": "Exame (9)",
       "_valorNota": 6
     },
     {
@@ -8686,7 +8697,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": null,
+      "trabInd": 11.7,
       "trabGrp": null,
       "teste1": "8",
       "teste2": "",
@@ -8713,9 +8724,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "11.7"
+        "indiv_Trabalho I": "11.7",
+        "indiv_Trabalho II": "8.6"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "BIO2013",
@@ -8726,7 +8738,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 17.89,
-      "trabInd": null,
+      "trabInd": 17.1,
       "trabGrp": null,
       "teste1": "8.5",
       "teste2": "",
@@ -8753,9 +8765,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "17.1"
+        "indiv_Trabalho I": "17.1",
+        "indiv_Trabalho II": "16.4"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (8)"
     },
     {
       "id": "BIO2014",
@@ -8766,7 +8779,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 15.79,
-      "trabInd": null,
+      "trabInd": 0,
       "trabGrp": null,
       "teste1": "0",
       "teste2": "",
@@ -8793,7 +8806,8 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho II": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -8806,7 +8820,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": null,
+      "trabInd": 9.1,
       "trabGrp": null,
       "teste1": "6.75",
       "teste2": "",
@@ -8833,9 +8847,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "9.1"
+        "indiv_Trabalho I": "9.1",
+        "indiv_Trabalho II": "0"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (6)"
     },
     {
       "id": "BIO2016",
@@ -8846,7 +8861,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 15.79,
-      "trabInd": null,
+      "trabInd": 0,
       "trabGrp": null,
       "teste1": "0",
       "teste2": "",
@@ -8873,7 +8888,8 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho II": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -8886,7 +8902,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 18.95,
-      "trabInd": null,
+      "trabInd": 16.9,
       "trabGrp": null,
       "teste1": "11.25",
       "teste2": "",
@@ -8913,9 +8929,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "16.9"
+        "indiv_Trabalho I": "16.9",
+        "indiv_Trabalho II": "12.8"
       },
-      "situacao": "Exame (6)",
+      "situacao": "Exame (8)",
       "_valorNota": 6,
       "foto": "data:image/jpeg;base64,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"
     },
@@ -8928,7 +8945,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 16.84,
-      "trabInd": null,
+      "trabInd": 0,
       "trabGrp": null,
       "teste1": "0",
       "teste2": "",
@@ -8955,7 +8972,8 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho II": "0"
       },
       "situacao": "Exame (3)"
     },
@@ -8968,7 +8986,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 15.79,
-      "trabInd": null,
+      "trabInd": 0,
       "trabGrp": null,
       "teste1": "0",
       "teste2": "",
@@ -8995,7 +9013,8 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho II": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -9008,7 +9027,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 17.89,
-      "trabInd": null,
+      "trabInd": 18.4,
       "trabGrp": null,
       "teste1": "7",
       "teste2": "",
@@ -9035,9 +9054,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "18.4"
+        "indiv_Trabalho I": "18.4",
+        "indiv_Trabalho II": "16.1"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "BIO2021",
@@ -9048,7 +9068,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 16.84,
-      "trabInd": null,
+      "trabInd": 9,
       "trabGrp": null,
       "teste1": "7",
       "teste2": "",
@@ -9075,9 +9095,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "9"
+        "indiv_Trabalho I": "9",
+        "indiv_Trabalho II": "9.2"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (6)"
     },
     {
       "id": "BIO2022",
@@ -9088,7 +9109,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": null,
+      "trabInd": 8.9,
       "trabGrp": null,
       "teste1": "5.5",
       "teste2": "",
@@ -9115,9 +9136,10 @@
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "8.9"
+        "indiv_Trabalho I": "8.9",
+        "indiv_Trabalho II": "0"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (6)"
     },
     {
       "id": "ECON2014",
@@ -10641,7 +10663,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 0,
-      "trabInd": null,
+      "trabInd": 14.5,
       "trabGrp": null,
       "teste1": "8.25",
       "teste2": "",
@@ -10668,7 +10690,7 @@
         "pres_15/01/2027": "",
         "pres_19/01/2027": "",
         "indiv_Trabalho I": "14.5",
-        "indiv_Trabalho II": "",
+        "indiv_Trabalho II": "12.4",
         "indiv_Trabalho III": "",
         "indiv_Trabalho IV": "",
         "indiv_Trabalho V": "",
@@ -10682,7 +10704,7 @@
         "grp_Trabalho III": ""
       },
       "dataCriacao": 1795651200000,
-      "situacao": "Exame (2)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "BIO2023",
@@ -10731,7 +10753,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 4,
-      "trabInd": null,
+      "trabInd": 0,
       "trabGrp": null,
       "teste1": "5",
       "teste2": "",
@@ -10758,7 +10780,7 @@
         "pres_15/01/2027": "",
         "pres_19/01/2027": "",
         "indiv_Trabalho I": "0",
-        "indiv_Trabalho II": "",
+        "indiv_Trabalho II": "0",
         "indiv_Trabalho III": "",
         "indiv_Trabalho IV": "",
         "indiv_Trabalho V": "",
