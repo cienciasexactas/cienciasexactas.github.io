@@ -8245,7 +8245,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 17.89,
-      "trabInd": 8.4,
+      "trabInd": 8.73,
       "trabGrp": null,
       "teste1": "9.5",
       "teste2": "",
@@ -8274,7 +8274,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "16.8",
         "indiv_Trabalho II": "0",
-        "indiv_Trabalho III": "9.4"
+        "indiv_Trabalho III": "9.4",
+        "indiv_Trabalho IV": "13.4"
       },
       "situacao": "Exame (7)"
     },
@@ -8287,7 +8288,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 8.3,
+      "trabInd": 11.27,
       "trabGrp": null,
       "teste1": "6.5",
       "teste2": "",
@@ -8316,7 +8317,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "9.3",
         "indiv_Trabalho II": "7.3",
-        "indiv_Trabalho III": "17.2"
+        "indiv_Trabalho III": "17.2",
+        "indiv_Trabalho IV": "0"
       },
       "situacao": "Exame (6)"
     },
@@ -8358,7 +8360,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0",
-        "indiv_Trabalho III": "0"
+        "indiv_Trabalho III": "0",
+        "indiv_Trabalho IV": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -8371,7 +8374,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 15.9,
+      "trabInd": 16.6,
       "trabGrp": null,
       "teste1": "9.5",
       "teste2": "",
@@ -8400,7 +8403,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "17.3",
         "indiv_Trabalho II": "14.5",
-        "indiv_Trabalho III": "18"
+        "indiv_Trabalho III": "18",
+        "indiv_Trabalho IV": "17.7"
       },
       "situacao": "Exame (8)"
     },
@@ -8413,7 +8417,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 17.3,
+      "trabInd": 17.17,
       "trabGrp": null,
       "teste1": "6.5",
       "teste2": "",
@@ -8442,7 +8446,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "17.4",
         "indiv_Trabalho II": "17.2",
-        "indiv_Trabalho III": "16.9"
+        "indiv_Trabalho III": "16.9",
+        "indiv_Trabalho IV": "16.3"
       },
       "situacao": "Exame (7)"
     },
@@ -8455,7 +8460,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 16.84,
-      "trabInd": 13.95,
+      "trabInd": 15.1,
       "trabGrp": null,
       "teste1": "5",
       "teste2": "",
@@ -8484,7 +8489,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "17.5",
         "indiv_Trabalho II": "10.4",
-        "indiv_Trabalho III": "17.4"
+        "indiv_Trabalho III": "17.4",
+        "indiv_Trabalho IV": "17"
       },
       "situacao": "Exame (6)"
     },
@@ -8526,7 +8532,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0",
-        "indiv_Trabalho III": "0"
+        "indiv_Trabalho III": "0",
+        "indiv_Trabalho IV": "0"
       },
       "situacao": "Exame (4)"
     },
@@ -8539,7 +8546,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 18.95,
-      "trabInd": 18.15,
+      "trabInd": 18.1,
       "trabGrp": null,
       "teste1": "12.5",
       "teste2": "",
@@ -8568,7 +8575,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "18.1",
         "indiv_Trabalho II": "18.2",
-        "indiv_Trabalho III": "18"
+        "indiv_Trabalho III": "18",
+        "indiv_Trabalho IV": "17.5"
       },
       "situacao": "Exame (9)"
     },
@@ -8581,7 +8589,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 17.35,
+      "trabInd": 17.3,
       "trabGrp": null,
       "teste1": "5.5",
       "teste2": "",
@@ -8610,7 +8618,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "18.4",
         "indiv_Trabalho II": "16.3",
-        "indiv_Trabalho III": "17.2"
+        "indiv_Trabalho III": "17.2",
+        "indiv_Trabalho IV": "17.4"
       },
       "situacao": "Exame (7)"
     },
@@ -8623,7 +8632,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 16,
+      "trabInd": 16.47,
       "trabGrp": null,
       "teste1": "6.5",
       "teste2": "",
@@ -8652,7 +8661,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "17",
         "indiv_Trabalho II": "15",
-        "indiv_Trabalho III": "17.4"
+        "indiv_Trabalho III": "17.4",
+        "indiv_Trabalho IV": "18.1"
       },
       "situacao": "Exame (7)"
     },
@@ -8665,7 +8675,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 17.75,
+      "trabInd": 18.1,
       "trabGrp": null,
       "teste1": "12",
       "teste2": "",
@@ -8694,7 +8704,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "18.5",
         "indiv_Trabalho II": "17",
-        "indiv_Trabalho III": "18.8"
+        "indiv_Trabalho III": "18.8",
+        "indiv_Trabalho IV": "18.4"
       },
       "situacao": "Exame (9)",
       "_valorNota": 6
@@ -8708,7 +8719,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 10.15,
+      "trabInd": 6.77,
       "trabGrp": null,
       "teste1": "8",
       "teste2": "",
@@ -8737,9 +8748,10 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "11.7",
         "indiv_Trabalho II": "8.6",
-        "indiv_Trabalho III": "0"
+        "indiv_Trabalho III": "0",
+        "indiv_Trabalho IV": "0"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (6)"
     },
     {
       "id": "BIO2013",
@@ -8750,7 +8762,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 17.89,
-      "trabInd": 16.75,
+      "trabInd": 17.3,
       "trabGrp": null,
       "teste1": "8.5",
       "teste2": "",
@@ -8779,7 +8791,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "17.1",
         "indiv_Trabalho II": "16.4",
-        "indiv_Trabalho III": "18.4"
+        "indiv_Trabalho III": "18.4",
+        "indiv_Trabalho IV": "16.2"
       },
       "situacao": "Exame (8)"
     },
@@ -8821,7 +8834,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0",
-        "indiv_Trabalho III": "0"
+        "indiv_Trabalho III": "0",
+        "indiv_Trabalho IV": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -8834,7 +8848,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 4.55,
+      "trabInd": 3.03,
       "trabGrp": null,
       "teste1": "6.75",
       "teste2": "",
@@ -8863,9 +8877,10 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "9.1",
         "indiv_Trabalho II": "0",
-        "indiv_Trabalho III": "0"
+        "indiv_Trabalho III": "0",
+        "indiv_Trabalho IV": "0"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "BIO2016",
@@ -8905,7 +8920,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0",
-        "indiv_Trabalho III": "0"
+        "indiv_Trabalho III": "0",
+        "indiv_Trabalho IV": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -8918,7 +8934,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 18.95,
-      "trabInd": 14.85,
+      "trabInd": 15.53,
       "trabGrp": null,
       "teste1": "11.25",
       "teste2": "",
@@ -8947,7 +8963,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "16.9",
         "indiv_Trabalho II": "12.8",
-        "indiv_Trabalho III": "16.9"
+        "indiv_Trabalho III": "16.9",
+        "indiv_Trabalho IV": "16.6"
       },
       "situacao": "Exame (8)",
       "_valorNota": 6,
@@ -8991,7 +9008,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0",
-        "indiv_Trabalho III": "0"
+        "indiv_Trabalho III": "0",
+        "indiv_Trabalho IV": "0"
       },
       "situacao": "Exame (3)"
     },
@@ -9033,7 +9051,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0",
-        "indiv_Trabalho III": "0"
+        "indiv_Trabalho III": "0",
+        "indiv_Trabalho IV": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -9046,7 +9065,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 17.89,
-      "trabInd": 17.25,
+      "trabInd": 17.7,
       "trabGrp": null,
       "teste1": "7",
       "teste2": "",
@@ -9075,7 +9094,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "18.4",
         "indiv_Trabalho II": "16.1",
-        "indiv_Trabalho III": "18.6"
+        "indiv_Trabalho III": "18.6",
+        "indiv_Trabalho IV": "19.2"
       },
       "situacao": "Exame (7)"
     },
@@ -9088,7 +9108,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 16.84,
-      "trabInd": 9.1,
+      "trabInd": 6.07,
       "trabGrp": null,
       "teste1": "7",
       "teste2": "",
@@ -9117,9 +9137,10 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "9",
         "indiv_Trabalho II": "9.2",
-        "indiv_Trabalho III": "0"
+        "indiv_Trabalho III": "0",
+        "indiv_Trabalho IV": "0"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "BIO2022",
@@ -9130,7 +9151,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 4.45,
+      "trabInd": 2.97,
       "trabGrp": null,
       "teste1": "5.5",
       "teste2": "",
@@ -9159,7 +9180,8 @@
         "pres_22/01/2027": "P",
         "indiv_Trabalho I": "8.9",
         "indiv_Trabalho II": "0",
-        "indiv_Trabalho III": "0"
+        "indiv_Trabalho III": "0",
+        "indiv_Trabalho IV": "0"
       },
       "situacao": "Exame (5)"
     },
@@ -10685,7 +10707,7 @@
       "curso": "biologia",
       "ano": "2026-2027",
       "presenca": 0,
-      "trabInd": 13.45,
+      "trabInd": 15.03,
       "trabGrp": null,
       "teste1": "8.25",
       "teste2": "",
@@ -10714,7 +10736,7 @@
         "indiv_Trabalho I": "14.5",
         "indiv_Trabalho II": "12.4",
         "indiv_Trabalho III": "18.2",
-        "indiv_Trabalho IV": "",
+        "indiv_Trabalho IV": "17.3",
         "indiv_Trabalho V": "",
         "indiv_Trabalho VI": "",
         "indiv_Trabalho VII": "",
@@ -10726,7 +10748,7 @@
         "grp_Trabalho III": ""
       },
       "dataCriacao": 1795651200000,
-      "situacao": "Exame (4)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "BIO2023",
@@ -10804,7 +10826,7 @@
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0",
         "indiv_Trabalho III": "0",
-        "indiv_Trabalho IV": "",
+        "indiv_Trabalho IV": "0",
         "indiv_Trabalho V": "",
         "indiv_Trabalho VI": "",
         "indiv_Trabalho VII": "",
