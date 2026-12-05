@@ -8,7 +8,7 @@
       "estatuto": "Novo",
       "curso": "enfermagem-a",
       "ano": "2026-2027",
-      "presenca": 20,
+      "presenca": 18.89,
       "trabInd": 0,
       "trabGrp": null,
       "teste1": "",
@@ -136,7 +136,7 @@
       "estatuto": "Novo",
       "curso": "enfermagem-a",
       "ano": "2026-2027",
-      "presenca": 17.78,
+      "presenca": 16.67,
       "trabInd": 13.47,
       "trabGrp": null,
       "teste1": "",
@@ -388,7 +388,7 @@
       "estatuto": "Novo",
       "curso": "enfermagem-a",
       "ano": "2026-2027",
-      "presenca": 18.89,
+      "presenca": 17.78,
       "trabInd": 11.8,
       "trabGrp": null,
       "teste1": "",
@@ -430,7 +430,7 @@
       "estatuto": "Novo",
       "curso": "enfermagem-a",
       "ano": "2026-2027",
-      "presenca": 20,
+      "presenca": 18.89,
       "trabInd": 0,
       "trabGrp": null,
       "teste1": "",
@@ -556,7 +556,7 @@
       "estatuto": "Novo",
       "curso": "enfermagem-a",
       "ano": "2026-2027",
-      "presenca": 20,
+      "presenca": 18.89,
       "trabInd": 14.82,
       "trabGrp": null,
       "teste1": "",
@@ -724,7 +724,7 @@
       "estatuto": "Novo",
       "curso": "enfermagem-a",
       "ano": "2026-2027",
-      "presenca": 20,
+      "presenca": 18.89,
       "trabInd": 13.7,
       "trabGrp": null,
       "teste1": "",
@@ -936,7 +936,7 @@
       "estatuto": "Novo",
       "curso": "enfermagem-a",
       "ano": "2026-2027",
-      "presenca": 20,
+      "presenca": 18.89,
       "trabInd": 15.9,
       "trabGrp": null,
       "teste1": "",
@@ -978,7 +978,7 @@
       "estatuto": "Novo",
       "curso": "enfermagem-a",
       "ano": "2026-2027",
-      "presenca": 20,
+      "presenca": 18.89,
       "trabInd": 9.77,
       "trabGrp": null,
       "teste1": "",
@@ -6017,7 +6017,7 @@
       "estatuto": "Repetente",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 15.56,
+      "presenca": 14.44,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6046,7 +6046,7 @@
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Exame (2)"
+      "situacao": "Exame (1)"
     },
     {
       "id": "ECON2005",
@@ -6056,7 +6056,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 14.44,
+      "presenca": 13.33,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6134,7 +6134,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 18.89,
+      "presenca": 17.78,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6212,7 +6212,7 @@
       "estatuto": "Repetente",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 17.78,
+      "presenca": 16.67,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6251,7 +6251,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 18.89,
+      "presenca": 17.78,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6290,7 +6290,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 14.44,
+      "presenca": 13.33,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6368,7 +6368,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 16.67,
+      "presenca": 15.56,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6450,7 +6450,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 18.89,
+      "presenca": 17.78,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6489,7 +6489,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 20,
+      "presenca": 18.89,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6528,7 +6528,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 14.44,
+      "presenca": 13.33,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6567,7 +6567,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 18.89,
+      "presenca": 17.78,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6645,7 +6645,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 16.67,
+      "presenca": 15.56,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6684,7 +6684,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 18.89,
+      "presenca": 17.78,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6723,7 +6723,7 @@
       "estatuto": "Repetente",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 16.67,
+      "presenca": 15.56,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6762,7 +6762,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 14.44,
+      "presenca": 13.33,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6801,7 +6801,7 @@
       "estatuto": "Novo",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 18.89,
+      "presenca": 17.78,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6840,7 +6840,7 @@
       "estatuto": "Repetente",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 20,
+      "presenca": 18.89,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6879,7 +6879,7 @@
       "estatuto": "Repetente",
       "curso": "economia",
       "ano": "2026-2027",
-      "presenca": 18.89,
+      "presenca": 17.78,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6957,7 +6957,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -6986,7 +6986,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP003",
@@ -6996,7 +6996,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7025,7 +7025,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP004",
@@ -7035,7 +7035,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7064,7 +7064,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP005",
@@ -7074,7 +7074,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7103,7 +7103,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP006",
@@ -7113,7 +7113,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7142,7 +7142,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP007",
@@ -7152,7 +7152,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7181,7 +7181,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP008",
@@ -7191,7 +7191,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7220,7 +7220,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP009",
@@ -7230,7 +7230,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7259,7 +7259,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP010",
@@ -7269,7 +7269,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7298,7 +7298,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP011",
@@ -7308,7 +7308,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7337,7 +7337,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP012",
@@ -7347,7 +7347,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7376,7 +7376,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP013",
@@ -7386,7 +7386,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7415,7 +7415,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP014",
@@ -7425,7 +7425,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7454,7 +7454,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP015",
@@ -7464,7 +7464,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7493,7 +7493,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP016",
@@ -7503,7 +7503,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7532,7 +7532,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP017",
@@ -7542,7 +7542,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7571,7 +7571,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP018",
@@ -7581,7 +7581,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7610,7 +7610,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP019",
@@ -7620,7 +7620,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7649,7 +7649,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP020",
@@ -7659,7 +7659,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7688,7 +7688,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP021",
@@ -7698,7 +7698,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7727,7 +7727,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP022",
@@ -7737,7 +7737,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7766,7 +7766,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP023",
@@ -7776,7 +7776,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7805,7 +7805,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP024",
@@ -7815,7 +7815,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7844,7 +7844,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP025",
@@ -7854,7 +7854,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7883,7 +7883,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP026",
@@ -7893,7 +7893,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7922,7 +7922,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP027",
@@ -7932,7 +7932,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -7961,7 +7961,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP028",
@@ -7971,7 +7971,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -8000,7 +8000,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP029",
@@ -8010,7 +8010,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -8039,7 +8039,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP030",
@@ -8049,7 +8049,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -8078,7 +8078,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP031",
@@ -8088,7 +8088,7 @@
       "estatuto": "Novo",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -8117,7 +8117,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP032",
@@ -8127,7 +8127,7 @@
       "estatuto": "Repetente",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -8156,7 +8156,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP033",
@@ -8166,7 +8166,7 @@
       "estatuto": "Repetente",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 20,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -8195,7 +8195,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "GES2EMP034",
@@ -8205,7 +8205,7 @@
       "estatuto": "Repetente",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
+      "presenca": 18.95,
       "trabInd": null,
       "trabGrp": null,
       "teste1": "",
@@ -8234,7 +8234,7 @@
         "pres_19/01/2027": "P",
         "pres_22/01/2027": "P"
       },
-      "situacao": "Pendente"
+      "situacao": "Exame (1)"
     },
     {
       "id": "BIO2001",
@@ -8271,7 +8271,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "16.8"
       },
       "situacao": "Exame (5)"
     },
@@ -8310,7 +8311,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "9.3"
       },
       "situacao": "Exame (5)"
     },
@@ -8349,7 +8351,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -8388,7 +8391,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "17.3"
       },
       "situacao": "Exame (6)"
     },
@@ -8427,7 +8431,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "17.4"
       },
       "situacao": "Exame (5)"
     },
@@ -8466,7 +8471,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "17.5"
       },
       "situacao": "Exame (4)"
     },
@@ -8505,7 +8511,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (4)"
     },
@@ -8544,7 +8551,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "18.1"
       },
       "situacao": "Exame (6)"
     },
@@ -8583,7 +8591,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "18.4"
       },
       "situacao": "Exame (5)"
     },
@@ -8622,7 +8631,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "17"
       },
       "situacao": "Exame (5)"
     },
@@ -8661,7 +8671,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "18.5"
       },
       "situacao": "Exame (6)",
       "_valorNota": 6
@@ -8701,7 +8712,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "11.7"
       },
       "situacao": "Exame (5)"
     },
@@ -8740,7 +8752,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "17.1"
       },
       "situacao": "Exame (5)"
     },
@@ -8779,7 +8792,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -8818,7 +8832,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "9.1"
       },
       "situacao": "Exame (5)"
     },
@@ -8857,7 +8872,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -8896,7 +8912,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "16.9"
       },
       "situacao": "Exame (6)",
       "_valorNota": 6,
@@ -8937,7 +8954,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (3)"
     },
@@ -8976,7 +8994,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -9015,7 +9034,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "18.4"
       },
       "situacao": "Exame (5)"
     },
@@ -9054,7 +9074,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "9"
       },
       "situacao": "Exame (4)"
     },
@@ -9093,7 +9114,8 @@
         "pres_12/01/2027": "P",
         "pres_15/01/2027": "P",
         "pres_19/01/2027": "P",
-        "pres_22/01/2027": "P"
+        "pres_22/01/2027": "P",
+        "indiv_Trabalho I": "8.9"
       },
       "situacao": "Exame (5)"
     },
@@ -10645,7 +10667,7 @@
         "pres_12/01/2027": "",
         "pres_15/01/2027": "",
         "pres_19/01/2027": "",
-        "indiv_Trabalho I": "",
+        "indiv_Trabalho I": "14.5",
         "indiv_Trabalho II": "",
         "indiv_Trabalho III": "",
         "indiv_Trabalho IV": "",
@@ -10735,7 +10757,7 @@
         "pres_12/01/2027": "",
         "pres_15/01/2027": "",
         "pres_19/01/2027": "",
-        "indiv_Trabalho I": "",
+        "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "",
         "indiv_Trabalho III": "",
         "indiv_Trabalho IV": "",
