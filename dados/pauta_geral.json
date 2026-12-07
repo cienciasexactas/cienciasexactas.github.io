@@ -1216,7 +1216,7 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "indiv_Trabalho I": "12.2",
+        "indiv_Trabalho I": "13.1",
         "indiv_Trabalho II": "0",
         "indiv_Trabalho III": "0"
       },
@@ -1427,7 +1427,7 @@
         "pres_14/01/2027": "P",
         "pres_18/01/2027": "P",
         "pres_21/01/2027": "P",
-        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I": "13.8",
         "indiv_Trabalho II": "0",
         "indiv_Trabalho III": "0"
       },
@@ -2522,7 +2522,7 @@
         "grp_Trabalho I": "9.5",
         "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "EB4CNS002",
@@ -2563,7 +2563,7 @@
         "grp_Trabalho I": "7.8",
         "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS003",
@@ -2604,7 +2604,7 @@
         "grp_Trabalho I": "9.8",
         "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS004",
@@ -2645,7 +2645,7 @@
         "grp_Trabalho I": "7.3",
         "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS005",
@@ -2686,7 +2686,7 @@
         "grp_Trabalho I": "9.5",
         "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS006",
@@ -2727,7 +2727,7 @@
         "grp_Trabalho I": "7.3",
         "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "EB4CNS007",
@@ -2768,7 +2768,7 @@
         "grp_Trabalho I": "7.3",
         "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS008",
@@ -2809,7 +2809,7 @@
         "grp_Trabalho I": "9.5",
         "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS009",
@@ -2850,7 +2850,7 @@
         "grp_Trabalho I": "9.5",
         "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS010",
@@ -2891,7 +2891,7 @@
         "grp_Trabalho I": "7.8",
         "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS011",
@@ -2932,7 +2932,7 @@
         "grp_Trabalho I": "9.8",
         "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS012",
@@ -2973,7 +2973,7 @@
         "grp_Trabalho I": "9.8",
         "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS013",
@@ -3014,7 +3014,7 @@
         "grp_Trabalho I": "7.8",
         "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS014",
@@ -3055,7 +3055,7 @@
         "grp_Trabalho I": "9.5",
         "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "EB4CNS015",
@@ -3096,7 +3096,7 @@
         "grp_Trabalho I": "7.8",
         "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS016",
@@ -3137,7 +3137,7 @@
         "grp_Trabalho I": "9.5",
         "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS017",
@@ -3178,7 +3178,7 @@
         "grp_Trabalho I": "7.3",
         "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "EB4CNS018",
@@ -3260,7 +3260,7 @@
         "grp_Trabalho I": "9.8",
         "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS020",
@@ -3301,7 +3301,7 @@
         "grp_Trabalho I": "9.8",
         "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS021",
@@ -3342,7 +3342,7 @@
         "grp_Trabalho I": "7.8",
         "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS022",
@@ -3383,7 +3383,7 @@
         "grp_Trabalho I": "7.8",
         "grp_Trabalho II": "13"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS023",
@@ -3424,7 +3424,7 @@
         "grp_Trabalho I": "9.8",
         "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "EB4CNS024",
@@ -3465,7 +3465,7 @@
         "grp_Trabalho I": "9.8",
         "grp_Trabalho II": "11.2"
       },
-      "situacao": "Exame (8)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS025",
@@ -3506,7 +3506,7 @@
         "grp_Trabalho I": "9.5",
         "grp_Trabalho II": "8.4"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "EB4CNS026",
@@ -3547,7 +3547,7 @@
         "grp_Trabalho I": "7.3",
         "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (7)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "EB4CNS027",
@@ -3588,7 +3588,7 @@
         "grp_Trabalho I": "7.3",
         "grp_Trabalho II": "9.8"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (4)"
     },
     {
       "id": "ED1INF001",
@@ -11000,7 +11000,7 @@
         "grp_Trabalho V": ""
       },
       "dataCriacao": 1796256000000,
-      "situacao": "Exame (5)"
+      "situacao": "Exame (3)"
     }
   ],
   "planilhasColunasPorCadeira": {
