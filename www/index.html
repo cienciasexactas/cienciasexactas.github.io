@@ -178,7 +178,7 @@
             <div class="dropdown">
                 <a href="#teoria-de-probabilidade">Probabilidade</a>
                 <div class="dropdown-content">
-                    <a href="#teorema-de-bayes">Teorema de Bayes</a>
+                    <a href="#variavel-aleatoria-discreta">Teorema de Bayes</a>
                     <a href="#variaveis-aleatorias">Variáveis Aleatórias</a>
                     <!-- Submenu 1: Distribuição de Probabilidades -->
                     <div class="dropdown">
@@ -4226,12 +4226,423 @@
         </section>
 
         <!-- TEORIA DE PROBABILIDADE (MENU PRINCIPAL) -->
-        <section id="teoria-de-probabilidade" class="conteudo-seccao" data-grupo="estat2">
-            <h2>TEORIA DE PROBABILIDADE</h2>
+        <section id="teoria-de-probabilidade" class="conteudo-seccao" data-grupo="probabilidade" data-capitulo="17">
+            <h2>NOÇÕES DE PROBABILIDADE</h2>
             <div class="texto-livreAuto">
 
-                Espaço dedicado aos conteúdos computacionais, inferência estatística e modelação avançada aplicada à
-                investigação científica e académica.
+                O presente texto de apoio pedagógico apresenta os fundamentos matemáticos da teoria das probabilidades, partindo da distinção entre fenómenos determinísticos e aleatórios até aos teoremas centrais da inferência probabilística. A abordagem articula a intuição conceptual, a formalização conjuntista e a construção axiomática rigorosa necessária à modelação estatística e bioestatística.
+
+                <div class="texto-livreAuto">
+                    <h2>Fundamentos Espaciais e Teoria dos Eventos</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Fenómenos Determinísticos vs. Experimentos Aleatórios</h4>
+                </div>
+
+                Na análise quantitativa da realidade observável, os fenómenos dividem-se em duas categorias fundamentais: determinísticos e aleatórios.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Conceito e Caracterização</b>: Um fenómeno determinístico caracteriza-se por produzir resultados perfeitamente previsíveis quando repetido sob as mesmas condições experimentais (como a transição de fase de um sólido a uma dada temperatura). Em contrapartida, um experimento aleatório (ou experiência aleatória) consiste em qualquer processo de observação ou medição cujo resultado exato é intrinsecamente imprevisível antes da sua realização, devido à intervenção determinante do acaso.
+                        </li>
+                        <li>
+                            <b>Regularidade Estatística</b>: Apesar da imprevisibilidade individual de cada ensaio, a repetição sucessiva de um experimento aleatório sob condições essencialmente idênticas revela uma propriedade fundamental denominada regularidade estatística. À medida que o número de repetições aumenta, os resultados globais apresentam proporções estáveis, permitindo a modelação probabilística dos fenómenos.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Espaço Amostral (ou Espaço de Resultados)</h4>
+                </div>
+
+                O espaço amostral (geralmente denotado por $\Omega$ ou $S$) é definido como o conjunto de todos os resultados possíveis de um experimento aleatório. Cada elemento individual pertencente a $\Omega$ é designado por ponto amostral ou resultado elemental. Por exemplo, no lançamento de um dado equilibrado de seis faces, o espaço amostral é explicitado por $S = \{1, 2, 3, 4, 5, 6\}$.
+
+                Os espaços amostrais classificam-se com base na sua estrutura matemática:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Espaço Amostral Discreto Finito</b>: Contém um número finito de pontos amostrais, como o resultado da contagem de peças num lote.
+                        </li>
+                        <li>
+                            <b>Espaço Amostral Discreto Infinito Numerável</b>: O número de resultados é infinito, mas pode ser colocado em correspondência bijetiva com o conjunto dos números naturais ($\mathbb{N}$), tal como a contagem anual de acidentes rodoviários.
+                        </li>
+                        <li>
+                            <b>Espaço Amostral Contínuo</b>: Formado por um número infinito não numerável de pontos amostrais (geralmente intervalos da reta real $\mathbb{R}$), como a medição contínua da resistência elétrica ou do tempo de vida útil de um componente eletrónico.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Eventos e Álgebra de Eventos</h4>
+                </div>
+
+                Um evento (ou acontecimento) é formalmente definido como qualquer subconjunto do espaço amostral $\Omega$. Diz-se que o evento $A$ ocorreu se o resultado observado no experimento aleatório pertencer ao conjunto $A$.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Evento Elemental (ou Simples)</b>: Formado por um único ponto amostral.
+                        </li>
+                        <li>
+                            <b>Evento Certo</b>: Corresponde ao próprio espaço amostral $\Omega$, possuindo probabilidade máxima de ocorrência.
+                        </li>
+                        <li>
+                            <b>Evento Impossível</b>: Representado pelo conjunto vazio ($\emptyset$), não contendo qualquer ponto amostral.
+                        </li>
+                        <li>
+                            <b>Classe dos Eventos Aleatórios</b>: Corresponde ao conjunto de todos os subconjuntos de $\Omega$ (conjunto das partes ou $\sigma$-álgebra de eventos). Se $\Omega$ for finito e contiver $n$ elementos, a classe de eventos $\mathcal{F}(\Omega)$ conterá exatamente $2^n$ subconjuntos.
+                        </li>
+                    </ul>
+                </div>
+
+                As relações entre eventos são estruturadas através da teoria dos conjuntos:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>União ($A \cup B$ ou "A ou B")</b>: Representa o evento formado pelos pontos amostrais que pertencem a $A$, a $B$ ou a ambos, ocorrendo quando pelo menos um dos eventos se realiza.
+                        </li>
+                        <li>
+                            <b>Intersecção ($A \cap B$ ou "A e B")</b>: Representa o evento formado pelos pontos amostrais comuns a $A$ e a $B$, ocorrendo quando ambos se realizam simultaneamente.
+                        </li>
+                        <li>
+                            <b>Complementação ($\bar{A}$ ou $A^c$)</b>: Representa o evento formado por todos os pontos amostrais de $\Omega$ que não pertencem a $A$, ocorrendo quando $A$ não ocorre.
+                        </li>
+                    </ul>
+                </div>
+
+                As operações com eventos satisfazem as propriedades algébricas fundamentais:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Idempotentes</b>: $A \cap A = A$ e $A \cup A = A$.
+                        </li>
+                        <li>
+                            <b>Comutativas</b>: $A \cup B = B \cup A$ e $A \cap B = B \cap A$.
+                        </li>
+                        <li>
+                            <b>Associativas</b>: $A \cap (B \cap C) = (A \cap B) \cap C$ e $A \cup (B \cup C) = (A \cup B) \cup C$.
+                        </li>
+                        <li>
+                            <b>Distributivas</b>: $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ e $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$.
+                        </li>
+                        <li>
+                            <b>Leis de De Morgan</b>: $\overline{A \cap B} = \bar{A} \cup \bar{B}$ e $\overline{A \cup B} = \bar{A} \cap \bar{B}$.
+                        </li>
+                    </ul>
+                </div>
+
+                Uma coleção de eventos $\{A_1, A_2, \dots, A_n\}$ constitui uma <b>partição</b> do espaço amostral $\Omega$ se e somente se cumprir simultaneamente três condições formais:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Exclusão Mútua (Disjunção Dois a Dois)</b>: $A_i \cap A_j = \emptyset$ para todo $i \neq j$.
+                        </li>
+                        <li>
+                            <b>Cobertura Exaustiva</b>: A união de todos os eventos cobre integralmente o espaço amostral:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                \bigcup_{i=1}^{n} A_i = \Omega
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Probabilidade Estritamente Positiva</b>: Todos os eventos possuem probabilidade estritamente positiva: $P(A_i) > 0$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Definições e Axiomática da Probabilidade</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Perspetivas Histórico-Conceptuais</h4>
+                </div>
+
+                As abordagens históricas da probabilidade refletem diferentes interpretações do acaso e da informação disponível:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Definição Clássica de Laplace</b>: Formulada originalmente no âmbito dos jogos de azar, estabelece que, se um experimento aleatório apresentar um número finito de $n$ resultados possíveis, mutuamente exclusivos e equiprováveis (com igual probabilidade de ocorrência), a probabilidade de um evento $A$ composto por $m$ casos favoráveis é calculada por:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                P(A) = \frac{\text{número de casos favoráveis a } A}{\text{número total de casos possíveis}} = \frac{n_A}{n} = \frac{\#A}{\#\Omega}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Limitações da Abordagem Clássica</b>: A definição laplaciana apresenta restrições concetuais graves: (1) exige que o espaço amostral seja estritamente finito ($\#\Omega < +\infty$); (2) incorre num raciocínio circular ao definir probabilidade com base na premissa de que os eventos elementares são "igualmente prováveis"; e (3) torna-se inaplicável a fenómenos do mundo real onde os resultados não possuem simetria física.
+                        </li>
+                        <li>
+                            <b>Definição Frequencista</b>: Baseia-se na lei empírica das grandes séries. Se um experimento for repetido $N$ vezes sob as mesmas condições e o evento $A$ ocorrer $n_N(A)$ vezes, a frequência relativa é dada por $f_N(A) = \frac{n_N(A)}{N}$. A probabilidade do evento $A$ é definida como o limite para o qual essa frequência relativa estabiliza quando o número de ensaios tende para o infinito:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                P(A) = \lim_{N \to +\infty} f_N(A)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            <div>A limitação fundamental desta perspetiva reside na inviabilidade de aplicar o conceito a experimentos hipotéticos ou impossíveis de repetir sucessivamente.</div>
+                        </li>
+                        <li>
+                            <b>Definição Subjetivista</b>: A probabilidade subjetiva quantifica o grau de credibilidade ou convicção pessoal que um determinado indivíduo atribui à ocorrência de um evento, com base nas informações e evidências disponíveis no momento.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>A Construção Axiomática de Kolmogorov</h4>
+                </div>
+
+                Para superar as limitações das abordagens anteriores, Andrey Kolmogorov formalizou a probabilidade como uma medida definida sobre uma $\sigma$-álgebra de eventos $\mathcal{A}$ com contradomínio no intervalo real $[0, 1]$.
+
+                Uma função $P: \mathcal{A} \to [0, 1]$ é designada por função de probabilidade se e somente se satisfizer os três axiomas fundamentais:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Axioma 1 (Certeza / Normalização)</b>: A probabilidade do espaço amostral é igual à unidade:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                P(\Omega) = 1
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Axioma 2 (Não-Negatividade)</b>: A probabilidade atribuída a qualquer evento $A$ é não-negativa e limitada superiormente por $1$:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                0 \le P(A) \le 1, \quad \forall A \in \mathcal{A}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Axioma 3 ($\sigma$-Aditividade)</b>: Se $\{A_1, A_2, \dots\}$ for uma sequência contável de eventos mutuamente exclusivos ($A_i \cap A_j = \emptyset$ para todo $i \neq j$), a probabilidade da união é a soma das probabilidades individuais:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                P\left(\bigcup_{i=1}^{+\infty} A_i\right) = \sum_{i=1}^{+\infty} P(A_i)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Teoremas Decorrentes dos Axiomas</h4>
+                </div>
+
+                A partir da estrutura axiomática de Kolmogorov, derivam-se teoremas essenciais para o cálculo probabilístico:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Probabilidade do Evento Impossível</b>: A probabilidade do conjunto vazio é nula:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                P(\emptyset) = 0
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Teorema do Evento Complementar</b>: Para qualquer evento $A \subseteq \Omega$, a probabilidade do seu complementar $\bar{A}$ satisfaz:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                P(\bar{A}) = 1 - P(A)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Teorema da Soma (Regra da Adição Generalizada)</b>: Para quaisquer dois eventos $A$ e $B$ do mesmo espaço amostral:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                P(A \cup B) = P(A) + P(B) - P(A \cap B)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            <div>Caso $A$ e $B$ sejam mutuamente exclusivos ($A \cap B = \emptyset$), a expressão reduz-se à aditividade simples: $P(A \cup B) = P(A) + P(B)$.</div>
+                        </li>
+                        <li>
+                            <b>Generalização do Teorema da Soma para Três Eventos</b>: Para os eventos $A$, $B$ e $C$:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(A \cap C) - P(B \cap C) + P(A \cap B \cap C)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Probabilidade Condicional e Independência Estocástica</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Conceito e Formalização da Probabilidade Condicional</h4>
+                </div>
+
+                A ocorrência de informação adicional referente à realização prévia de um determinado evento $B$ altera a avaliação probabilística associada à ocorrência do evento $A$. Operacionalmente, a informação de que $B$ ocorreu atua reduzindo o espaço amostral de $\Omega$ para o próprio conjunto $B$.
+
+                Seja $B$ um evento tal que $P(B) > 0$. A probabilidade condicional de $A$ dado a ocorrência de $B$, denotada por $P(A|B)$, é expressa pela razão:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(A|B) = \frac{P(A \cap B)}{P(B)}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                A função condicional $P(\cdot|B)$ satisfaz rigorosamente os axiomas de Kolmogorov:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Normalização Condicional</b>: $P(\Omega|B) = 1$.
+                        </li>
+                        <li>
+                            <b>Não-Negatividade Condicional</b>: $0 \le P(A|B) \le 1$ para todo o evento $A$.
+                        </li>
+                        <li>
+                            <b>Aditividade Condicional</b>: Para eventos mutuamente exclusivos, $P\left(\bigcup A_i \mid B\right) = \sum P(A_i|B)$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Regra da Multiplicação (Teorema do Produto)</h4>
+                </div>
+
+                A partir da definição de probabilidade condicional, deriva-se a regra da multiplicação, que permite calcular a probabilidade da ocorrência simultânea de dois eventos:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(A \cap B) = P(A) \cdot P(B|A) = P(B) \cdot P(A|B)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Para a ocorrência simultânea de três eventos ($A$, $B$ e $C$), a expressão generaliza-se encadeadamente:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(A \cap B \cap C) = P(A) \cdot P(B|A) \cdot P(C|A \cap B)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Independência Estocástica vs. Exclusão Mútua</h2>
+                </div>
+
+                Dois eventos $A$ e $B$ são estatisticamente independentes se e somente se a ocorrência de um não alterar a probabilidade de ocorrência do outro. Formalmente, $A$ e $B$ são independentes se cumprirem a condição multiplicativa:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(A \cap B) = P(A) \cdot P(B)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Sob a premissa de independência estocástica, as probabilidades condicionais simplificam-se diretamente para as respetivas probabilidades marginais:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(A|B) = P(A) \quad \text{e} \quad P(B|A) = P(B)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Eventos Mutuamente Exclusivos</b>: Têm intersecção nula ($A \cap B = \emptyset$), o que implica que $P(A \cap B) = 0$. Se $P(A) > 0$ e $P(B) > 0$, o facto de $A$ ocorrer impede absolutamente a ocorrência de $B$ ($P(B|A) = 0 \neq P(B)$), demonstrando que eventos mutuamente exclusivos são estritamente dependentes.
+                        </li>
+                        <li>
+                            <b>Eventos Independentes</b>: Podem ocorrer simultaneamente, sendo a probabilidade da sua intersecção igual ao produto das suas probabilidades individuais ($P(A \cap B) = P(A) \cdot P(B) > 0$).
+                        </li>
+                        <li>
+                            <b>Independência Completa de Três Eventos</b>: Três eventos $A$, $B$ e $C$ são completamente independentes se e somente se cumprirem simultaneamente quatro condições: $P(A \cap B) = P(A) \cdot P(B)$, $P(A \cap C) = P(A) \cdot P(C)$, $P(B \cap C) = P(B) \cdot P(C)$ e $P(A \cap B \cap C) = P(A) \cdot P(B) \cdot P(C)$.
+                        </li>
+                    </ul>
+                </div>
+
+                <blockquote>
+                <b><g>Erro Conceptual Frequente</g></b>: Confundir independência estocástica com exclusão mútua constitui uma falha analítica recorrente. Quando dois eventos têm probabilidade estritamente positiva, a exclusão mútua implica dependência condicional ($P(B|A) = 0$), ao passo que a independência exige que a realização de um evento não altere a probabilidade do outro.
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h2>Teoremas Fundamentais da Inferência Probabilística</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Teorema da Probabilidade Total</h4>
+                </div>
+
+                Seja $\{A_1, A_2, \dots, A_n\}$ uma partição do espaço amostral $\Omega$ tal que $P(A_i) > 0$ para todo $i = 1, \dots, n$. Para qualquer evento $B \subseteq \Omega$, a sua probabilidade marginal é obtida pelo somatório das probabilidades das interseções de $B$ com cada elemento da partição.
+
+                Aplicando a regra da multiplicação a cada parcela disjunta, obtém-se a Lei da Probabilidade Total:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(B) = \sum_{i=1}^{n} P(A_i \cap B) = \sum_{i=1}^{n} P(A_i) \cdot P(B|A_i)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Teorema de Bayes e Atualização de Probabilidades</h4>
+                </div>
+
+                O Teorema de Bayes fornece o mecanismo matemático formal para a reavaliação de probabilidades à luz de nova informação empírica:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Probabilidade A Priori $P(A_i)$</b>: Representa a probabilidade inicial atribuída à hipótese ou evento $A_i$ antes de se conhecer o resultado do teste ou evidência $B$.
+                        </li>
+                        <li>
+                            <b>Probabilidade A Posteriori $P(A_i|B)$</b>: Representa a probabilidade atualizada do evento $A_i$, dado que a evidência $B$ foi efetivamente observada.
+                        </li>
+                    </ul>
+                </div>
+
+                Combinando a definição de probabilidade condicional com a Lei da Probabilidade Total, o Teorema de Bayes estabelece que:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(A_i|B) = \frac{P(A_i \cap B)}{P(B)} = \frac{P(A_i) \cdot P(B|A_i)}{\sum_{j=1}^{n} P(A_j) \cdot P(B|A_j)}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <blockquote>
+                <b><g>Relevância Bioestatística</g></b>: Na investigação médica e biológica, o Teorema de Bayes é a base para a interpretação de testes de diagnóstico, permitindo recalcular a probabilidade de um indivíduo ser efetivamente portador de uma patologia (hipótese $A_i$) mediante o resultado positivo ou negativo apresentado por um ensaio laboratorial (evidência $B$).
+                </blockquote>
 
             </div>
             <div class="bloco-container">
@@ -4268,12 +4679,184 @@
         </section>
 
         <!-- TEOREMA DE BAYES (SUB-MENU) -->
-        <section id="teorema-de-bayes" class="conteudo-seccao" data-grupo="estat2">
-            <h2>TEOREMA DE BAYES</h2>
+        <section id="variavel-aleatoria-discreta" class="conteudo-seccao" data-grupo="estat-probabilidade" data-capitulo="18">
+            <h2>VARIÁVEL ALEATÓRIA DISCRETA E DISTRIBUIÇÕES DISCRETAS DE PROBABILIDADE</h2>
             <div class="texto-livreAuto">
 
-                Espaço dedicado aos conteúdos computacionais, inferência estatística e modelação avançada aplicada à
-                investigação científica e académica.
+                Este texto de apoio pedagógico desenvolve a formalização matemática das variáveis aleatórias discretas, das respetivas funções de massa e de distribuição acumulada, das medidas de localização central e dispersão, e dos principais modelos probabilísticos discretos aplicados à estatística e à bioestatística.
+
+                <div class="texto-livreAuto">
+                    <h2>Conceito e Estrutura das Variáveis Aleatórias Discretas</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Definição Formal e Mapeamento no Contradomínio Real</h4>
+                </div>
+
+                Uma variável aleatória pode ser definida formalmente como uma função que associa a cada evento ou resultado pertencente ao espaço amostral de um experimento aleatório um único valor real. No âmbito da modelação quantitativa, diz-se que uma variável aleatória é discreta quando o conjunto de todos os valores que ela pode assumir (o seu contradomínio ou intervalo de variação) é constituído por um número finito ou por um número infinito numerável de elementos.
+
+                Em investigações bioestatísticas e epidemiológicas, exemplos típicos de variáveis aleatórias discretas incluem a contagem do número de pacientes curados após um ensaio clínico, o número de respostas corretas num teste diagnóstico, a contagem de lesões cariadas em exames odontológicos ou a ocorrência de colónias celulares numa placa de Petri.
+
+                A variável aleatória discreta $X$ atua como um operador de transformação matemática, estabelecendo uma correspondência bijetiva ou injetiva entre os pontos elementares do espaço amostral $\Omega$ e o conjunto discreto dos números reais $\mathbb{R}_X = \{x_1, x_2, \dots, x_n, \dots\}$. Desta forma, qualquer evento estruturado por $\{\omega \in \Omega : X(\omega) = x_i\}$ passa a ser algebricamente manipulável através do ponto real $x_i$ associado.
+
+                <div class="texto-livreAuto">
+                    <h4>Função de Massa de Probabilidade (f.m.p.)</h4>
+                </div>
+
+                A caracterização probabilística integral de uma variável aleatória discreta é formalizada através da sua função de probabilidade (também designada na literatura por função massa de probabilidade ou f.m.p.). A f.m.p., denotada por $p(x_i) = P(X = x_i)$, associa a cada valor possível $x_i$ do contradomínio a probabilidade exata de a variável aleatória assumir esse valor.
+
+                Para garantir a coerência com a teoria axiomática de Kolmogorov, qualquer função de massa de probabilidade deve satisfazer duas condições fundamentais:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Não-Negatividade</b>: $p(x_i) \ge 0$, para todo o valor $x_i \in \mathbb{R}_X$.
+                        </li>
+                        <li>
+                            <b>Soma Unitária (Normalização)</b>: A soma das probabilidades atribuídas a todos os pontos do contradomínio é estritamente igual à unidade:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                \sum_{i=1}^{n} p(x_i) = 1
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                A distribuição de probabilidades de uma variável aleatória discreta é comummente sintetizada por meio de tabelas de distribuição de frequência teórica ou por representações gráficas em diagrama de hastes/linhas verticais. Graficamente, a altura de cada haste erguida no ponto $x_i$ do eixo horizontal é estritamente proporcional à massa de probabilidade $P(X = x_i)$.
+
+                <div class="texto-livreAuto">
+                    <h4>Função de Distribuição Acumulada (f.d.a.)</h4>
+                </div>
+
+                A função de distribuição acumulada (f.d.a.), representada convencionalmente por $F(x)$ ou $F_X(x)$, quantifica a probabilidade acumulada de a variável aleatória $X$ assumir valores menores ou iguais a um número real arbitrário $x$. No caso discreto, a f.d.a. é obtida mediante a somatória das probabilidades pontuais de todos os valores $x_i$ que não excedem $x$:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    F(x) = P(X \le x) = \sum_{x_i \le x} P(X = x_i)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                A função de distribuição acumulada de uma variável discreta possui as seguintes propriedades analíticas essenciais:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Limites de Amplitude</b>: $0 \le F(x) \le 1$, verificando-se que $\lim_{x \to -\infty} F(x) = 0$ e $\lim_{x \to +\infty} F(x) = 1$.
+                        </li>
+                        <li>
+                            <b>Monotonia Não-Decrescente</b>: Se $a < b$, então $F(a) \le F(b)$.
+                        </li>
+                        <li>
+                            <b>Estrutura Descontínua em Degrau</b>: O gráfico de $F(x)$ exibe uma geometria em escada (função constante por partes, descontínua à esquerda e contínua à direita), na qual a magnitude da descontinuidade ou "degrau" verificada no ponto $X = a$ corresponde exatamente à probabilidade pontual $P(X = a)$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Medidas de Localização Central e Dispersão</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Valor Esperado (Esperança Matemática)</h4>
+                </div>
+
+                O valor esperado (ou esperança matemática, média populacional, denotado por $E(X)$ ou $\mu$) de uma variável aleatória discreta $X$ que assume os valores $\{x_1, x_2, \dots, x_n\}$ com respetivas probabilidades $\{p(x_1), p(x_2), \dots, p(x_n)\}$ é definido pela média ponderada dos seus valores possíveis, utilizando as probabilidades como pesos:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    E(X) = \mu = \sum_{i=1}^{n} x_i \cdot P(X = x_i)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Sob o ponto de vista físico e mecânico, a esperança matemática é análoga ao centro de gravidade ou centro de massa do sistema de probabilidades distribuído ao longo da reta real. Cumpre notar que, em termos gerais, o valor esperado $E(X)$ não necessita de coincidir com nenhum dos valores concretos pertencentes ao contradomínio da variável aleatória.
+
+                O operador esperança matemática obedece às seguintes propriedades algébricas fundamentais:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Esperança de uma Constante</b>: $E(c) = c$, para qualquer constante real $c$.
+                        </li>
+                        <li>
+                            <b>Linearidade da Esperança</b>: Para constantes reais $a$ e $b$, tem-se:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                E(aX + b) = a E(X) + b
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Aditividade com Múltiplas Variáveis</b>: Para duas variáveis aleatórias $X$ e $Y$, cumpre-se sempre $E(X \pm Y) = E(X) \pm E(Y)$, independentemente de haver ou não independência estocástica entre elas.
+                        </li>
+                        <li>
+                            <b>Desvio Central Nulo</b>: A esperança dos desvios de uma variável em relação à sua média é rigorosamente igual a zero, isto é, $E[X - E(X)] = 0$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Variância e Desvio-Padrão</h4>
+                </div>
+
+                A variância, representada por $\text{Var}(X)$, $V(X)$ ou $\sigma^2$, mede o grau de dispersão ou concentração da massa de probabilidade em torno do valor esperado $E(X)$. Formalmente, corresponde ao segundo momento central da variável, calculado como a média ponderada dos quadrados dos desvios entre cada valor $x_i$ e a média $\mu$:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    \text{Var}(X) = \sigma^2 = E\left[\left(X - E(X)\right)^2\right] = \sum_{i=1}^{n} (x_i - \mu)^2 \cdot P(X = x_i)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Para efeitos computacionais e de aplicação prática, utiliza-se a expressão simplificada obtida por expansão algébrica:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    \text{Var}(X) = E(X^2) - [E(X)]^2
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Dado que a variância é expressa no quadrado das unidades da variável original, emprega-se habitualmente o desvio-padrão $\sigma(X) = \sqrt{\text{Var}(X)}$ como medida de dispersão absoluta expressa na mesma escala dimensional dos dados observados.
+
+                A variância apresenta as seguintes propriedades operatórias essenciais:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Não-Negatividade</b>: $\text{Var}(X) \ge 0$, para qualquer variável aleatória $X$.
+                        </li>
+                        <li>
+                            <b>Variância de uma Constante</b>: $\text{Var}(c) = 0$, para qualquer valor constante $c \in \mathbb{R}$.
+                        </li>
+                        <li>
+                            <b>Efeito da Mudança de Escala e Origem</b>: Para constantes reais $a$ e $b$, aplica-se:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                \text{Var}(aX + b) = a^2 \text{Var}(X)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Soma de Variáveis Independentes</b>: Se $X$ e $Y$ forem variáveis aleatórias estocasticamente independentes, a variância da soma ou da diferença é dada por:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                \text{Var}(X \pm Y) = \text{Var}(X) + \text{Var}(Y)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
 
             </div>
         </section>
@@ -4298,6 +4881,203 @@
 
                 Espaço dedicado aos conteúdos computacionais, inferência estatística e modelação avançada aplicada à
                 investigação científica e académica.
+                                <div class="texto-livreAuto">
+                    <h2>Modelos Teóricos de Distribuições Discretas</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Distribuição Uniforme Discreta</h4>
+                </div>
+
+                A distribuição uniforme discreta constitui o modelo probabilístico mais elementar, aplicando-se a situações em que uma variável aleatória assume um número finito $n$ de valores distintos $\{x_1, x_2, \dots, x_n\}$, associando a cada um deles exatamente a mesma probabilidade de ocorrência. A sua f.m.p. é enunciada por:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(X = x_i) = \frac{1}{n}, \quad i = 1, 2, \dots, n
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                O valor esperado e a variância teórica de uma variável com distribuição uniforme discreta são determinados por:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    E(X) = \frac{1}{n} \sum_{i=1}^{n} x_i
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    \text{Var}(X) = \frac{1}{n} \sum_{i=1}^{n} x_i^2 - \left[\frac{1}{n} \sum_{i=1}^{n} x_i\right]^2
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                O exemplo clássico do lançamento de um dado perfeito de seis faces ilustra esta distribuição, atribuindo a probabilidade de $1/6$ a cada face, o que resulta num valor esperado $E(X) = 3,5$ e numa variância $\text{Var}(X) \approx 2,917$.
+
+                <div class="texto-livreAuto">
+                    <h4>Ensaio de Bernoulli e Distribuição de Bernoulli</h4>
+                </div>
+
+                Um ensaio de Bernoulli (ou prova de Bernoulli) consiste num experimento aleatório que admite unicamente dois resultados possíveis, convencionalmente categorizados como sucesso (representado pelo dígito $1$) e fracasso (representado pelo dígito $0$). A probabilidade de ocorrência de sucesso é denotada por $p$ ($0 \le p \le 1$) e a probabilidade de fracasso por $q = 1 - p$.
+
+                A variável aleatória $X$ que contabiliza o número de sucessos numa única prova de Bernoulli segue uma distribuição de Bernoulli com parâmetro $p$, expressa por $X \sim \text{Bern}(p)$. A sua função de probabilidade assume a forma analítica compacta:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(X = x) = p^x (1 - p)^{1-x}, \quad x \in \{0, 1\}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Os respetivos momentos de primeira e segunda ordem central são expressos por:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    E(X) = p \quad \text{e} \quad \text{Var}(X) = p(1 - p) = pq
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Distribuição Binomial</h4>
+                </div>
+
+                A distribuição binomial modela a variável aleatória $X$ correspondente ao número total de sucessos $k$ observados ao longo de $n$ repetições independentes e idênticas de um experimento de Bernoulli, mantendo-se a probabilidade de sucesso $p$ estritamente constante em todas as tentativas.
+
+                A função de massa de probabilidade de uma variável binomial $X \sim b(n, p)$ é formulada combinatorialmente por:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(X = k) = \binom{n}{k} p^k (1 - p)^{n-k}, \quad k = 0, 1, 2, \dots, n
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                onde $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ representa o coeficiente binomial correspondente às combinações de $n$ elementos tomados $k$ a $k$.
+
+                A simetria do modelo depende do valor de $p$: para $p = 0,5$, a distribuição é perfeitamente simétrica em redor da média; para $p < 0,5$, revela assimetria positiva (com cauda mais longa à direita); e para $p > 0,5$, apresenta assimetria negativa (com cauda mais pronunciada à esquerda).
+
+                Como a distribuição binomial resulta da soma de $n$ variáveis independentes de Bernoulli, a sua média e variância correspondem ao produto de $n$ pelos respetivos momentos de Bernoulli:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    E(X) = n \cdot p \quad \text{e} \quad \text{Var}(X) = n \cdot p \cdot (1 - p) = npq
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Distribuição Geométrica</h4>
+                </div>
+
+                A distribuição geométrica aplica-se à contagem do número de ensaios de Bernoulli independentes necessários até à realização do primeiro sucesso. Na parametrização em que a variável $X$ quantifica o número total de provas executadas até obter o primeiro sucesso (com contradomínio $X \in \{1, 2, 3, \dots\}$), a f.m.p. é dada por:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(X = x) = (1 - p)^{x-1} p, \quad x = 1, 2, 3, \dots
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Os seus parâmetros característicos de localização central e variabilidade são expressos por:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    E(X) = \frac{1}{p} \quad \text{e} \quad \text{Var}(X) = \frac{1 - p}{p^2}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                A distribuição geométrica destaca-se por ser a única distribuição discreta que possui a propriedade da falta de memória. Esta característica implica que a probabilidade condicional de serem necessárias mais do que $x$ tentativas adicionais, sabendo que já foram efetuadas $k$ tentativas sem sucesso, é independente do número $k$ de falhas previamente acumuladas:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(X > k + x \mid X > k) = P(X > x), \quad \forall k, x \in \mathbb{N}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Distribuição Binomial Negativa (Pascal)</h4>
+                </div>
+
+                A distribuição binomial negativa (também denominada distribuição de Pascal) constitui a generalização direta da distribuição geométrica. Ela modela a variável aleatória $X$ correspondente ao número total de ensaios de Bernoulli independentes que devem ser realizados até se alcançar um número prefixado de $k$ sucessos.
+
+                A f.m.p. de uma variável aleatória com distribuição binomial negativa $X \sim \text{BN}(k, p)$ é formalizada por:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(X = x) = \binom{x - 1}{k - 1} p^k (1 - p)^{x-k}, \quad x = k, k+1, k+2, \dots
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                A sua esperança matemática e variância são obtidas respetivamente por:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    E(X) = \frac{k}{p} \quad \text{e} \quad \text{Var}(X) = \frac{k(1 - p)}{p^2}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <blockquote>
+                <b><g>Distinção Estrutural entre Binomial e Binomial Negativa</g></b>: Na distribuição binomial fixa-se o número de ensaios $n$ para observar o número de sucessos $k$, ao passo que na distribuição binomial negativa fixa-se o número de sucessos $k$ para observar o número aleatório de tentativas $x$ necessárias para os atingir.
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h4>Distribuição Hipergeométrica</h4>
+                </div>
+
+                A distribuição hipergeométrica descreve o número de sucessos $k$ obtidos numa amostra de dimensão $n$ extraída aleatoriamente e sem reposição de uma população finita de dimensão $N$, na qual existem exatamente $M$ elementos portadores da característica de interesse (sucessos) e $N - M$ elementos destituídos dessa característica (fracassos).
+
+                Devido à ausência de reposição durante a amostragem, as tentativas sucessivas são estocasticamente dependentes, variando a probabilidade de sucesso a cada unidade retirada. A função de probabilidade hipergeométrica é dada pela razão de combinações:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(X = k) = \frac{\binom{M}{k} \binom{N - M}{n - k}}{\binom{N}{n}}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                O valor esperado e a variância da distribuição hipergeométrica integram o fator de correção para populações finitas $(N - n)/(N - 1)$:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    E(X) = n \cdot \frac{M}{N} \quad \text{e} \quad \text{Var}(X) = n \cdot \frac{M}{N} \left(1 - \frac{M}{N}\right) \cdot \left(\frac{N - n}{N - 1}\right)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Quando a dimensão populacional $N$ é substancialmente grande em comparação com a dimensão amostral $n$ (convencionalmente quando $n < 0,1 N$), o impacto da não reposição torna-se negligenciável. Nestas circunstâncias, a distribuição hipergeométrica converge e pode ser aproximada pela distribuição binomial de parâmetros $n$ e $p = M/N$.
+
+                <div class="texto-livreAuto">
+                    <h4>Distribuição de Poisson</h4>
+                </div>
+
+                A distribuição de Poisson destina-se a modelar a contagem do número de ocorrências de eventos raros (com probabilidade individual de sucesso muito reduzida, $p \to 0$) ao longo de um suporte de exposição contínuo fixado (como intervalos de tempo, áreas, volumes ou extensões físicas). Aplicações biológicas comuns englobam a contagem de mutações por unidade de genoma, o número de acidentes vasculares por ano numa comunidade ou a contagem de colónias bacterianas por unidade de superfície.
+
+                Seja $X$ a variável aleatória discreta que quantifica o número de sucessos $k$ na unidade de exposição estabelecida. A distribuição de Poisson depende de um único parâmetro $\lambda > 0$, que representa a taxa média de ocorrências no intervalo. A sua f.m.p. é dada por:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}, \quad k = 0, 1, 2, \dots
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Uma propriedade teórica fundamental e distintiva do modelo de Poisson é a igualdade estrita entre o seu valor esperado e a sua variância:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    E(X) = \text{Var}(X) = \lambda
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                A distribuição de Poisson deriva matematicamente como a distribuição limite do modelo binomial. Quando o número de ensaios $n$ é elevado ($n \to \infty$ ou $n > 20$) e a probabilidade de sucesso $p$ é muito pequena ($p \to 0$ ou $p < 0,1$), de tal forma que o produto $n \cdot p = \lambda$ se mantenha constante e moderado, a distribuição binomial $b(n, p)$ pode ser aproximada com elevada precisão pela distribuição de Poisson com parâmetro $\lambda = np$.
 
             </div>
             <div class="bloco-container">
