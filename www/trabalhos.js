@@ -85,7 +85,7 @@ async function fetchTrabalhosComTimeout(url, options = {}, timeoutMs = TIMEOUT_T
  */
 function obterContainerTrabalhos() {
   return (
-    document.getElementById("trabalhos-praticos-container") ||
+    document.getElementById("testes-e-exames") ||
     document.getElementById("lista-trabalhos-container") ||
     document.getElementById("trabalhos-lista") ||
     document.getElementById("lista-colaborativos-container") ||
