@@ -413,7 +413,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Configuração Global do MathJax v3
 window.MathJax = {
+  loader: {
+    load: ['[tex]/boldsymbol']
+  },
   tex: {
+    packages: { '[+]': ['boldsymbol'] },
     inlineMath: [['$', '$'], ['\\(', '\\)']],
     displayMath: [['$$', '$$'], ['\\[', '\\]']],
     processEscapes: true

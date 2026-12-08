@@ -180,7 +180,7 @@
                 <div class="dropdown-content">
                     <!-- Submenu 1: Distribuição de Probabilidades -->
                     <div class="dropdown">
-                        <a href="#variavel-aleatoria">Variáveis Aleatórias</a>
+                        <a href="#variaveis-aleatorias">Variáveis Aleatórias</a>
                         <div class="dropdown-content">
                             <a href="#distribuicao-discreta-de-probabilidade">Distribuições Discretas</a>
                             <a href="#distribuicao-continua-de-probabilidade">Distribuições Contínuas</a>
@@ -203,25 +203,25 @@
                             <a href="#estimacao-por-intervalo">Estimação por Intervalo</a>
                         </div>
                     </div>
-                    <a href="#inferencia-testes-de-hipoteses">Testes de Hipóteses</a>
+                    <!-- Submenu 1: Teoria de Decisão -->
+                    <div class="dropdown">
+                        <a href="#testes-de-hipoteses">Testes de Hipóteses</a>
+                        <div class="dropdown-content">
+                            <a href="#testes-parametricos">Testes Paramétricos</a>
+                            <a href="#testes-nao-parametricos">Testes Não-Paramétricos</a>
+                        </div>
+                    </div>
                     <a href="#exercicios-estatísticaii">Exercícios Propostos</a>
                 </div>
             </div>
 
             <!-- MENU: MODELOS DE REGRESSÃO (Com Submenus em Cascata) -->
             <div class="dropdown">
-                <a href="#modelos-de-regressao">Regressão</a>
+                <a href="#modelos-lineares">Regrssão</a>
                 <div class="dropdown-content">
-                    <!-- Submenu 1: Probabilidade -->
-                    <div class="dropdown">
-                        <a href="#regressao-multipla">Regressão Linear</a>
-                        <div class="dropdown-content">
-                            <a href="#regressao-multipla">Regressão Multipla</a>
-                            <a href="#regressao-multivariada">Regressão Multivariada</a>
-                        </div>
-                    </div>
+                    <a href="#regressão-linear-simples">Regressão L. Simples</a>
+                    <a href="#regressão-linear-multipla">Regressão L. Multipla</a>
                     <a href="#regressao-logistica">Regressão Logística</a>
-                    <a href="#exercicios-regressão">Exercícios Propostos</a>
                 </div>
             </div>
 
@@ -5168,7 +5168,7 @@
                     </div>
                     <p>Conheça os cursos de licenciatura e pós-graduação disponíveis na USTP, distribuídos por várias
                         áreas do saber.</p>
-                    <a href="#distribuicao-discretas" class="bloco-btn">Ver Cursos</a>
+                    <a href="#distribuicao-discreta-de-probabilidades" class="bloco-btn">Ver Cursos</a>
                 </div>
 
                 <!-- BLOCO 2 -->
@@ -5179,7 +5179,7 @@
                     </div>
                     <p>Informações úteis para os estudantes, incluindo regulamentos, direitos e deveres, associações e
                         oportunidades disponíveis.</p>
-                    <a href="#distribuicao-continuas" class="bloco-btn">Área do Estudante</a>
+                    <a href="#distribuicao-continua-de-probabilidade" class="bloco-btn">Área do Estudante</a>
                 </div>
             </div>
         </section>
@@ -5416,7 +5416,6 @@
                 </div>
             </div>
         </section>
-
 
         <!-- MODELOS DE REGRESSÃO (MENU PRINCIPAL) -->
         <section id="modelos-de-regressao" class="conteudo-seccao" data-grupo="estat2">
@@ -6060,20 +6059,9 @@
 
 
         <!-- TESTE DE HIPÓTESES (SUB-MENU) -->
-        <section id="inferencia-testes-de-hipoteses" class="conteudo-seccao" data-grupo="estat2">
+        <section id="testes-de-hipoteses" class="conteudo-seccao" data-grupo="estat2">
             <h2>TESTE DE HIPÓTESES</h2>
-            <h2>TESTES DE HIPÓTESES PARAMÉTRICOS E NÃO-PARAMÉTRICOS</h2>
             <div class="texto-livreAuto">
-
-                O presente texto de apoio pedagógico desenvolve a metodologia formal dos testes de hipóteses estatísticos, abrangendo a lógica da decisão inferencial, os erros de decisão, o poder do teste e a distinção estrutural entre os procedimentos paramétricos e não-paramétricos, acompanhados das respetivas demonstrações e exemplos resolvidos.
-
-                <div class="texto-livreAuto">
-                    <h2>Fundamentos Metodológicos dos Testes de Hipóteses</h2>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <h4>Lógica Inferencial e Formulação de Hipóteses</h4>
-                </div>
 
                 O <b>teste de hipóteses</b> (ou ensaio de hipóteses) constitui uma regra de decisão formal que permite avaliar, com base nas evidências fornecidas por uma amostra aleatória, a plausibilidade de uma afirmação formulada sobre um parâmetro ou característica de uma população. Em qualquer teste, estabelecem-se duas hipóteses estatísticas mutuamente exclusivas e exaustivas:
 
@@ -6152,13 +6140,9 @@
         </section>
 
         <!-- ESTATÍSTICA INFERENCIAL (MENU PRINCIPAL) -->
-        <section id="estatistica-inferencial" class="conteudo-seccao" data-grupo="estat2">
-            <h2>ESTATÍSTICA INFERENCIAL</h2>
+        <section id="testes-parametricos" class="conteudo-seccao" data-grupo="estat2">
+            <h2>TESTES PARAMÉTRICOS</h2>
             <div class="texto-livreAuto">
-
-                <div class="texto-livreAuto">
-                    <h2>Testes Paramétricos</h2>
-                </div>
 
                 <div class="texto-livreAuto">
                     <h4>Teste $Z$ para a Média Populacional</h4>
@@ -6325,20 +6309,16 @@
                         <h3>Teoria de Decisão</h3>
                     </div>
                     Aplique modelos matemáticos e estatísticos para escolher a melhor estratégia diante de cenários de risco, incerteza e cenários competitivos.
-                    <a href="#inferencia-teoria-de-decisao" class="bloco-btn">Teste de Hipóteses</a>
+                    <a href="#testes-de-hipoteses" class="bloco-btn">Teste de Hipóteses</a>
                 </div>
             </div>
 
         </section>
 
         <!-- ESTATÍSTICA INFERENCIAL (MENU PRINCIPAL) -->
-        <section id="inferencia-teoria-de-amostragem" class="conteudo-seccao" data-grupo="estat2">
-            <h2>TEORIA DE AMOSTRAGEM</h2>
+        <section id="testes-nao-parametricos" class="conteudo-seccao" data-grupo="estat2">
+            <h2>TESTES NÃO-PARAMÉTRICOS</h2>
             <div class="texto-livreAuto">
-
-                <div class="texto-livreAuto">
-                    <h2>Testes Não-Paramétricos</h2>
-                </div>
 
                 <div class="texto-livreAuto">
                     <h4>Teste do Qui-Quadrado ($\chi^2$) de Aderência e de Independência</h4>
@@ -6455,15 +6435,227 @@
             </div>
         </section>
 
-        <!-- ESTATÍSTICA INFERENCIAL (MENU PRINCIPAL) -->
-        <section id="inferencia-teoria-de-estimacao" class="conteudo-seccao" data-grupo="estat2">
-            <h2>TEORIA DE ESTIMAÇÃO</h2>
+
+        <!-- MODELOS DE REGRESSÃO (MENU PRINCIPAL) -->
+        <section id="modelos-lineares" class="conteudo-seccao" data-grupo="estat-econometria" data-capitulo="7">
+            <h2>MODELOS LINEARES GENERALIZADOS</h2>
             <div class="texto-livreAuto">
 
-            <h2>REGRESSÃO LINEAR SIMPLES E MÚLTIPLA</h2>
-            <div class="texto-livreAuto">
+                Os <b>Modelos Lineares Generalizados (MLG)</b> surgem de forma consolidada, do ponto de vista teórico, a partir dos trabalhos de Nelder e Wedderburn (1972, apud Fávero &amp; Belfiore, 2017), fornecendo uma abordagem unificada para a modelação de diversos tipos de variáveis resposta. Os referidos autores acrescentam ainda que os Modelos Lineares Generalizados representam um grupo de modelos de regressão lineares e exponenciais não lineares, nos quais a variável dependente possui, por exemplo, distribuição Normal, Bernoulli, Binomial, Poisson ou Poisson-Gama.
 
-                O presente texto de apoio pedagógico desenvolve a especificação, a estimação por Mínimos Quadrados Ordinários (MQO), as propriedades finitas, a inferência estatística e o diagnóstico de pressupostos dos modelos de <b>Regressão Linear Simples (RLS)</b> e <b>Regressão Linear Múltipla (RLM)</b> em forma escalar e matricial, com aplicações orientadas em estatística, bioestatística e econometria.
+                Segundo Myers, Montgomery, Vining e Robinson (2012), todo modelo linear generalizado é composto por três elementos fundamentais:
+
+                <div class="texto-livreAuto">
+                    <ol class="romano-minusculo">
+                        <li>
+                            <b>Componente Aleatório</b>: a distribuição da variável de resposta (às vezes denominada estrutura de erro);
+                        </li>
+                        <li>
+                            <b>Componente Sistemático</b>: um preditor linear que envolve as variáveis explicativas ou covariáveis;
+                        </li>
+                        <li>
+                            <b>Função de Ligação</b>: uma função que conecta o preditor linear à média esperada da variável resposta.
+                        </li>
+                    </ol>
+                </div>
+
+                Assim, um Modelo Linear Generalizado pode ser formulado como (Fávero &amp; Belfiore, 2017):
+
+                <div class="equacao" id="equacao-7">
+                    \begin{equation}
+                    \eta_{j} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                em que $\eta_j$ representa a função de ligação canónica, $\beta_{0}$ é o termo constante (intercepto) e $\beta_{i}$ ($i = 1, 2, 3, \dots, p$) são os coeficientes associados a cada variável explicativa, correspondendo aos parâmetros a serem estimados. As variáveis $X_{ij}$ representam as variáveis explicativas (métricas ou <i>dummies</i>) e o subscrito $j$ indica cada uma das observações da amostra ($j = 1, 2, 3, \dots, n$, sendo $n$ a dimensão da amostra).
+
+                <div class="texto-livreAuto">
+                    <h4>Casos Particulares dos Modelos Lineares Generalizados</h4>
+                </div>
+
+                São considerados casos particulares dos Modelos Lineares Generalizados — definidos em função das características da variável dependente, da sua distribuição de probabilidade e da respetiva função de ligação canónica — os seguintes modelos:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Modelo de Regressão Linear Simples/Múltipla</b>: Em que $\hat{Y}_{j}$ representa o valor esperado da variável dependente $Y$, de natureza quantitativa e com distribuição Normal:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                \hat{Y}_{j} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Modelo de Regressão com Transformação de Box-Cox</b>: Em que $\lambda$ é o parâmetro da transformação de Box-Cox que maximiza a aderência à normalidade da distribuição da nova variável gerada a partir da variável $Y$ original:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                \frac{Y_{j}^{\lambda} - 1}{\lambda} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Modelo de Regressão Logística Binária</b>: Em que $p_{j}$ é a probabilidade de ocorrência do evento de interesse definido por $Y = 1$, considerando que a variável dependente $Y$ é do tipo <i>dummy</i> (binária):
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                \ln\left(\frac{p_{j}}{1 - p_{j}}\right) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Modelo de Regressão Logística Multinomial</b>: Em que $p_{j_m}$ ($m = 1, 2, 3, \dots, M - 1$) representa a probabilidade de ocorrência de cada uma das $M$ categorias da variável dependente $Y$:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                \ln\left(\frac{p_{j_m}}{1 - p_{j_m}}\right) = \beta_{0m} + \beta_{1m}X_{1j} + \beta_{2m}X_{2j} + \beta_{3m}X_{3j} + \dots + \beta_{pm}X_{pj}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Modelo de Regressão de Poisson para Dados de Contagem</b>: Em que $\lambda_j$ é o valor esperado da quantidade de ocorrências do fenómeno representado pela variável dependente $Y$, a qual apresenta dados de contagem com distribuição de Poisson:
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                \ln(\lambda_{j}) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Modelo de Regressão Binomial Negativo para Dados de Contagem</b>: Em que $\mu_j$ é o valor esperado da quantidade de ocorrências do fenómeno representado pela variável dependente $Y$, apresentando dados de contagem com distribuição Poisson-Gama (Binomial Negativa):
+
+                            <div class="equacao" id="equacao-58">
+                                \begin{equation}
+                                \ln(\mu_{j}) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Estimação de Parâmetros nos MLG</h4>
+                </div>
+
+                De acordo com Myers et al. (2012), a classe dos Modelos Lineares Generalizados permite ajustar modelos de regressão para dados cuja variável resposta segue qualquer distribuição pertencente à <b>família exponencial</b>, a qual abrange, entre outras, as distribuições Normal, Binomial, Poisson, Geométrica, Binomial Negativa, Exponencial, Gama e Normal Inversa.
+
+                A família exponencial constitui uma classe geral de distribuições que engloba diversas distribuições conhecidas como casos especiais. A sua função de densidade de probabilidade (ou função de probabilidade) para uma resposta observada $y$ pode ser expressa na seguinte forma geral:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    f(y; \theta, \phi) = \exp\left( \frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi) \right)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                em que $a(\cdot)$, $b(\cdot)$ e $c(\cdot)$ são funções específicas associadas à distribuição. O parâmetro $\theta$ representa o parâmetro de localização (ou parâmetro natural/canónico) da distribuição, enquanto a função $a(\phi)$ assume, em geral, a forma $a(\phi) = \frac{\phi}{\omega}$, onde $\omega$ é um peso ou constante conhecida.
+
+                A estimação dos parâmetros em modelos lineares generalizados é usualmente realizada através do <b>Método da Máxima Verosimilhança</b>. Contudo, como o sistema envolve equações não lineares, recorre-se a métodos numéricos iterativos — como o método de Newton-Raphson ou o algoritmo do Escore de Fisher — para a obtenção das soluções numéricas (Agresti, 2012).
+
+                Assim, segundo Myers et al. (2012), as estimativas dos parâmetros correspondem aos valores de $\boldsymbol{\beta}$ que maximizam a função de log-verosimilhança ($\mathcal{L}$), dada por:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    \mathcal{L} = \ln L(\boldsymbol{\beta}; \mathbf{y}) = \sum_{j=1}^{n} \left[ \frac{y_j \theta_j - b(\theta_j)}{a(\phi)} + c(y_j, \phi) \right]
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Considerando que o preditor linear é dado por $\eta_{j} = g(\mu_{j}) = \mathbf{x}_{j}'\boldsymbol{\beta}$, a derivada da função de log-verosimilhança em relação ao vetor de parâmetros $\boldsymbol{\beta}$ obtém-se através da regra da cadeia:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    \frac{\partial \mathcal{L}}{\partial \boldsymbol{\beta}} = \sum_{j=1}^{n} \frac{\partial \mathcal{L}_j}{\partial \theta_{j}} \frac{\partial \theta_{j}}{\partial \boldsymbol{\beta}} = \sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} \left( y_{j} - \frac{\partial b(\theta_j)}{\partial \theta_{j}} \right) \mathbf{x}_{j} \right] = \sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} (y_{j} - \mu_{j}) \mathbf{x}_{j} \right]
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Portanto, as estimativas de máxima verosimilhança dos parâmetros são obtidas igualando as equações de escore a zero:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    \sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} (y_{j} - \mu_{j}) \mathbf{x}_{j} \right] = \mathbf{0}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Nos casos em que $a(\phi)$ é uma constante comum a todas as observações, o sistema simplifica-se para $\sum_{j=1}^{n} \left[ (y_{j} - \mu_{j}) \mathbf{x}_{j} \right] = \mathbf{0}$, o que em representação matricial se expressa como:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    \mathbf{X}'(\mathbf{y} - \boldsymbol{\mu}) = \mathbf{0}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Myers et al. (2012) acrescentam ainda que, desde que as suposições do modelo (incluindo a escolha adequada da função de ligação) sejam satisfeitas, a solução $\mathbf{b}$ do sistema matricial anterior é assintoticamente não-viciada, ou seja, $E(\mathbf{b}) = \boldsymbol{\beta}$, e a sua matriz de variância-covariância assintótica é dada por:
+
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    \text{Var}(\mathbf{b}) = \mathbf{I}^{-1}(\mathbf{b}) = [\mathbf{X}'\mathbf{V}\mathbf{X}]^{-1} \cdot [a(\phi)]^2
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                em que $\mathbf{V} = \text{diag}\{\sigma_{j}^{2}\}$, sendo que a variância $\sigma_{j}^{2}$ é uma função da média $\mu_j$ e depende da distribuição de probabilidade considerada.
+
+                <blockquote>
+                <b><g>Caso de Função de Ligação Não Canónica</g></b>: Caso se utilize uma função de ligação não canónica, a derivada da função de log-verosimilhança em relação a $\boldsymbol{\beta}$ assume a forma estendida $\frac{\partial \mathcal{L}}{\partial \boldsymbol{\beta}} = \sum_{j=1}^{n} \frac{\partial \mathcal{L}_j}{\partial \theta_{j}} \frac{\partial \theta_{j}}{\partial \eta_{j}} \frac{\partial \eta_{j}}{\partial \boldsymbol{\beta}} = \sum_{j=1}^{n} \left[ \frac{y_{j} - \mu_{j}}{a(\phi)} \left( \frac{\partial \theta_{j}}{\partial \eta_{j}} \right) \mathbf{x}_{j} \right]$, conduzindo em forma matricial ao sistema de equações de escore:
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    \mathbf{X}'\boldsymbol{\Delta}(\mathbf{y} - \boldsymbol{\mu}) = \mathbf{0}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+                <div>onde $\boldsymbol{\Delta} = \text{diag}\left\{ \frac{\partial \theta_{j}}{\partial \eta_{j}} \right\}$ é uma matriz diagonal contendo as derivadas das transformações. Consequentemente, a matriz de variância-covariância assintótica do estimador $\mathbf{b}$ passa a ser dada por:</div>
+                <div class="equacao" id="equacao-58">
+                    \begin{equation}
+                    \text{Var}(\mathbf{b}) = \mathbf{I}^{-1}(\mathbf{b}) = [\mathbf{X}' \boldsymbol{\Delta} \mathbf{V} \boldsymbol{\Delta} \mathbf{X}]^{-1} \cdot [a(\phi)]^2
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+                </blockquote>
+            </div>
+
+            <div class="bloco-container">
+
+                <!-- BLOCO 1 -->
+                <div class="bloco-card">
+                    <div class="bloco-topo">
+                        <span class="bloco-icone"><i class="fas fa-graduation-cap"></i></span>
+                        <h3>Estimação por Ponto</h3>
+                    </div>
+                    <p>Conheça os cursos de licenciatura e pós-graduação disponíveis na USTP, distribuídos por várias
+                        áreas do saber.</p>
+                    <a href="#estimacao-por-ponto" class="bloco-btn">Ver Cursos</a>
+                </div>
+
+                <!-- BLOCO 2 -->
+                <div class="bloco-card">
+                    <div class="bloco-topo">
+                        <span class="bloco-icone"><i class="fas fa-book-open"></i></span>
+                        <h3>Estimação por Intervalo</h3>
+                    </div>
+                    <p>Informações úteis para os estudantes, incluindo regulamentos, direitos e deveres, associações e
+                        oportunidades disponíveis.</p>
+                    <a href="#estimacao-por-intervalo" class="bloco-btn">Área do Estudante</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODELOS DE REGRESSÃO LINEAR SIMPLES (MENU PRINCIPAL) -->
+        <section id="regressão-linear-simples" class="conteudo-seccao" data-grupo="estat-econometria" data-capitulo="7">
+
+            <h2>REGRESSÃO LINEAR SIMPLES</h2>
+            <div class="texto-livreAuto">
 
                 <div class="texto-livreAuto">
                     <h2>Regressão Linear Simples (RLS) — Abordagem Escalar e Matricial</h2>
@@ -6580,6 +6772,39 @@
                         </li>
                     </ul>
                 </div>
+
+            </div>
+            <div class="bloco-container">
+
+                <!-- BLOCO 1 -->
+                <div class="bloco-card">
+                    <div class="bloco-topo">
+                        <span class="bloco-icone"><i class="fas fa-graduation-cap"></i></span>
+                        <h3>Estimação por Ponto</h3>
+                    </div>
+                    <p>Conheça os cursos de licenciatura e pós-graduação disponíveis na USTP, distribuídos por várias
+                        áreas do saber.</p>
+                    <a href="#estimacao-por-ponto" class="bloco-btn">Ver Cursos</a>
+                </div>
+
+                <!-- BLOCO 2 -->
+                <div class="bloco-card">
+                    <div class="bloco-topo">
+                        <span class="bloco-icone"><i class="fas fa-book-open"></i></span>
+                        <h3>Estimação por Intervalo</h3>
+                    </div>
+                    <p>Informações úteis para os estudantes, incluindo regulamentos, direitos e deveres, associações e
+                        oportunidades disponíveis.</p>
+                    <a href="#estimacao-por-intervalo" class="bloco-btn">Área do Estudante</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- MODELOS DE REGRESSÃO LINEAR MÚLTIPLA (MENU PRINCIPAL) -->
+        <section id="regressão-linear-multipla" class="conteudo-seccao" data-grupo="estat-econometria" data-capitulo="7">
+
+            <h2>REGRESSÃO LINEAR MÚLTIPLA</h2>
+            <div class="texto-livreAuto">
 
                 <div class="texto-livreAuto">
                     <h2>Regressão Linear Múltipla (RLM) em Forma Matricial ($k \ge 4$ Variáveis)</h2>
@@ -6933,124 +7158,6 @@
             </div>
         </section>
 
-        <!-- ESTIMAÇÃO POR PONTO (SUB-MENU) -->
-        <section id="estimacao-por-ponto" class="conteudo-seccao" data-grupo="estat2">
-            <h2>ESTIMAÇÃO POR PONTO</h2>
-            <div class="texto-livreAuto">
-
-                Espaço dedicado aos conteúdos computacionais, inferência estatística e modelação avançada aplicada à
-                investigação científica e académica.
-
-            </div>
-        </section>
-
-
-        <!-- ESTIMAÇÃO POR INTERVALO (SUB-MENU) -->
-        <section id="estimacao-por-intervalo" class="conteudo-seccao" data-grupo="estat2">
-            <h2>ESTIMAÇÃO POR INTERVALO</h2>
-            <div class="texto-livreAuto">
-
-                A inferência estatística tem como objetivo tirar conclusões sobre parâmetros populacionais com base em informações amostrais. Nesse contexto, os intervalos de confiança constituem uma ferramenta fundamental.
-
-                <blockquote>
-                Em repetições repetidas do processo de amostragem, aproximadamente $100(1 - \alpha)\%$ dos intervalos construídos conterão o verdadeiro valor do parâmetro.
-                </blockquote>
-
-                Diferentemente da estimação pontual — que fornece apenas um único valor como estimativa — a estimação por intervalo fornece um conjunto de valores plausíveis para o parâmetro de interesse, permitindo quantificar a incerteza associada à estimativa.
-
-                Seja $\theta$ um parâmetro populacional e $\hat{\theta}$ um estimador de $\theta$. Com base na distribuição de probabilidade de $\hat{\theta}$, é possível construir um intervalo da forma:
-
-                <div class="equacao-container">
-                $$ \hat{\theta}_1 \leq \theta \leq \hat{\theta}_2 $$
-                </div>
-
-                tal que a probabilidade de o intervalo conter o verdadeiro valor do parâmetro seja $(1 - \alpha)$, denominado nível de confiança.
-
-                O valor $\alpha \in (0,1)$ representa o nível de significância, isto é, a probabilidade de o intervalo não conter o parâmetro. Assim, temos que $1 - \alpha = \text{nível de confiança}$.
-
-                Um intervalo de confiança (IC) é, portanto, um intervalo aleatório que, em repetidas amostragens, contém o verdadeiro valor do parâmetro em aproximadamente $100(1 - \alpha)\%$ dos casos.
-
-                Formalmente, se $U$ e $V$ são estatísticas tais que:
-
-                <div class="equacao-container">
-                $$ P\left[(U < \theta < V) \mid \theta\right] = 1 - \alpha $$
-                </div>
-
-                então $(U, V)$ é um intervalo de confiança para $\theta$ com nível $100(1 - \alpha)\%$. A amplitude do intervalo está diretamente relacionada à incerteza da estimação: intervalos mais largos indicam maior incerteza, enquanto intervalos mais estreitos indicam maior precisão.
-
-                <div class="texto-livreAuto">
-                <h2>Interpretação</h2>
-                </div>
-
-                É importante destacar que o parâmetro $\theta$ é fixo, enquanto o intervalo é aleatório. Assim, não se diz que há uma probabilidade de $\theta$ estar no intervalo após sua construção; em vez disso, afirma-se que o método utilizado produz intervalos que contêm $\theta$ em uma proporção $(1 - \alpha)$ das amostras possíveis.
-
-                <mark style="background-color: #e74c3c; color: white;"><b>Exemplo</b>:</mark> Considere uma amostra de 500 indivíduos cuja média das alturas é $\bar{x} = 1{,}66$ m. Essa é uma estimativa pontual da média populacional $\mu$. Um intervalo de confiança de 95% poderia ser, por exemplo, $[1{,}58;\quad 1{,}68]$ m.
-
-                Isso significa que, ao repetir o procedimento de amostragem diversas vezes, cerca de 95% dos intervalos construídos dessa forma conteriam o verdadeiro valor de $\mu$.
-
-                Os intervalos de confiança fornecem não apenas uma estimativa para o parâmetro, mas também uma medida explícita da incerteza associada. Por isso, são amplamente utilizados para avaliar a precisão e a fiabilidade de resultados obtidos a partir de amostras.
-
-                <div class="texto-livreAuto">
-                <h2>Intervalo de Confiança para a Média</h2>
-                </div>
-
-                Quando queremos estimar a média de uma população através de uma amostra, temos dois casos distintos a considerar: quando a variância da população é conhecida e quando ela é desconhecida.
-
-                <div class="texto-livreAuto">
-                <h3><b><mark style="background-color: #e74c3c; color: white;">Cenário 1</mark></b>: Variância Populacional Conhecida</h3>
-                </div>
-
-                Considere uma amostra aleatória simples $X_1, X_2, \ldots, X_n$ proveniente de uma população com distribuição normal, com média $\mu$ desconhecida e variância $\sigma^2$ conhecida. Nesse caso, a média amostral $\bar{X}$ também possui distribuição normal, dada por:
-
-                <div class="equacao-container">
-                $$ \bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right) $$
-                </div>
-
-                Padronizando a variável, obtemos:
-
-                <div class="equacao-container">
-                $$ Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1) $$
-                </div>
-
-                isto é, $Z$ segue a distribuição normal padrão.
-
-                Para um nível de significância $\alpha$, consideramos os quantis $-z_{\alpha/2}$ e $z_{\alpha/2}$ tais que:
-
-                <div class="equacao-container">
-                $$ P\left(-z_{\alpha/2} \leq Z \leq z_{\alpha/2}\right) = 1 - \alpha $$
-                </div>
-
-                Substituindo a variável padronizada $Z$:
-
-                <div class="equacao-container">
-                $$ P\left(-z_{\alpha/2} \leq \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \leq z_{\alpha/2}\right) = 1 - \alpha $$
-                </div>
-
-                Reorganizando os termos isolando a média $\mu$ no centro da desigualdade, obtemos o intervalo formal:
-
-                <div class="equacao-container">
-                $$ P\left(\bar{X} - z_{\alpha/2}\frac{\sigma}{\sqrt{n}} < \mu < \bar{X} + z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\right) = 1 - \alpha $$
-                </div>
-
-                Para o caso específico de um nível de confiança de 95% ($\alpha = 0{,}05$), temos $z_{\alpha/2} = 1{,}96$, resultando em:
-
-                <div class="equacao-container">
-                $$ P\left(\bar{X} - 1{,}96\frac{\sigma}{\sqrt{n}} < \mu < \bar{X} + 1{,}96\frac{\sigma}{\sqrt{n}}\right) = 0{,}95 $$
-                </div>
-            </div>
-        </section>
-
-
-        <!-- TESTE DE HIPÓTESES (SUB-MENU) -->
-        <section id="inferencia-testes-de-hipoteses" class="conteudo-seccao" data-grupo="estat2">
-            <h2>TESTE DE HIPÓTESES</h2>
-            <div class="texto-livreAuto">
-
-                Espaço dedicado aos conteúdos computacionais, inferência estatística e modelação avançada aplicada à
-                investigação científica e académica.
-
-            </div>
-        </section>
 
         <!-- SECÇÃO PRINCIPAL: RECURSOS -->
         <section id="recursos" class="conteudo-seccao">
