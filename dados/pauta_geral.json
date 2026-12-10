@@ -11075,9 +11075,9 @@
       "estatuto": "Repetente",
       "curso": "gestao-empresa",
       "ano": "2026-2027",
-      "presenca": "",
-      "trabInd": "",
-      "trabGrp": "",
+      "presenca": 0,
+      "trabInd": null,
+      "trabGrp": null,
       "teste1": "",
       "teste2": "",
       "exame": "",
@@ -11109,6 +11109,25 @@
         "grp_Trabalho I": "",
         "grp_Trabalho II": ""
       },
+      "dataCriacao": 1796860800000,
+      "situacao": "Exame (0)"
+    },
+    {
+      "id": "GES2EMP036",
+      "senha": "SP15",
+      "nome": "Fábio Dos Santos Trouvada",
+      "cadeira": "Métodos Quantitativos I",
+      "estatuto": "Novo",
+      "curso": "contabilidade",
+      "ano": "2023-2024",
+      "presenca": "",
+      "trabInd": "",
+      "trabGrp": "",
+      "teste1": "",
+      "teste2": "",
+      "exame": "",
+      "notaProf": "",
+      "subNotas": {},
       "dataCriacao": 1796860800000,
       "situacao": "Pendente"
     }
