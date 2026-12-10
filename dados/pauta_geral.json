@@ -11002,6 +11002,25 @@
       },
       "dataCriacao": 1796256000000,
       "situacao": "Exame (3)"
+    },
+    {
+      "id": "GES2EMP035",
+      "senha": "PG37",
+      "nome": "Nilson Manuel",
+      "cadeira": "Métodos Quantitativos I",
+      "estatuto": "Novo",
+      "curso": "contabilidade",
+      "ano": "2023-2024",
+      "presenca": "",
+      "trabInd": "",
+      "trabGrp": "",
+      "teste1": "",
+      "teste2": "",
+      "exame": "",
+      "notaProf": "",
+      "subNotas": {},
+      "dataCriacao": 1796860800000,
+      "situacao": "Pendente"
     }
   ],
   "planilhasColunasPorCadeira": {
@@ -11337,6 +11356,11 @@
       ]
     },
     "gestao-iscgvsm_2025-2026_gestão_orçamental": {
+      "Presenças": [],
+      "Trabalhos Individuais": [],
+      "Trabalhos de Grupo": []
+    },
+    "contabilidade_2023-2024_métodos_quantitativos_i": {
       "Presenças": [],
       "Trabalhos Individuais": [],
       "Trabalhos de Grupo": []
