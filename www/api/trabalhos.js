@@ -1,6 +1,7 @@
 const CACHE_TRABALHOS_API_MS = 60 * 1000; // 60s de cache em memória na instância serverless
 const TIMEOUT_GITHUB_MS = 7000;
 const cacheTrabalhosMemoria = new Map();
+const cacheDatasPersistentePorArquivo = new Map(); // Chave: "<path>::<sha_ou_size>" -> data ISO
 
 async function fetchGithubComTimeout(url, headers, timeoutMs = TIMEOUT_GITHUB_MS) {
   const controller = new AbortController();
@@ -47,6 +48,47 @@ export default async function handler(req, res) {
       .join("/")}`;
   }
 
+  async function obterDataUltimaModificacaoArquivo(filePath, item) {
+    if (item && item.last_modified) {
+      return item.last_modified;
+    }
+
+    const caminhoLimpo = String(filePath || "").replace(/^\/+|\/+$/g, "");
+    if (!caminhoLimpo) {
+      return new Date().toISOString();
+    }
+
+    // Identifica a versão do ficheiro pelo sha (quando disponível) ou size
+    const versaoId = item?.sha || String(item?.size ?? "");
+    const chaveArquivo = `${caminhoLimpo}::${versaoId}`;
+
+    if (cacheDatasPersistentePorArquivo.has(chaveArquivo)) {
+      return cacheDatasPersistentePorArquivo.get(chaveArquivo);
+    }
+
+    try {
+      const commitsUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/commits?path=${encodeURIComponent(caminhoLimpo)}&per_page=1`;
+      const resp = await fetchGithubComTimeout(commitsUrl, headers);
+      if (resp.ok) {
+        const commits = await resp.json();
+        const dataCommit =
+          commits?.[0]?.commit?.committer?.date ||
+          commits?.[0]?.commit?.author?.date ||
+          null;
+        if (dataCommit) {
+          cacheDatasPersistentePorArquivo.set(chaveArquivo, dataCommit);
+          return dataCommit;
+        }
+      }
+    } catch (_) {
+      // Em caso de falha/limite no pedido de commit, recorre ao fallback padrão
+    }
+
+    const fallback = new Date().toISOString();
+    cacheDatasPersistentePorArquivo.set(chaveArquivo, fallback);
+    return fallback;
+  }
+
   async function listarRecursivo(caminhoPasta) {
     const caminhoLimpo = String(caminhoPasta || "").replace(/^\/+|\/+$/g, "");
     const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${caminhoLimpo
@@ -91,13 +133,14 @@ export default async function handler(req, res) {
         }
 
         if (item.type === "file") {
+          const dataModificacao = await obterDataUltimaModificacaoArquivo(item.path, item);
           return {
             name: item.name,
             path: item.path,
             type: "file",
             size: item.size,
             url: montarUrlRaw(item.path),
-            data: item.last_modified || new Date().toISOString()
+            data: dataModificacao
           };
         }
 

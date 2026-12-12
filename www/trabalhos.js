@@ -1,22 +1,26 @@
 // ============================================================================
 // MÓDULO DE GESTÃO DE TRABALHOS (trabalhos.js)
 // - Lê a árvore real do GitHub via API (?caminho=www/Trabalhos)
+// - Carrega datas-ficheiros.json (quando disponível) e guarda/reutiliza
+//   a data de última modificação de cada ficheiro no localStorage
 // - Exibe cartões de pasta (📁) com o nome de cada Curso (ordenados alfabeticamente)
 // - Ao clicar no curso, abre a vista compacta com múltiplas tabelas
-//   (uma por Unidade Curricular / pasta) empilhadas uma abaixo da outra
-// - Acesso direto sem código
+//   (uma por Unidade Curricular) empilhadas uma abaixo da outra
+// - Formata "Data de Envio" como "<ano_letivo> - dd/mm/yyyy" (sem hora)
 // ============================================================================
 
 let arvoreCompleta = null;              // Guarda o objeto { path, type, children } devolvido pela API
+let mapaDatasFicheiros = {};            // Mapa opcional carregado de datas-ficheiros.json
 const CAMINHO_RAIZ_TRABALHO = "www/Trabalhos";
 const CHAVE_CACHE_TRABALHO = "Trabalhos_Raiz";
+const CHAVE_CACHE_DATAS_FICHEIROS = `trabalhos_datas_ficheiros_${CHAVE_CACHE_TRABALHO}`;
 let origemDadosAtual = "api";           // "api" | "cache"
 let cursoAbertoRaw = null;              // null (vista de pastas dos cursos) | nome bruto do curso aberto
 
 const API_TRABALHOS_URL = "https://api-cienciasexactas.vercel.app/api/trabalhos";
 const RAW_GITHUB_BASE = "https://raw.githubusercontent.com/cienciasexactas/cienciasexactas.github.io/main/";
 
-const TTL_TRABALHOS_MS = 3 * 60 * 1000; // 3 minutos de validade do cache
+const TTL_TRABALHOS_MS = 3 * 60 * 1000; // 3 minutos de validade do cache da árvore
 const TIMEOUT_TRABALHOS_MS = 8000;     // 8 segundos de timeout para o fetch
 
 const NOMES_CURSOS = {
@@ -105,19 +109,126 @@ function formatarTamanhoArquivo(bytes) {
   return parseFloat((num / Math.pow(k, idx)).toFixed(2)) + " " + unidades[idx];
 }
 
+// ----------------------------------------------------------------------------
+// CACHE LOCAL E MANIFESTO DE DATAS DE ÚLTIMA MODIFICAÇÃO POR FICHEIRO
+// ----------------------------------------------------------------------------
+function lerMapaDatasLocalStorage() {
+  try {
+    const raw = localStorage.getItem(CHAVE_CACHE_DATAS_FICHEIROS);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function guardarMapaDatasLocalStorage(mapa) {
+  try {
+    localStorage.setItem(CHAVE_CACHE_DATAS_FICHEIROS, JSON.stringify(mapa));
+  } catch (_) { }
+}
+
+async function carregarMapaDatasFicheiros(forcarAtualizacao = false) {
+  try {
+    const sufixo = forcarAtualizacao ? `?t=${Date.now()}` : "";
+    const url = `${RAW_GITHUB_BASE}${codificarCaminhoRaw(CAMINHO_RAIZ_TRABALHO)}/datas-ficheiros.json${sufixo}`;
+    const resp = await fetchTrabalhosComTimeout(url, { cache: forcarAtualizacao ? "no-store" : "default" }, TIMEOUT_TRABALHOS_MS);
+    if (resp.ok) {
+      const json = await resp.json().catch(() => null);
+      if (json && typeof json === "object") {
+        mapaDatasFicheiros = json;
+        return;
+      }
+    }
+  } catch (_) {
+    // Se não existir datas-ficheiros.json, mantém o mapa atual / dados da API
+  }
+}
+
+function obterChaveVersaoFicheiro(item) {
+  const caminho = String(item?.path || item?.name || "");
+  const versao = item?.sha || String(item?.size ?? "");
+  return `${caminho}::${versao}`;
+}
+
+function normalizarDataIsoValida(dataCandidata) {
+  if (!dataCandidata) return null;
+  const d = new Date(dataCandidata);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+
+function sincronizarDatasFicheirosNaArvore(arvore) {
+  if (!arvore || !Array.isArray(arvore.children)) return arvore;
+
+  const mapaCache = lerMapaDatasLocalStorage();
+  let alterouMapa = false;
+
+  function processarNo(no) {
+    if (!no) return;
+    if (no.type === "file") {
+      const caminho = String(no.path || "");
+      const chaveVersao = obterChaveVersaoFicheiro(no);
+      const dataManifesto = caminho && mapaDatasFicheiros[caminho]
+        ? normalizarDataIsoValida(mapaDatasFicheiros[caminho])
+        : null;
+      const dataApi = normalizarDataIsoValida(no.data);
+
+      const dataResolvida = dataManifesto || (chaveVersao && mapaCache[chaveVersao]) || dataApi;
+
+      if (dataResolvida) {
+        no.data = dataResolvida;
+        if (chaveVersao && mapaCache[chaveVersao] !== dataResolvida) {
+          mapaCache[chaveVersao] = dataResolvida;
+          alterouMapa = true;
+        }
+      }
+    }
+
+    if (Array.isArray(no.children)) {
+      for (const filho of no.children) {
+        processarNo(filho);
+      }
+    }
+  }
+
+  processarNo(arvore);
+
+  if (alterouMapa) {
+    guardarMapaDatasLocalStorage(mapaCache);
+  }
+
+  return arvore;
+}
+
+/**
+ * Determina o ano letivo a partir da data da última modificação do ficheiro.
+ * Ex.: Outubro 2025 a Julho 2026 -> "2025/2026".
+ */
+function obterPeriodoAnoLectivo(dataObj) {
+  const ano = dataObj.getFullYear();
+  const mes = dataObj.getMonth() + 1; // 1 = Jan .. 12 = Dez
+  if (mes >= 8) {
+    return `${ano}/${ano + 1}`;
+  }
+  return `${ano - 1}/${ano}`;
+}
+
+/**
+ * Formata a data da última modificação no padrão:
+ * "<ano_letivo> - dd/mm/yyyy" (sem hora).
+ */
 function formatarDataArquivo(dataStr) {
-  if (typeof formatarData === "function") return formatarData(dataStr);
   if (!dataStr) return "N/A";
   const d = new Date(dataStr);
-  if (isNaN(d.getTime())) return "N/A";
-  return d.toLocaleDateString("pt-PT", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit"
-  });
+  if (Number.isNaN(d.getTime())) return "N/A";
+
+  const dia = String(d.getDate()).padStart(2, "0");
+  const mes = String(d.getMonth() + 1).padStart(2, "0");
+  const ano = d.getFullYear();
+  const periodo = obterPeriodoAnoLectivo(d);
+
+  return `${periodo} - ${dia}/${mes}/${ano}`;
 }
 
 function ordenarFicheirosTabela(lista) {
@@ -153,15 +264,17 @@ function lerCacheTrabalho(apenasValidos = false, ttlMs = TTL_TRABALHOS_MS) {
         const ts = Number(parsed.timestamp || 0);
         if (!ts || (Date.now() - ts) > ttlMs) continue;
       }
-      return parsed.dados;
+      return sincronizarDatasFicheirosNaArvore(parsed.dados);
     } catch (_) { }
   }
   return null;
 }
 
 function limparCacheTrabalho() {
+  mapaDatasFicheiros = {};
   try { localStorage.removeItem(`trabalhos_cache_${CHAVE_CACHE_TRABALHO}`); } catch (_) { }
   try { sessionStorage.removeItem(`trabalhos_sess_${CHAVE_CACHE_TRABALHO}`); } catch (_) { }
+  try { localStorage.removeItem(CHAVE_CACHE_DATAS_FICHEIROS); } catch (_) { }
 }
 
 function coletarFicheirosRecursivos(no) {
@@ -210,8 +323,7 @@ function extrairCursosOrdenados(arvore) {
 
     if (ficheirosDiretosNoCurso.length > 0) {
       entradaCurso.tabelas.push({
-        ano: "2026-2027",
-        pastaNome: formatarNomeUnidadeOuPasta(noCurso.name),
+        unidadeNome: formatarNomeUnidadeOuPasta(noCurso.name),
         ficheiros: ordenarFicheirosTabela(ficheirosDiretosNoCurso)
       });
     }
@@ -226,23 +338,21 @@ function extrairCursosOrdenados(arvore) {
 
       for (const noUc of subpastas) {
         entradaCurso.tabelas.push({
-          ano: noAno.name,
-          pastaNome: formatarNomeUnidadeOuPasta(noUc.name),
+          unidadeNome: formatarNomeUnidadeOuPasta(noUc.name),
           ficheiros: ordenarFicheirosTabela(coletarFicheirosRecursivos(noUc))
         });
       }
 
       if (ficheirosDiretos.length > 0) {
         entradaCurso.tabelas.push({
-          ano: noAno.name,
-          pastaNome: formatarNomeUnidadeOuPasta(noAno.name),
+          unidadeNome: formatarNomeUnidadeOuPasta(noAno.name),
           ficheiros: ordenarFicheirosTabela(ficheirosDiretos)
         });
       }
     }
 
     entradaCurso.tabelas.sort((a, b) =>
-      a.pastaNome.localeCompare(b.pastaNome, "pt", { sensitivity: "base" })
+      a.unidadeNome.localeCompare(b.unidadeNome, "pt", { sensitivity: "base" })
     );
   }
 
@@ -251,16 +361,17 @@ function extrairCursosOrdenados(arvore) {
   );
 }
 
-function renderizarTabelaUnidadeCurricularHtml(ano, pastaNome, ficheiros) {
+function renderizarTabelaUnidadeCurricularHtml(unidadeNome, ficheiros) {
   let html = `
-    <div style="margin-top:0; margin-bottom:10px;">
-      <p style="font-size:1rem; color:#333; margin:2px 0 4px 0; line-height:1.25;">
-        <strong>Ano Lectivo:</strong> ${escaparAtributoHtml(ano)} | <strong>Pasta:</strong> ${escaparAtributoHtml(pastaNome)}
+    <div style="margin-top:4px; margin-bottom:12px;">
+      <p style="font-size:1.12rem; margin:2px 0 5px 0; line-height:1.25;">
+        <strong style="color:#333;">Unidade Curricular:</strong>
+        <span style="color:#0056b3; font-weight:700;">${escaparAtributoHtml(unidadeNome)}</span>
       </p>
   `;
 
   if (!ficheiros || ficheiros.length === 0) {
-    html += `<p style="color:#666; font-style:italic; margin:2px 0;">Nenhum ficheiro encontrado nesta pasta.</p></div>`;
+    html += `<p style="color:#666; font-style:italic; margin:2px 0;">Nenhum ficheiro encontrado nesta Unidade Curricular.</p></div>`;
     return html;
   }
 
@@ -312,14 +423,13 @@ function renderizarDetalheCursoHtml(curso) {
   `;
 
   if (!curso.tabelas || curso.tabelas.length === 0) {
-    html += `<p style="color:#666; font-style:italic; margin-top:4px;">Nenhuma pasta ou Unidade Curricular encontrada neste curso.</p>`;
+    html += `<p style="color:#666; font-style:italic; margin-top:4px;">Nenhuma Unidade Curricular encontrada neste curso.</p>`;
     return html;
   }
 
   for (const tabela of curso.tabelas) {
     html += renderizarTabelaUnidadeCurricularHtml(
-      tabela.ano,
-      tabela.pastaNome,
+      tabela.unidadeNome,
       tabela.ficheiros
     );
   }
@@ -330,6 +440,8 @@ function renderizarDetalheCursoHtml(curso) {
 async function carregarArvoreTrabalhos(forcarAtualizacao = false) {
   const container = obterContainerTrabalhos();
   if (!container) return;
+
+  await carregarMapaDatasFicheiros(forcarAtualizacao);
 
   if (!forcarAtualizacao) {
     const cacheValido = lerCacheTrabalho(true, TTL_TRABALHOS_MS);
@@ -352,9 +464,9 @@ async function carregarArvoreTrabalhos(forcarAtualizacao = false) {
       throw new Error(dados.error || `Erro HTTP ${resp.status}`);
     }
 
-    arvoreCompleta = dados;
+    arvoreCompleta = sincronizarDatasFicheirosNaArvore(dados);
     origemDadosAtual = "api";
-    guardarCacheTrabalho(dados);
+    guardarCacheTrabalho(arvoreCompleta);
     renderizarExploradorTrabalhos();
   } catch (erro) {
     const detalheErro = erro && erro.name === "AbortError"
