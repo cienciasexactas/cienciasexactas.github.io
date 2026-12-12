@@ -4,9 +4,9 @@
 // - Carrega datas-ficheiros.json (quando disponível) e guarda/reutiliza
 //   a data de última modificação de cada ficheiro no localStorage
 // - Exibe cartões de pasta (📁) com o nome de cada Curso (ordenados alfabeticamente)
-// - Ao clicar no curso, abre a vista compacta com múltiplas tabelas
-//   (uma por Unidade Curricular) empilhadas uma abaixo da outra
-// - Formata "Data de Envio" como "<ano_letivo> - dd/mm/yyyy" (sem hora)
+// - Ao clicar no curso, abre a vista compacta com menu suspenso à frente do
+//   nome do curso para filtrar Unidades Curriculares (Nenhum / Todas / UC)
+// - Formata "Data de Envio" como "<ano_letivo> - dd/mmm" (sem hora)
 // ============================================================================
 
 let arvoreCompleta = null;              // Guarda o objeto { path, type, children } devolvido pela API
@@ -16,6 +16,7 @@ const CHAVE_CACHE_TRABALHO = "Trabalhos_Raiz";
 const CHAVE_CACHE_DATAS_FICHEIROS = `trabalhos_datas_ficheiros_${CHAVE_CACHE_TRABALHO}`;
 let origemDadosAtual = "api";           // "api" | "cache"
 let cursoAbertoRaw = null;              // null (vista de pastas dos cursos) | nome bruto do curso aberto
+let filtroUnidadeCurricular = "TODAS";   // "NENHUM" | "TODAS" | chave da unidade curricular
 
 const API_TRABALHOS_URL = "https://api-cienciasexactas.vercel.app/api/trabalhos";
 const RAW_GITHUB_BASE = "https://raw.githubusercontent.com/cienciasexactas/cienciasexactas.github.io/main/";
@@ -216,19 +217,23 @@ function obterPeriodoAnoLectivo(dataObj) {
 
 /**
  * Formata a data da última modificação no padrão:
- * "<ano_letivo> - dd/mm/yyyy" (sem hora).
+ * "<ano_letivo> - dd/mmm" (sem hora).
  */
 function formatarDataArquivo(dataStr) {
   if (!dataStr) return "N/A";
   const d = new Date(dataStr);
   if (Number.isNaN(d.getTime())) return "N/A";
 
+  const mesesAbrev = [
+    "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
+    "Jul", "Ago", "Set", "Out", "Nov", "Dez"
+  ];
+
   const dia = String(d.getDate()).padStart(2, "0");
-  const mes = String(d.getMonth() + 1).padStart(2, "0");
-  const ano = d.getFullYear();
+  const mes = mesesAbrev[d.getMonth()];
   const periodo = obterPeriodoAnoLectivo(d);
 
-  return `${periodo} - ${dia}/${mes}/${ano}`;
+  return `${periodo} - ${dia}/${mes}`;
 }
 
 function ordenarFicheirosTabela(lista) {
@@ -322,8 +327,10 @@ function extrairCursosOrdenados(arvore) {
     );
 
     if (ficheirosDiretosNoCurso.length > 0) {
+      const unidadeNome = formatarNomeUnidadeOuPasta(noCurso.name);
       entradaCurso.tabelas.push({
-        unidadeNome: formatarNomeUnidadeOuPasta(noCurso.name),
+        unidadeChave: normalizarChave(unidadeNome),
+        unidadeNome,
         ficheiros: ordenarFicheirosTabela(ficheirosDiretosNoCurso)
       });
     }
@@ -337,15 +344,19 @@ function extrairCursosOrdenados(arvore) {
       );
 
       for (const noUc of subpastas) {
+        const unidadeNome = formatarNomeUnidadeOuPasta(noUc.name);
         entradaCurso.tabelas.push({
-          unidadeNome: formatarNomeUnidadeOuPasta(noUc.name),
+          unidadeChave: normalizarChave(unidadeNome),
+          unidadeNome,
           ficheiros: ordenarFicheirosTabela(coletarFicheirosRecursivos(noUc))
         });
       }
 
       if (ficheirosDiretos.length > 0) {
+        const unidadeNome = formatarNomeUnidadeOuPasta(noAno.name);
         entradaCurso.tabelas.push({
-          unidadeNome: formatarNomeUnidadeOuPasta(noAno.name),
+          unidadeChave: normalizarChave(unidadeNome),
+          unidadeNome,
           ficheiros: ordenarFicheirosTabela(ficheirosDiretos)
         });
       }
@@ -364,9 +375,8 @@ function extrairCursosOrdenados(arvore) {
 function renderizarTabelaUnidadeCurricularHtml(unidadeNome, ficheiros) {
   let html = `
     <div style="margin-top:4px; margin-bottom:12px;">
-      <p style="font-size:1.12rem; margin:2px 0 5px 0; line-height:1.25;">
-        <strong style="color:#333;">Unidade Curricular:</strong>
-        <span style="color:#0056b3; font-weight:700;">${escaparAtributoHtml(unidadeNome)}</span>
+      <p style="font-size:1.12rem; margin:2px 0 25px 0; line-height:1.25;">
+        <strong style="color:#333;">Unidade Curricular:</strong> <span style="color: red; font-weight:700;">${escaparAtributoHtml(unidadeNome)}</span>
       </p>
   `;
 
@@ -411,23 +421,75 @@ function renderizarTabelaUnidadeCurricularHtml(unidadeNome, ficheiros) {
   return html;
 }
 
+function renderizarSeletorUnidadesCurricularesHtml(tabelas) {
+  const opcoes = [
+    `<option value="NENHUM" ${filtroUnidadeCurricular === "NENHUM" ? "selected" : ""}>Nenhum</option>`,
+    `<option value="TODAS" ${filtroUnidadeCurricular === "TODAS" ? "selected" : ""}>Todas</option>`
+  ];
+
+  for (const tabela of tabelas) {
+    const valorOpcao = tabela.unidadeChave || tabela.unidadeNome;
+    const valAttr = escaparAtributoHtml(valorOpcao);
+    const selAttr = filtroUnidadeCurricular === valorOpcao ? "selected" : "";
+    opcoes.push(
+      `<option value="${valAttr}" ${selAttr}>${escaparAtributoHtml(tabela.unidadeNome)}</option>`
+    );
+  }
+
+  return `
+    <select id="seletor-unidade-curricular"
+            onchange="selecionarUnidadeCurricular(this.value)"
+            aria-label="Selecionar Unidade Curricular"
+            style="min-width:210px; max-width:320px; padding:8px 14px; font-size:0.98rem; color:#111; background-color:#fff; border:2px solid #cbd5e1; border-radius:12px; outline:none; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,0.04);">
+      ${opcoes.join("")}
+    </select>
+  `;
+}
+
 function renderizarDetalheCursoHtml(curso) {
+  const temTabelas = Array.isArray(curso.tabelas) && curso.tabelas.length > 0;
+  let seletorHtml = "";
+
+  if (temTabelas) {
+    const chavesValidas = new Set([
+      "NENHUM",
+      "TODAS",
+      ...curso.tabelas.map(t => t.unidadeChave || t.unidadeNome)
+    ]);
+    if (!chavesValidas.has(filtroUnidadeCurricular)) {
+      filtroUnidadeCurricular = "TODAS";
+    }
+    seletorHtml = renderizarSeletorUnidadesCurricularesHtml(curso.tabelas);
+  }
+
   let html = `
     <button type="button" onclick="voltarParaPastasCursos()"
-            style="margin-top:0; margin-bottom:4px; padding:5px 10px; background:#6c757d; color:white; border:none; border-radius:4px; cursor:pointer; line-height:1.2;">
+            style="margin-top:0; margin-bottom:6px; padding:5px 10px; background:#6c757d; color:white; border:none; border-radius:4px; cursor:pointer; line-height:1.2;">
       ← Voltar às Pastas
     </button>
-    <h3 style="color:#0d3b66; font-size:1.3rem; margin-top:2px; margin-bottom:4px; border-bottom:2px solid #d90429; padding-bottom:3px; line-height:1.25;">
-      Curso: ${escaparAtributoHtml(curso.cursoNome)}
-    </h3>
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:2px; margin-bottom:8px; border-bottom:2px solid #d90429; padding-bottom:6px;">
+      <h3 style="color:#0d3b66; font-size:1.3rem; margin:0; line-height:1.25;">
+        Curso: ${escaparAtributoHtml(curso.cursoNome)}
+      </h3>
+      ${seletorHtml}
+    </div>
   `;
 
-  if (!curso.tabelas || curso.tabelas.length === 0) {
+  if (!temTabelas) {
     html += `<p style="color:#666; font-style:italic; margin-top:4px;">Nenhuma Unidade Curricular encontrada neste curso.</p>`;
     return html;
   }
 
-  for (const tabela of curso.tabelas) {
+  if (filtroUnidadeCurricular === "NENHUM") {
+    html += `<p style="color:#666; font-style:italic; margin-top:6px;">Nenhuma Unidade Curricular selecionada.</p>`;
+    return html;
+  }
+
+  const tabelasFiltradas = filtroUnidadeCurricular === "TODAS"
+    ? curso.tabelas
+    : curso.tabelas.filter(t => (t.unidadeChave || t.unidadeNome) === filtroUnidadeCurricular);
+
+  for (const tabela of tabelasFiltradas) {
     html += renderizarTabelaUnidadeCurricularHtml(
       tabela.unidadeNome,
       tabela.ficheiros
@@ -547,14 +609,21 @@ function renderizarExploradorTrabalhos(avisoErro = "") {
   container.innerHTML = html;
 }
 
+window.selecionarUnidadeCurricular = function (valor) {
+  filtroUnidadeCurricular = valor || "TODAS";
+  renderizarExploradorTrabalhos();
+};
+
 window.abrirPastaCurso = function (cursoRaw) {
   if (!cursoRaw) return;
   cursoAbertoRaw = cursoRaw;
+  filtroUnidadeCurricular = "TODAS";
   renderizarExploradorTrabalhos();
 };
 
 window.voltarParaPastasCursos = function () {
   cursoAbertoRaw = null;
+  filtroUnidadeCurricular = "TODAS";
   renderizarExploradorTrabalhos();
 };
 
@@ -565,6 +634,7 @@ window.forcarRecargaTrabalhos = function () {
 
 window.inicializarTrabalhos = function () {
   cursoAbertoRaw = null;
+  filtroUnidadeCurricular = "TODAS";
   carregarArvoreTrabalhos(false);
 };
 
