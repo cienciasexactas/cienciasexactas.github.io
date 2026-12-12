@@ -1,50 +1,24 @@
 // ============================================================================
 // MÓDULO DE GESTÃO DE TRABALHOS (trabalhos.js)
-// - Lê a árvore real do GitHub via API (?caminho=www/Trabalhos/...)
-// - Suporta apenas duas secções: "Trabalhos Individuais" e "Trabalhos de Grupo"
-// - Barra superior em grelha: "Trabalhos individuais", "Trabalhos de Grupo", "Limpar Filtros"
-// - Agrupa por Curso (#0d3b66 com sublinhado #d90429) e Ano Lectivo
-// - Solicita código da turma ao clicar na pasta e mostra tabela detalhada
+// - Lê a árvore real do GitHub via API (?caminho=www/Trabalho)
+// - Exibe cartões de pasta (📁) com o nome de cada Curso (ordenados alfabeticamente)
+// - Ao clicar no curso, abre a vista compacta com múltiplas tabelas
+//   (uma por Unidade Curricular / pasta) empilhadas uma abaixo da outra
+// - Acesso direto sem código
 // ============================================================================
 
-// Estado em memória da navegação e dos dados carregados
 let arvoreCompleta = null;              // Guarda o objeto { path, type, children } devolvido pela API
-let categoriaAtual = null;              // null | "Trabalhos Individuais" | "Trabalhos de Grupo"
+const CAMINHO_RAIZ_TRABALHO = "www/Trabalho";
+const CHAVE_CACHE_TRABALHO = "Trabalho";
 let origemDadosAtual = "api";           // "api" | "cache"
-let pastasDesbloqueadas = new Set();    // Guarda as chaves das pastas já autorizadas na sessão
+let cursoAbertoRaw = null;              // null (vista de pastas dos cursos) | nome bruto do curso aberto
 
-// Endpoint da API (lê recursivamente o repositório cienciasexactas.github.io)
 const API_TRABALHOS_URL = "https://api-cienciasexactas.vercel.app/api/trabalhos";
 const RAW_GITHUB_BASE = "https://raw.githubusercontent.com/cienciasexactas/cienciasexactas.github.io/main/";
 
-// Índices JSON estáticos gerados pelo GitHub Actions
-const INDICE_ESTATICO_TRABALHOS = {
-  "Trabalhos Individuais": "dados/trabalhos-individuais.json",
-  "Trabalhos de Grupo": "dados/trabalhos-grupo.json"
-};
-
-// Configurações de cache com TTL e timeout de rede
 const TTL_TRABALHOS_MS = 3 * 60 * 1000; // 3 minutos de validade do cache
 const TIMEOUT_TRABALHOS_MS = 8000;     // 8 segundos de timeout para o fetch
 
-// Códigos de acesso por curso (normalizados para comparação)
-const CODIGOS_CURSOS_TRABALHOS = {
-  "biologia": "L2BIO2026",
-  "cienciasnaturais": "CNA2026",
-  "matematica": "MAT2026",
-  "economia": "L5ECO2026",
-  "gestao-empresa": "GES2026",
-  "gestao-iscgvsm": "ISC2026",
-  "enfermagem-a": "ENFA2026",
-  "enfermagem-b": "CHEFEKATIA123",
-  "contabilidade": "CONT2026",
-  "agronomia": "AGR2026",
-  "turismo": "TUR2026",
-  "geografia": "GEO2026",
-  "educacao-infancia": "EDU2026"
-};
-
-// Nomes legíveis para pastas de curso caso o nome no GitHub venha em minúsculas ou com hífen
 const NOMES_CURSOS = {
   "biologia": "Licenciatura em Biologia",
   "cienciasnaturais": "Licenciatura em Ensino Básico - C. N. Sociais",
@@ -61,12 +35,8 @@ const NOMES_CURSOS = {
   "educacao-infancia": "Licenciatura em Educação de Infância"
 };
 
-// Prefixos de ficheiros de apoio/modelo que ficam sempre no topo da tabela
 const PREFIXOS_MODELO = ["Modelo_", "Template_", "Enunciado_", "Ficha_", "Lista_", "Base_", "Dados_"];
 
-/**
- * Executa fetch com AbortController e timeout para evitar esperas infinitas.
- */
 async function fetchTrabalhosComTimeout(url, options = {}, timeoutMs = TIMEOUT_TRABALHOS_MS) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -80,9 +50,6 @@ async function fetchTrabalhosComTimeout(url, options = {}, timeoutMs = TIMEOUT_T
   }
 }
 
-/**
- * Localiza o elemento HTML onde a interface de trabalhos será renderizada.
- */
 function obterContainerTrabalhos() {
   return (
     document.getElementById("testes-e-exames") ||
@@ -93,9 +60,6 @@ function obterContainerTrabalhos() {
   );
 }
 
-/**
- * Normaliza chaves (ex: "Gestão de Empresa" -> "gestao-empresa") para cruzar com códigos e nomes.
- */
 function normalizarChave(texto) {
   return String(texto || "")
     .normalize("NFD")
@@ -106,20 +70,20 @@ function normalizarChave(texto) {
     .replace(/^-+|-+$/g, "");
 }
 
-/**
- * Formata o nome do curso mantendo o texto original se já vier formatado (ex: "Economia").
- */
-function formatarNomeCurso(nomePastaCurso) {
-  const chave = normalizarChave(nomePastaCurso);
-  if (NOMES_CURSOS[chave] && nomePastaCurso === chave) {
-    return NOMES_CURSOS[chave];
-  }
-  return String(nomePastaCurso || "").replace(/_/g, " ");
+function formatarNomeUnidadeOuPasta(nomeRaw) {
+  return String(nomeRaw || "")
+    .replace(/_/g, " ")
+    .trim();
 }
 
-/**
- * Codifica cada segmento do caminho para URLs do raw.githubusercontent.com.
- */
+function formatarNomeCurso(nomePastaCurso) {
+  const chave = normalizarChave(nomePastaCurso);
+  if (NOMES_CURSOS[chave]) {
+    return NOMES_CURSOS[chave];
+  }
+  return formatarNomeUnidadeOuPasta(nomePastaCurso);
+}
+
 function codificarCaminhoRaw(caminho) {
   return String(caminho || "")
     .split("/")
@@ -128,9 +92,6 @@ function codificarCaminhoRaw(caminho) {
     .join("/");
 }
 
-/**
- * Escapa atributos HTML para uso seguro em strings geradas dinamicamente.
- */
 function escaparAtributoHtml(valor) {
   return String(valor || "")
     .replace(/&/g, "&amp;")
@@ -140,9 +101,6 @@ function escaparAtributoHtml(valor) {
     .replace(/>/g, "&gt;");
 }
 
-/**
- * Formata bytes para KB, MB ou GB.
- */
 function formatarTamanhoArquivo(bytes) {
   if (typeof formatarTamanho === "function") return formatarTamanho(bytes);
   const num = Number(bytes || 0);
@@ -153,9 +111,6 @@ function formatarTamanhoArquivo(bytes) {
   return parseFloat((num / Math.pow(k, idx)).toFixed(2)) + " " + unidades[idx];
 }
 
-/**
- * Formata datas no padrão pt-PT.
- */
 function formatarDataArquivo(dataStr) {
   if (typeof formatarData === "function") return formatarData(dataStr);
   if (!dataStr) return "N/A";
@@ -171,9 +126,6 @@ function formatarDataArquivo(dataStr) {
   });
 }
 
-/**
- * Ordena ficheiros: modelos/apoio primeiro e os restantes por data decrescente.
- */
 function ordenarFicheirosTabela(lista) {
   if (typeof ordenarFicheiros === "function") return ordenarFicheiros([...lista]);
   return [...lista].sort((a, b) => {
@@ -187,22 +139,16 @@ function ordenarFicheirosTabela(lista) {
   });
 }
 
-/**
- * Persiste a árvore recebida da API em localStorage e sessionStorage.
- */
-function guardarCacheCategoria(categoria, dados) {
+function guardarCacheTrabalho(dados) {
   const payload = JSON.stringify({ timestamp: Date.now(), dados });
-  try { localStorage.setItem(`trabalhos_cache_${categoria}`, payload); } catch (_) { }
-  try { sessionStorage.setItem(`trabalhos_sess_${categoria}`, payload); } catch (_) { }
+  try { localStorage.setItem(`trabalhos_cache_${CHAVE_CACHE_TRABALHO}`, payload); } catch (_) { }
+  try { sessionStorage.setItem(`trabalhos_sess_${CHAVE_CACHE_TRABALHO}`, payload); } catch (_) { }
 }
 
-/**
- * Lê a árvore em cache caso exista. Se `apenasValidos` for true, respeita o TTL.
- */
-function lerCacheCategoria(categoria, apenasValidos = false, ttlMs = TTL_TRABALHOS_MS) {
+function lerCacheTrabalho(apenasValidos = false, ttlMs = TTL_TRABALHOS_MS) {
   for (const ler of [
-    () => { try { return localStorage.getItem(`trabalhos_cache_${categoria}`); } catch (_) { return null; } },
-    () => { try { return sessionStorage.getItem(`trabalhos_sess_${categoria}`); } catch (_) { return null; } }
+    () => { try { return localStorage.getItem(`trabalhos_cache_${CHAVE_CACHE_TRABALHO}`); } catch (_) { return null; } },
+    () => { try { return sessionStorage.getItem(`trabalhos_sess_${CHAVE_CACHE_TRABALHO}`); } catch (_) { return null; } }
   ]) {
     const raw = ler();
     if (!raw) continue;
@@ -219,17 +165,11 @@ function lerCacheCategoria(categoria, apenasValidos = false, ttlMs = TTL_TRABALH
   return null;
 }
 
-/**
- * Apaga o cache guardado da categoria.
- */
-function limparCacheCategoria(categoria) {
-  try { localStorage.removeItem(`trabalhos_cache_${categoria}`); } catch (_) { }
-  try { sessionStorage.removeItem(`trabalhos_sess_${categoria}`); } catch (_) { }
+function limparCacheTrabalho() {
+  try { localStorage.removeItem(`trabalhos_cache_${CHAVE_CACHE_TRABALHO}`); } catch (_) { }
+  try { sessionStorage.removeItem(`trabalhos_sess_${CHAVE_CACHE_TRABALHO}`); } catch (_) { }
 }
 
-/**
- * Coleta todos os ficheiros de um nó de pasta recursivamente (ignorando .gitkeep e ficheiros ocultos).
- */
 function coletarFicheirosRecursivos(no) {
   const resultado = [];
   if (!no || !Array.isArray(no.children)) return resultado;
@@ -245,286 +185,87 @@ function coletarFicheirosRecursivos(no) {
   return resultado;
 }
 
-/**
- * Transforma a árvore { children: [ <curso> -> [ <ano> -> [ <pastas/ficheiros> ] ] ] }
- * em blocos estruturados por Curso, Ano Lectivo e Pastas clicáveis.
- */
-function extrairBlocosCursoAnoPastas(arvore, categoria) {
+function extrairCursosOrdenados(arvore) {
   const cursosNos = Array.isArray(arvore?.children)
     ? arvore.children.filter(n => n.type === "dir" && n.name && !n.name.startsWith("."))
     : [];
 
-  const blocos = [];
+  const mapaCursos = new Map();
 
   for (const noCurso of cursosNos) {
+    const cursoNome = formatarNomeCurso(noCurso.name);
+    const cursoChave = normalizarChave(noCurso.name);
+
+    if (!mapaCursos.has(noCurso.name)) {
+      mapaCursos.set(noCurso.name, {
+        cursoRaw: noCurso.name,
+        cursoChave,
+        cursoNome,
+        tabelas: []
+      });
+    }
+
+    const entradaCurso = mapaCursos.get(noCurso.name);
     const anosNos = Array.isArray(noCurso.children)
       ? noCurso.children.filter(n => n.type === "dir" && n.name && !n.name.startsWith("."))
       : [];
 
     for (const noAno of anosNos) {
-      const pastas = [];
-      const ficheirosDiretosNoAno = [];
+      const subpastas = (noAno.children || []).filter(
+        item => item.type === "dir" && item.name && !item.name.startsWith(".")
+      );
+      const ficheirosDiretos = (noAno.children || []).filter(
+        item => item.type === "file" && item.name && !item.name.startsWith(".")
+      );
 
-      for (const item of (noAno.children || [])) {
-        if (!item.name || item.name.startsWith(".")) continue;
-
-        if (item.type === "dir") {
-          // Cada subpasta dentro do ano letivo (ex: Trabalho_1) vira um cartão de pasta
-          pastas.push({
-            id: item.name,
-            nome: item.name.replace(/_/g, " "),
-            ficheiros: coletarFicheirosRecursivos(item)
-          });
-        } else if (item.type === "file") {
-          ficheirosDiretosNoAno.push(item);
-        }
-      }
-
-      // Se houver ficheiros soltos diretamente na pasta do ano letivo, agrupa num cartão próprio
-      if (ficheirosDiretosNoAno.length > 0) {
-        pastas.unshift({
-          id: "_ano_direto",
-          nome: categoria === "Trabalhos Individuais" ? "Trabalho Individual" : "Trabalho de Grupo",
-          ficheiros: ficheirosDiretosNoAno
-        });
-      }
-
-      if (pastas.length > 0) {
-        blocos.push({
-          cursoRaw: noCurso.name,
-          cursoChave: normalizarChave(noCurso.name),
-          cursoNome: formatarNomeCurso(noCurso.name),
+      for (const noUc of subpastas) {
+        entradaCurso.tabelas.push({
           ano: noAno.name,
-          pastas
+          pastaNome: formatarNomeUnidadeOuPasta(noUc.name),
+          ficheiros: ordenarFicheirosTabela(coletarFicheirosRecursivos(noUc))
+        });
+      }
+
+      if (ficheirosDiretos.length > 0) {
+        entradaCurso.tabelas.push({
+          ano: noAno.name,
+          pastaNome: formatarNomeUnidadeOuPasta(noAno.name),
+          ficheiros: ordenarFicheirosTabela(ficheirosDiretos)
         });
       }
     }
+
+    entradaCurso.tabelas.sort((a, b) =>
+      a.pastaNome.localeCompare(b.pastaNome, "pt", { sensitivity: "base" })
+    );
   }
 
-  return blocos;
+  return Array.from(mapaCursos.values()).sort((a, b) =>
+    a.cursoNome.localeCompare(b.cursoNome, "pt", { sensitivity: "base" })
+  );
 }
 
-/**
- * Renderiza a grelha superior com os três botões solicitados.
- */
-function renderizarSeletorTopoHtml() {
-  const ativoIndividual = categoriaAtual === "Trabalhos Individuais";
-  const ativoGrupo = categoriaAtual === "Trabalhos de Grupo";
-
-  return `
-    <div id="seletor-tipo-trabalhos" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin-bottom:20px;">
-      <button type="button"
-              onclick="selecionarTipoTrabalho('Trabalhos Individuais')"
-              style="padding:12px 14px; border-radius:8px; font-weight:700; font-size:0.95rem; cursor:pointer; transition:all 0.2s ease; border:2px solid ${ativoIndividual ? "#0d3b66" : "#ced4da"}; background:${ativoIndividual ? "#0d3b66" : "#f8f9fa"}; color:${ativoIndividual ? "#ffffff" : "#0d3b66"};">
-        Trabalhos individuais
-      </button>
-
-      <button type="button"
-              onclick="selecionarTipoTrabalho('Trabalhos de Grupo')"
-              style="padding:12px 14px; border-radius:8px; font-weight:700; font-size:0.95rem; cursor:pointer; transition:all 0.2s ease; border:2px solid ${ativoGrupo ? "#0d3b66" : "#ced4da"}; background:${ativoGrupo ? "#0d3b66" : "#f8f9fa"}; color:${ativoGrupo ? "#ffffff" : "#0d3b66"};">
-        Trabalhos de Grupo
-      </button>
-
-      <button type="button"
-              onclick="limparFiltrosTrabalhos()"
-              style="padding:12px 14px; border-radius:8px; font-weight:700; font-size:0.95rem; cursor:pointer; transition:all 0.2s ease; border:2px solid #d90429; background:#ffffff; color:#d90429;">
-        Limpar Filtros
-      </button>
-    </div>
-  `;
-}
-
-/**
- * Busca os dados reais no GitHub pela API passando ?caminho=www/Trabalhos/<categoria>
- * com cache TTL, timeout via AbortController e fallback seguro.
- */
-async function carregarArvoreTrabalhos(forcarAtualizacao = false) {
-  const container = obterContainerTrabalhos();
-  if (!container) return;
-
-  if (!categoriaAtual) {
-    renderizarExploradorTrabalhos();
-    return;
-  }
-
-  if (!forcarAtualizacao) {
-    const cacheValido = lerCacheCategoria(categoriaAtual, true, TTL_TRABALHOS_MS);
-    if (cacheValido) {
-      arvoreCompleta = cacheValido;
-      origemDadosAtual = "cache";
-      renderizarExploradorTrabalhos();
-      return;
-    }
-  }
-
-  container.innerHTML = `
-    ${renderizarSeletorTopoHtml()}
-    <p style="color:#555; padding:12px 0;">A carregar pastas de <b>${categoriaAtual}</b> no GitHub...</p>
-  `;
-
-  try {
-    const caminhoApi = `www/Trabalhos/${categoriaAtual}`;
-    const url = `${API_TRABALHOS_URL}?caminho=${encodeURIComponent(caminhoApi)}${forcarAtualizacao ? "&t=" + Date.now() : ""}`;
-    const resp = await fetchTrabalhosComTimeout(url, {}, TIMEOUT_TRABALHOS_MS);
-    const dados = await resp.json().catch(() => ({}));
-
-    if (!resp.ok) {
-      throw new Error(dados.error || `Erro HTTP ${resp.status}`);
-    }
-
-    arvoreCompleta = dados;
-    origemDadosAtual = "api";
-    guardarCacheCategoria(categoriaAtual, dados);
-    renderizarExploradorTrabalhos();
-  } catch (erro) {
-    const detalheErro = erro && erro.name === "AbortError"
-      ? "Tempo limite excedido (timeout) ao contactar o servidor."
-      : (erro.message || "Falha na ligação.");
-
-    // Fallback: usa qualquer cache disponível (mesmo que tenha expirado o TTL)
-    const cacheFallback = lerCacheCategoria(categoriaAtual, false);
-    if (cacheFallback) {
-      arvoreCompleta = cacheFallback;
-      origemDadosAtual = "cache";
-      renderizarExploradorTrabalhos(`Fallback de cache: ${detalheErro}`);
-      return;
-    }
-
-    arvoreCompleta = { path: `www/Trabalhos/${categoriaAtual}`, type: "dir", children: [] };
-    origemDadosAtual = "api";
-    renderizarExploradorTrabalhos(detalheErro);
-  }
-}
-
-/**
- * Renderiza a grelha agrupada por Curso, Ano Lectivo e Pastas clicáveis.
- */
-function renderizarExploradorTrabalhos(avisoErro = "") {
-  const container = obterContainerTrabalhos();
-  if (!container) return;
-
-  let html = renderizarSeletorTopoHtml();
-
-  if (!categoriaAtual) {
-    html += `
-      <p style="color:#6c757d; font-style:italic; margin-top:10px;">
-        Selecione <strong>Trabalhos individuais</strong> ou <strong>Trabalhos de Grupo</strong> no topo para visualizar as pastas.
+function renderizarTabelaUnidadeCurricularHtml(ano, pastaNome, ficheiros) {
+  let html = `
+    <div style="margin-top:0; margin-bottom:10px;">
+      <p style="font-size:1rem; color:#333; margin:2px 0 4px 0; line-height:1.25;">
+        <strong>Ano Lectivo:</strong> ${escaparAtributoHtml(ano)} | <strong>Pasta:</strong> ${escaparAtributoHtml(pastaNome)}
       </p>
-    `;
-    container.innerHTML = html;
-    return;
-  }
-
-  if (origemDadosAtual === "cache") {
-    html += `
-      <div style="padding:8px 12px; margin-bottom:14px; background:#fffbeb; border:1px solid #fcd34d; color:#92400e; border-radius:6px; font-size:0.88rem;">
-        💾 <b>Cache ativa:</b> A mostrar a estrutura guardada do GitHub.${avisoErro ? ` (${avisoErro})` : ""}
-        <button type="button" onclick="forcarRecargaTrabalhos()" style="margin-left:8px; padding:3px 8px; cursor:pointer;">Atualizar</button>
-      </div>
-    `;
-  } else if (avisoErro) {
-    html += `
-      <div style="padding:8px 12px; margin-bottom:14px; background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; border-radius:6px; font-size:0.88rem;">
-        ⚠️ ${avisoErro}
-        <button type="button" onclick="forcarRecargaTrabalhos()" style="margin-left:8px; padding:3px 8px; cursor:pointer;">Tentar novamente</button>
-      </div>
-    `;
-  }
-
-  const blocos = extrairBlocosCursoAnoPastas(arvoreCompleta, categoriaAtual);
-
-  // Agrupa por curso mantendo a ordem encontrada no repositório
-  const mapaCursos = new Map();
-  for (const bloco of blocos) {
-    if (!mapaCursos.has(bloco.cursoRaw)) {
-      mapaCursos.set(bloco.cursoRaw, {
-        cursoRaw: bloco.cursoRaw,
-        cursoChave: bloco.cursoChave,
-        cursoNome: bloco.cursoNome,
-        anos: []
-      });
-    }
-    mapaCursos.get(bloco.cursoRaw).anos.push(bloco);
-  }
-
-  if (mapaCursos.size === 0) {
-    html += `<p style="color:#666; font-style:italic; margin-top:15px;">Nenhuma pasta encontrada em <strong>${categoriaAtual}</strong> no GitHub.</p>`;
-    container.innerHTML = html;
-    return;
-  }
-
-  for (const curso of mapaCursos.values()) {
-    html += `<div style="margin-top:32px; margin-bottom:20px; display:block; clear:both;">`;
-    html += `<h3 style="font-size:1.3rem; color:#0d3b66; margin-bottom:15px; display:block; border-bottom:2px solid #d90429; padding-bottom:5px;">Curso: ${curso.cursoNome}</h3>`;
-
-    for (const blocoAno of curso.anos) {
-      html += `<div style="margin-left:20px; margin-bottom:25px; display:block; clear:both;">`;
-      html += `<p style="font-size:1rem; color:#333; margin:10px 0;"><strong>Ano Lectivo:</strong> ${blocoAno.ano}</p>`;
-      html += `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:12px; margin-top:10px; margin-bottom:15px;">`;
-
-      for (const pasta of blocoAno.pastas) {
-        const chavePasta = `${categoriaAtual}|${curso.cursoRaw}|${blocoAno.ano}|${pasta.id}`;
-        html += `
-          <div onclick="solicitarCodigoEAbrirPasta('${chavePasta.replace(/'/g, "\\'")}')"
-               onmouseover="this.style.background='#e2e6ea'"
-               onmouseout="this.style.background='#f8f9fa'"
-               style="background:#f8f9fa; border:1px solid #ced4da; padding:15px; border-radius:8px; cursor:pointer; text-align:center; transition:background 0.2s; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-            <div style="font-size:1.8rem; margin-bottom:8px; line-height:1;">📁</div>
-            <div style="color:#0d3b66; margin:0 0 5px 0; font-size:1rem; font-weight:bold;">${pasta.nome}</div>
-            <span style="font-size:0.75rem; color:#6c757d;">Aceder com código da Turma</span>
-          </div>
-        `;
-      }
-
-      html += `</div></div>`;
-    }
-
-    html += `</div>`;
-  }
-
-  container.innerHTML = html;
-}
-
-/**
- * Renderiza a tabela de ficheiros de uma pasta após validação do código.
- */
-function renderizarTabelaPastaAberta(chavePasta) {
-  const container = obterContainerTrabalhos();
-  if (!container) return;
-
-  const [cat, cursoRaw, ano, pastaId] = chavePasta.split("|");
-  const blocos = extrairBlocosCursoAnoPastas(arvoreCompleta, cat);
-  const blocoAno = blocos.find(b => b.cursoRaw === cursoRaw && b.ano === ano);
-  const pasta = blocoAno?.pastas?.find(p => p.id === pastaId);
-  const cursoNome = blocoAno?.cursoNome || formatarNomeCurso(cursoRaw);
-  const nomePasta = pasta?.nome || pastaId;
-  const ficheiros = ordenarFicheirosTabela(pasta?.ficheiros || []);
-
-  let html = renderizarSeletorTopoHtml();
-
-  html += `
-    <button type="button" onclick="voltarParaGrelhaPastas()"
-            style="margin-bottom:15px; padding:8px 12px; background:#6c757d; color:white; border:none; border-radius:4px; cursor:pointer;">
-      ← Voltar às Pastas
-    </button>
-    <h3 style="color:#0d3b66; font-size:1.3rem; margin-bottom:15px; border-bottom:2px solid #d90429; padding-bottom:5px;">Curso: ${cursoNome}</h3>
-    <p style="font-size:1rem; color:#333; margin:10px 0;"><strong>Ano Lectivo:</strong> ${ano} | <strong>Pasta:</strong> ${nomePasta}</p>
   `;
 
-  if (ficheiros.length === 0) {
-    html += `<p style="color:#666; font-style:italic; margin-top:15px;">Nenhum ficheiro encontrado nesta pasta.</p>`;
-    container.innerHTML = html;
-    return;
+  if (!ficheiros || ficheiros.length === 0) {
+    html += `<p style="color:#666; font-style:italic; margin:2px 0;">Nenhum ficheiro encontrado nesta pasta.</p></div>`;
+    return html;
   }
 
   html += `
-    <div style="width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:5px;">
+    <div style="width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:2px;">
       <table style="width:100%; min-width:500px; border-collapse:collapse; display:table !important;">
         <thead>
           <tr style="background-color:#f8f9fa; border-bottom:2px solid #dee2e6; text-align:left;">
-            <th style="padding:10px; width:60%; white-space:nowrap;">Nome / Referência</th>
-            <th style="padding:10px; width:20%; white-space:nowrap;">Data de Envio</th>
-            <th style="padding:10px; width:20%; white-space:nowrap;">Tamanho</th>
+            <th style="padding:7px 10px; width:60%; white-space:nowrap;">Nome / Referência</th>
+            <th style="padding:7px 10px; width:20%; white-space:nowrap;">Data de Envio</th>
+            <th style="padding:7px 10px; width:20%; white-space:nowrap;">Tamanho</th>
           </tr>
         </thead>
         <tbody>
@@ -537,83 +278,180 @@ function renderizarTabelaPastaAberta(chavePasta) {
     const hrefAttr = escaparAtributoHtml(urlItem);
 
     const colNome = isModelo
-      ? `<span style="background:#e2f0d9; color:#385723; padding:2px 6px; border-radius:4px; font-size:0.85em; font-weight:bold; margin-right:6px;">Modelo</span> <a href="${hrefAttr}" class="embed-link" data-title="${tituloAttr}" target="_blank" rel="noopener noreferrer" style="color:#0066cc; font-weight:bold; text-decoration:underline;">${item.name}</a>`
-      : `<a href="${hrefAttr}" class="embed-link" data-title="${tituloAttr}" target="_blank" rel="noopener noreferrer" style="color:#0066cc; text-decoration:underline;">${item.name}</a>`;
+      ? `<span style="background:#e2f0d9; color:#385723; padding:2px 6px; border-radius:4px; font-size:0.85em; font-weight:bold; margin-right:6px;">Modelo</span> <a href="${hrefAttr}" class="embed-link" data-title="${tituloAttr}" target="_blank" rel="noopener noreferrer" style="color:#0066cc; font-weight:bold; text-decoration:underline;">${escaparAtributoHtml(item.name)}</a>`
+      : `<a href="${hrefAttr}" class="embed-link" data-title="${tituloAttr}" target="_blank" rel="noopener noreferrer" style="color:#0066cc; text-decoration:underline;">${escaparAtributoHtml(item.name)}</a>`;
 
     html += `
       <tr style="border-bottom:1px solid #e9ecef;">
-        <td style="padding:10px; word-break:break-word;">${colNome}</td>
-        <td style="padding:10px; color:#555; white-space:nowrap;">${isModelo ? "Ficheiro de Apoio" : formatarDataArquivo(item.data)}</td>
-        <td style="padding:10px; color:#555; white-space:nowrap;">${formatarTamanhoArquivo(item.size)}</td>
+        <td style="padding:7px 10px; word-break:break-word;">${colNome}</td>
+        <td style="padding:7px 10px; color:#555; white-space:nowrap;">${isModelo ? "Ficheiro de Apoio" : formatarDataArquivo(item.data)}</td>
+        <td style="padding:7px 10px; color:#555; white-space:nowrap;">${formatarTamanhoArquivo(item.size)}</td>
       </tr>
     `;
   }
 
-  html += `</tbody></table></div>`;
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+
+function renderizarDetalheCursoHtml(curso) {
+  let html = `
+    <button type="button" onclick="voltarParaPastasCursos()"
+            style="margin-top:0; margin-bottom:4px; padding:5px 10px; background:#6c757d; color:white; border:none; border-radius:4px; cursor:pointer; line-height:1.2;">
+      ← Voltar às Pastas
+    </button>
+    <h3 style="color:#0d3b66; font-size:1.3rem; margin-top:2px; margin-bottom:4px; border-bottom:2px solid #d90429; padding-bottom:3px; line-height:1.25;">
+      Curso: ${escaparAtributoHtml(curso.cursoNome)}
+    </h3>
+  `;
+
+  if (!curso.tabelas || curso.tabelas.length === 0) {
+    html += `<p style="color:#666; font-style:italic; margin-top:4px;">Nenhuma pasta ou Unidade Curricular encontrada neste curso.</p>`;
+    return html;
+  }
+
+  for (const tabela of curso.tabelas) {
+    html += renderizarTabelaUnidadeCurricularHtml(
+      tabela.ano,
+      tabela.pastaNome,
+      tabela.ficheiros
+    );
+  }
+
+  return html;
+}
+
+async function carregarArvoreTrabalhos(forcarAtualizacao = false) {
+  const container = obterContainerTrabalhos();
+  if (!container) return;
+
+  if (!forcarAtualizacao) {
+    const cacheValido = lerCacheTrabalho(true, TTL_TRABALHOS_MS);
+    if (cacheValido) {
+      arvoreCompleta = cacheValido;
+      origemDadosAtual = "cache";
+      renderizarExploradorTrabalhos();
+      return;
+    }
+  }
+
+  container.innerHTML = `<p style="color:#555; padding:8px 0;">A carregar cursos de <b>${escaparAtributoHtml(CAMINHO_RAIZ_TRABALHO)}</b> no GitHub...</p>`;
+
+  try {
+    const url = `${API_TRABALHOS_URL}?caminho=${encodeURIComponent(CAMINHO_RAIZ_TRABALHO)}${forcarAtualizacao ? "&t=" + Date.now() : ""}`;
+    const resp = await fetchTrabalhosComTimeout(url, {}, TIMEOUT_TRABALHOS_MS);
+    const dados = await resp.json().catch(() => ({}));
+
+    if (!resp.ok) {
+      throw new Error(dados.error || `Erro HTTP ${resp.status}`);
+    }
+
+    arvoreCompleta = dados;
+    origemDadosAtual = "api";
+    guardarCacheTrabalho(dados);
+    renderizarExploradorTrabalhos();
+  } catch (erro) {
+    const detalheErro = erro && erro.name === "AbortError"
+      ? "Tempo limite excedido (timeout) ao contactar o servidor."
+      : (erro.message || "Falha na ligação.");
+
+    const cacheFallback = lerCacheTrabalho(false);
+    if (cacheFallback) {
+      arvoreCompleta = cacheFallback;
+      origemDadosAtual = "cache";
+      renderizarExploradorTrabalhos(`Fallback de cache: ${detalheErro}`);
+      return;
+    }
+
+    arvoreCompleta = { path: CAMINHO_RAIZ_TRABALHO, type: "dir", children: [] };
+    origemDadosAtual = "api";
+    renderizarExploradorTrabalhos(detalheErro);
+  }
+}
+
+function renderizarExploradorTrabalhos(avisoErro = "") {
+  const container = obterContainerTrabalhos();
+  if (!container) return;
+
+  let html = "";
+
+  if (origemDadosAtual === "cache") {
+    html += `
+      <div style="padding:5px 10px; margin-bottom:8px; background:#fffbeb; border:1px solid #fcd34d; color:#92400e; border-radius:6px; font-size:0.88rem;">
+        💾 <b>Cache ativa:</b> A mostrar a estrutura guardada do GitHub.${avisoErro ? ` (${avisoErro})` : ""}
+        <button type="button" onclick="forcarRecargaTrabalhos()" style="margin-left:8px; padding:2px 8px; cursor:pointer;">Atualizar</button>
+      </div>
+    `;
+  } else if (avisoErro) {
+    html += `
+      <div style="padding:5px 10px; margin-bottom:8px; background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; border-radius:6px; font-size:0.88rem;">
+        ⚠️ ${avisoErro}
+        <button type="button" onclick="forcarRecargaTrabalhos()" style="margin-left:8px; padding:2px 8px; cursor:pointer;">Tentar novamente</button>
+      </div>
+    `;
+  }
+
+  const cursos = extrairCursosOrdenados(arvoreCompleta);
+
+  if (cursos.length === 0) {
+    html += `<p style="color:#666; font-style:italic; margin-top:8px;">Nenhum curso encontrado em <strong>${escaparAtributoHtml(CAMINHO_RAIZ_TRABALHO)}</strong> no GitHub.</p>`;
+    container.innerHTML = html;
+    return;
+  }
+
+  if (cursoAbertoRaw) {
+    const cursoEncontrado = cursos.find(c => c.cursoRaw === cursoAbertoRaw);
+    if (cursoEncontrado) {
+      html += renderizarDetalheCursoHtml(cursoEncontrado);
+      container.innerHTML = html;
+      return;
+    }
+    cursoAbertoRaw = null;
+  }
+
+  html += `
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; margin-top:4px;">
+  `;
+
+  for (const curso of cursos) {
+    html += `
+      <div onclick="abrirPastaCurso('${escaparAtributoHtml(curso.cursoRaw)}')"
+           onmouseover="this.style.background='#e2e6ea'"
+           onmouseout="this.style.background='#f8f9fa'"
+           style="background:#f8f9fa; border:1px solid #ced4da; padding:14px 12px; border-radius:8px; cursor:pointer; text-align:center; transition:background 0.2s; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <div style="font-size:2rem; margin-bottom:6px; line-height:1;">📁</div>
+        <div style="color:#0d3b66; margin:0; font-size:1rem; font-weight:bold;">${escaparAtributoHtml(curso.cursoNome)}</div>
+      </div>
+    `;
+  }
+
+  html += `</div>`;
   container.innerHTML = html;
 }
 
-// Seleciona uma das duas secções ("Trabalhos Individuais" ou "Trabalhos de Grupo")
-window.selecionarTipoTrabalho = function (tipo) {
-  if (tipo !== "Trabalhos Individuais" && tipo !== "Trabalhos de Grupo") return;
-  categoriaAtual = tipo;
-  carregarArvoreTrabalhos(false);
-};
-
-// Limpa o filtro ativo e regressa ao estado inicial do seletor
-window.limparFiltrosTrabalhos = function () {
-  categoriaAtual = null;
-  arvoreCompleta = null;
+window.abrirPastaCurso = function (cursoRaw) {
+  if (!cursoRaw) return;
+  cursoAbertoRaw = cursoRaw;
   renderizarExploradorTrabalhos();
 };
 
-// Solicita o código da turma antes de abrir o conteúdo da pasta
-window.solicitarCodigoEAbrirPasta = function (chavePasta) {
-  const [, cursoRaw, ano, pastaId] = chavePasta.split("|");
-  const chaveCurso = normalizarChave(cursoRaw);
-  const codigoEsperado = CODIGOS_CURSOS_TRABALHOS[chaveCurso];
-
-  if (!pastasDesbloqueadas.has(chavePasta) && codigoEsperado) {
-    const codigoInformado = prompt(`Introduza o código de acesso para visualizar (${formatarNomeCurso(cursoRaw)} - ${ano}):`);
-    if (codigoInformado === null) return;
-    if (codigoInformado.trim() !== codigoEsperado) {
-      return alert("Código de acesso incorreto! Acesso negado.");
-    }
-    pastasDesbloqueadas.add(chavePasta);
-  }
-
-  renderizarTabelaPastaAberta(chavePasta);
-};
-
-// Volta da tabela de ficheiros para a grelha de pastas da secção atual
-window.voltarParaGrelhaPastas = function () {
+window.voltarParaPastasCursos = function () {
+  cursoAbertoRaw = null;
   renderizarExploradorTrabalhos();
 };
 
-// Limpa o cache da secção ativa e força nova consulta à API
 window.forcarRecargaTrabalhos = function () {
-  if (!categoriaAtual) return;
-  limparCacheCategoria(categoriaAtual);
+  limparCacheTrabalho();
   carregarArvoreTrabalhos(true);
 };
 
-// Ponto de entrada externo com as duas chaves exatas
-window.inicializarTrabalhos = function (catInicial) {
-  const mapa = {
-    "Trabalhos individuais": "Trabalhos Individuais",
-    "Trabalhos de Grupo": "Trabalhos de Grupo"
-  };
-
-  if (catInicial && mapa[catInicial]) {
-    categoriaAtual = mapa[catInicial];
-    carregarArvoreTrabalhos(false);
-  } else {
-    renderizarExploradorTrabalhos();
-  }
+window.inicializarTrabalhos = function () {
+  cursoAbertoRaw = null;
+  carregarArvoreTrabalhos(false);
 };
 
 document.addEventListener("DOMContentLoaded", () => {
   if (obterContainerTrabalhos()) {
-    renderizarExploradorTrabalhos();
+    carregarArvoreTrabalhos(false);
   }
 });

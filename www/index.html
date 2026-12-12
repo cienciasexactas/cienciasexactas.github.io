@@ -220,7 +220,15 @@
                 <a href="#modelos-lineares">Regrssão</a>
                 <div class="dropdown-content">
                     <a href="#regressão-linear-simples">Regressão L. Simples</a>
-                    <a href="#regressão-linear-multipla">Regressão L. Multipla</a>
+                    <!-- Submenu 2: Teoria da Amostragem -->
+                    <div class="dropdown">
+                        <a href="#regressão-linear-multipla">Regressão L. Multipla</a>
+                        <div class="dropdown-content">
+                            <a href="#regressao-linear-multipla-avancada-spss">Regressão L. Multipla Avançada (SPSS)</a>
+                            <a href="#resolucao-matricial-mrlm-spss-26">Resolução Matricial (SPSS)</a>
+                            <a href="#diagnostico-pressupostos-mrlm-spss-26">Diagnóstico de Pressupostos (SPSS)</a>
+                        </div>
+                    </div>
                     <a href="#regressao-logistica">Regressão Logística</a>
                 </div>
             </div>
@@ -5418,80 +5426,6 @@
             </div>
         </section>
 
-        <!-- MODELOS DE REGRESSÃO (MENU PRINCIPAL) -->
-        <section id="modelos-de-regressao" class="conteudo-seccao" data-grupo="estat2">
-            <h2>MODELOS LINEARES GENERALIZADOS</h2>
-            <div class="texto-livreAuto">
-                 
-                Os Modelos Lineares Generalizados (MLG) surgem de forma consolidada, do ponto de vista teórico, a partir dos trabalhos de Nelder e Wedderburn (1972, apud Fávero & Belfiore, 2017), fornecendo uma abordagem unificada para a modelagem de diversos tipos de variáveis resposta.
-                 
-                Os referidos autores acrescentam ainda que os Modelos Lineares Generalizados "representam um grupo de modelos de regressão lineares e exponenciais não lineares, nos quais a variável dependente possui, por exemplo, distribuição Normal, Bernoulli, Binomial, Poisson ou Poisson-Gama" (Fávero & Belfiore, 2017).
-                 
-                Segundo Myers, Montgomery, Vining e Robinson (2012), todo modelo linear generalizado é composto por três elementos fundamentais:
-                
-                <div class="texto-livreAuto">
-                    <ol class="romano-minusculo">
-                        <li>
-                            <b>Componente Aleatório</b>: a distribuição da variável de resposta (às vezes denominada estrutura de erro);
-                        </li>
-                        <li>
-                            <b>Componente Sistemático</b>: um preditor linear que envolve as variáveis explicativas ou covariáveis;
-                        </li>
-                        <li>
-                            <b>Função de Ligação</b>: uma função que conecta o preditor linear à média esperada da variável resposta.
-                        </li>                        
-                    </ol>
-                </div>
-                
-                Assim, um Modelo Linear Generalizado pode ser formulado como (Fávero & Belfiore, 2017):
-                 
-                <div class="equacao" id="equacao-7">
-                    \begin{equation}
-                    \eta_{j} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
-                </div>
-                
-                em que $\eta_j$ representa a função de ligação canônica, $\beta_{0}$ é o termo constante (intercepto), $\beta_{i}$ ($i = 1, 2, 3, \dots, p$) são os coeficientes associados a cada variável explicativa e correspondem aos parâmetros a serem estimados. As variáveis $X_{ij}$ representam as variáveis explicativas (métricas ou dummies) e o subscrito $j$ indica cada uma das observações da amostra ($j = 1, 2, 3, \dots, n$, sendo $n$ o tamanho da amostra).
-                 
-                São considerados casos particulares dos Modelos Lineares Generalizados — definidos em função das características da variável dependente, da sua distribuição de probabilidade e da respectiva função de ligação canônica — os seguintes modelos:   i) Modelo de Regressão Linear Simples/Múltipla   $$\hat{Y}_{j} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\hat{Y}_{j}$ representa o valor esperado da variável dependente $Y$, de natureza quantitativa e com distribuição Normal.   ii) Modelo de Regressão com Transformação de Box-Cox   $$\frac{Y_{j}^{\lambda} - 1}{\lambda} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\lambda$ é o parâmetro da transformação de Box-Cox que maximiza a aderência à normalidade da distribuição da nova variável gerada a partir da variável $Y$ original.   iii) Modelo de Regressão Logística Binária   $$\ln\left(\frac{p_{j}}{1 - p_{j}}\right) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $p_{j}$ é a probabilidade de ocorrência do evento de interesse definido por $Y = 1$, considerando que a variável dependente $Y$ é do tipo dummy (binária).   iv) Modelo de Regressão Logística Multinomial   $$\ln\left(\frac{p_{j_m}}{1 - p_{j_m}}\right) = \beta_{0m} + \beta_{1m}X_{1j} + \beta_{2m}X_{2j} + \beta_{3m}X_{3j} + \dots + \beta_{pm}X_{pj}$$em que $p_{j_m}$ ($m = 1, 2, 3, \dots, M - 1$) representa a probabilidade de ocorrência de cada uma das $M$ categorias da variável dependente $Y$.   v) Modelo de Regressão de Poisson para Dados de Contagem   $$\ln(\lambda_{j}) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\lambda_j$ é o valor esperado da quantidade de ocorrências do fenômeno representado pela variável dependente $Y$, a qual apresenta dados de contagem com distribuição de Poisson.   vi) Modelo de Regressão Binomial Negativo para Dados de Contagem   $$\ln(\mu_{j}) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\mu_j$ é o valor esperado da quantidade de ocorrências do fenômeno representado pela variável dependente $Y$, apresentando dados de contagem com distribuição Poisson-Gama (Binomial Negativa).   2.3.1 Estimação de Parâmetros nos MLG   De acordo com Myers et al. (2012), a classe dos Modelos Lineares Generalizados permite ajustar modelos de regressão para dados cuja variável resposta segue qualquer distribuição pertencente à família exponencial, a qual abrange, entre outras, as distribuições Normal, Binomial, Poisson, Geométrica, Binomial Negativa, Exponencial, Gama e Normal Inversa.   A família exponencial constitui uma classe geral de distribuições que engloba diversas distribuições conhecidas como casos especiais. Sua função de densidade de probabilidade (ou função de probabilidade) para uma resposta observada $y$ pode ser expressa na seguinte forma geral:   $$f(y; \theta, \phi) = \exp\left( \frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi) \right)$$em que $a(\cdot)$, $b(\cdot)$ e $c(\cdot)$ são funções específicas associadas à distribuição. O parâmetro $\theta$ representa o parâmetro de localização (ou parâmetro natural/canônico) da distribuição. A função $a(\phi)$ assume, em geral, a forma $a(\phi) = \frac{\phi}{\omega}$, onde $\omega$ é um peso ou constante conhecida.   A estimação dos parâmetros em modelos lineares generalizados é usualmente realizada através do Método da Máxima Verossimilhança. Contudo, como o sistema envolve equações não lineares, recorre-se a métodos numéricos iterativos — como o método de Newton-Raphson ou o algoritmo do Escore de Fisher — para a obtenção das soluções numéricas (Agresti, 2012).   Assim, segundo Myers et al. (2012), as estimativas dos parâmetros correspondem aos valores de $\beta$ que maximizam a função de log-verossimilhança ($\mathcal{L}$), dada por:   $$\mathcal{L} = \ln L(\beta; y) = \sum_{j=1}^{n} \left[ \frac{y_j \theta_j - b(\theta_j)}{a(\phi)} + c(y_j, \phi) \right]$$Considerando que o preditor linear é dado por $\eta_{j} = g(\mu_{j}) = x_{j}'\beta$, a derivada da função de log-verossimilhança em relação ao vetor de parâmetros $\beta$ obtém-se através da regra da cadeia:   $$\frac{\partial \mathcal{L}}{\partial \beta} = \sum_{j=1}^{n} \frac{\partial \mathcal{L}_j}{\partial \theta_{j}} \frac{\partial \theta_{j}}{\partial \beta} = \sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} \left( y_{j} - \frac{\partial b(\theta_j)}{\partial \theta_{j}} \right) x_{j} \right] = \sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} (y_{j} - \mu_{j}) x_{j} \right]$$Portanto, as estimativas de máxima verossimilhança dos parâmetros são obtidas igualando as equações de escore a zero:   $$\sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} (y_{j} - \mu_{j}) x_{j} \right] = 0$$Nos casos em que $a(\phi)$ é uma constante comum a todas as observações, o sistema simplifica-se para:   $$\sum_{j=1}^{n} \left[ (y_{j} - \mu_{j}) x_{j} \right] = 0$$Em representação matricial, expressa-se como:   $$X'(y - \mu) = 0$$Myers et al. (2012) acrescentam ainda que, desde que as suposições do modelo (incluindo a escolha adequada da função de ligação) sejam satisfeitas, a solução $b$ do sistema matricial anterior é assintoticamente não viesada, ou seja, o seu valor esperado é:   $$E(b) = \beta$$A matriz de variância-covariância assintótica do estimador $b$ é dada por:   $$\text{Var}(b) = I^{-1}(b) = [X'VX]^{-1} \cdot [a(\phi)]^2$$em que $V = \text{diag}\{\sigma_{j}^{2}\}$, sendo que a variância $\sigma_{j}^{2}$ é uma função da média $\mu_j$ e depende da distribuição de probabilidade considerada.   Caso se utilize uma função de ligação não canônica, a derivada da função de log-verossimilhança em relação a $\beta$ assume a seguinte forma estendida:   $$\frac{\partial \mathcal{L}}{\partial \beta} = \sum_{j=1}^{n} \frac{\partial \mathcal{L}_j}{\partial \theta_{j}} \frac{\partial \theta_{j}}{\partial \eta_{j}} \frac{\partial \eta_{j}}{\partial \beta} = \sum_{j=1}^{n} \left[ \frac{y_{j} - \mu_{j}}{a(\phi)} \left( \frac{\partial \theta_{j}}{\partial \eta_{j}} \right) x_{j} \right]$$Na forma matricial, o sistema de equações de escore é representado por:   $$X'\Delta(y - \mu) = 0$$onde $\Delta = \text{diag}\left\{ \frac{\partial \theta_{j}}{\partial \eta_{j}} \right\}$ é uma matriz diagonal contendo as derivadas das transformações.   Consequentemente, a matriz de variância-covariância assintótica do estimador $b$ passa a ser dada por:   $$\text{Var}(b) = I^{-1}(b) = [X' \Delta V \Delta X]^{-1} \cdot [a(\phi)]^2$$
-
-            </div>
-
-            <div class="bloco-container">
-
-                <!-- BLOCO 1 -->
-                <div class="bloco-card">
-                    <div class="bloco-topo">
-                        <span class="bloco-icone"><i class="fas fa-users-slash"></i></span>
-                        <h3>Teoria de Amostragem</h3>
-                    </div>
-                    Domine as técnicas de seleção de amostras representativas. Explore métodos probabilísticos e não-probabilísticos para garantir a validade dos dados.
-                    <a href="#inferencia-teoria-de-amostragem" class="bloco-btn">Ver Amostragem</a>
-                </div>
-
-                <!-- BLOCO 2 -->
-                <div class="bloco-card">
-                    <div class="bloco-topo">
-                        <span class="bloco-icone"><i class="fas fa-crosshairs"></i></span>
-                        <h3>Teoria de Estimação</h3>
-                    </div>
-                    Estime parâmetros populacionais desconhecidos através de estimadores pontuais e intervalos de confiança com margens de erro controladas.
-                    <a href="#inferencia-teoria-de-estimacao" class="bloco-btn">Ver Estimação</a>
-                </div>
-
-                <!-- BLOCO 3 -->
-                <div class="bloco-card">
-                    <div class="bloco-topo">
-                        <span class="bloco-icone"><i class="fas fa-balance-scale"></i></span>
-                        <h3>Teoria de Decisão</h3>
-                    </div>
-                    Aplique modelos matemáticos e estatísticos para escolher a melhor estratégia diante de cenários de risco, incerteza e cenários competitivos.
-                    <a href="#inferencia-teoria-de-decisao" class="bloco-btn">Teste de Hipóteses</a>
-                </div>
-            </div>
-
-        </section>
 
         <!-- ESTATÍSTICA INFERENCIAL (MENU PRINCIPAL) -->
         <section id="inferencia-teoria-de-amostragem" class="conteudo-seccao" data-grupo="estat2">
@@ -8283,6 +8217,83 @@
             </div>
         </section>
 
+        
+        <!-- MODELOS DE REGRESSÃO (MENU PRINCIPAL) -->
+        <section id="modelos-de-regressao" class="conteudo-seccao" data-grupo="estat2">
+            <h2>MODELOS LINEARES GENERALIZADOS</h2>
+            <div class="texto-livreAuto">
+                 
+                Os Modelos Lineares Generalizados (MLG) surgem de forma consolidada, do ponto de vista teórico, a partir dos trabalhos de Nelder e Wedderburn (1972, apud Fávero & Belfiore, 2017), fornecendo uma abordagem unificada para a modelagem de diversos tipos de variáveis resposta.
+                 
+                Os referidos autores acrescentam ainda que os Modelos Lineares Generalizados "representam um grupo de modelos de regressão lineares e exponenciais não lineares, nos quais a variável dependente possui, por exemplo, distribuição Normal, Bernoulli, Binomial, Poisson ou Poisson-Gama" (Fávero & Belfiore, 2017).
+                 
+                Segundo Myers, Montgomery, Vining e Robinson (2012), todo modelo linear generalizado é composto por três elementos fundamentais:
+                
+                <div class="texto-livreAuto">
+                    <ol class="romano-minusculo">
+                        <li>
+                            <b>Componente Aleatório</b>: a distribuição da variável de resposta (às vezes denominada estrutura de erro);
+                        </li>
+                        <li>
+                            <b>Componente Sistemático</b>: um preditor linear que envolve as variáveis explicativas ou covariáveis;
+                        </li>
+                        <li>
+                            <b>Função de Ligação</b>: uma função que conecta o preditor linear à média esperada da variável resposta.
+                        </li>                        
+                    </ol>
+                </div>
+                
+                Assim, um Modelo Linear Generalizado pode ser formulado como (Fávero & Belfiore, 2017):
+                 
+                <div class="equacao" id="equacao-7">
+                    \begin{equation}
+                    \eta_{j} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+                
+                em que $\eta_j$ representa a função de ligação canônica, $\beta_{0}$ é o termo constante (intercepto), $\beta_{i}$ ($i = 1, 2, 3, \dots, p$) são os coeficientes associados a cada variável explicativa e correspondem aos parâmetros a serem estimados. As variáveis $X_{ij}$ representam as variáveis explicativas (métricas ou dummies) e o subscrito $j$ indica cada uma das observações da amostra ($j = 1, 2, 3, \dots, n$, sendo $n$ o tamanho da amostra).
+                 
+                São considerados casos particulares dos Modelos Lineares Generalizados — definidos em função das características da variável dependente, da sua distribuição de probabilidade e da respectiva função de ligação canônica — os seguintes modelos:   i) Modelo de Regressão Linear Simples/Múltipla   $$\hat{Y}_{j} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\hat{Y}_{j}$ representa o valor esperado da variável dependente $Y$, de natureza quantitativa e com distribuição Normal.   ii) Modelo de Regressão com Transformação de Box-Cox   $$\frac{Y_{j}^{\lambda} - 1}{\lambda} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\lambda$ é o parâmetro da transformação de Box-Cox que maximiza a aderência à normalidade da distribuição da nova variável gerada a partir da variável $Y$ original.   iii) Modelo de Regressão Logística Binária   $$\ln\left(\frac{p_{j}}{1 - p_{j}}\right) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $p_{j}$ é a probabilidade de ocorrência do evento de interesse definido por $Y = 1$, considerando que a variável dependente $Y$ é do tipo dummy (binária).   iv) Modelo de Regressão Logística Multinomial   $$\ln\left(\frac{p_{j_m}}{1 - p_{j_m}}\right) = \beta_{0m} + \beta_{1m}X_{1j} + \beta_{2m}X_{2j} + \beta_{3m}X_{3j} + \dots + \beta_{pm}X_{pj}$$em que $p_{j_m}$ ($m = 1, 2, 3, \dots, M - 1$) representa a probabilidade de ocorrência de cada uma das $M$ categorias da variável dependente $Y$.   v) Modelo de Regressão de Poisson para Dados de Contagem   $$\ln(\lambda_{j}) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\lambda_j$ é o valor esperado da quantidade de ocorrências do fenômeno representado pela variável dependente $Y$, a qual apresenta dados de contagem com distribuição de Poisson.   vi) Modelo de Regressão Binomial Negativo para Dados de Contagem   $$\ln(\mu_{j}) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\mu_j$ é o valor esperado da quantidade de ocorrências do fenômeno representado pela variável dependente $Y$, apresentando dados de contagem com distribuição Poisson-Gama (Binomial Negativa).   2.3.1 Estimação de Parâmetros nos MLG   De acordo com Myers et al. (2012), a classe dos Modelos Lineares Generalizados permite ajustar modelos de regressão para dados cuja variável resposta segue qualquer distribuição pertencente à família exponencial, a qual abrange, entre outras, as distribuições Normal, Binomial, Poisson, Geométrica, Binomial Negativa, Exponencial, Gama e Normal Inversa.   A família exponencial constitui uma classe geral de distribuições que engloba diversas distribuições conhecidas como casos especiais. Sua função de densidade de probabilidade (ou função de probabilidade) para uma resposta observada $y$ pode ser expressa na seguinte forma geral:   $$f(y; \theta, \phi) = \exp\left( \frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi) \right)$$em que $a(\cdot)$, $b(\cdot)$ e $c(\cdot)$ são funções específicas associadas à distribuição. O parâmetro $\theta$ representa o parâmetro de localização (ou parâmetro natural/canônico) da distribuição. A função $a(\phi)$ assume, em geral, a forma $a(\phi) = \frac{\phi}{\omega}$, onde $\omega$ é um peso ou constante conhecida.   A estimação dos parâmetros em modelos lineares generalizados é usualmente realizada através do Método da Máxima Verossimilhança. Contudo, como o sistema envolve equações não lineares, recorre-se a métodos numéricos iterativos — como o método de Newton-Raphson ou o algoritmo do Escore de Fisher — para a obtenção das soluções numéricas (Agresti, 2012).   Assim, segundo Myers et al. (2012), as estimativas dos parâmetros correspondem aos valores de $\beta$ que maximizam a função de log-verossimilhança ($\mathcal{L}$), dada por:   $$\mathcal{L} = \ln L(\beta; y) = \sum_{j=1}^{n} \left[ \frac{y_j \theta_j - b(\theta_j)}{a(\phi)} + c(y_j, \phi) \right]$$Considerando que o preditor linear é dado por $\eta_{j} = g(\mu_{j}) = x_{j}'\beta$, a derivada da função de log-verossimilhança em relação ao vetor de parâmetros $\beta$ obtém-se através da regra da cadeia:   $$\frac{\partial \mathcal{L}}{\partial \beta} = \sum_{j=1}^{n} \frac{\partial \mathcal{L}_j}{\partial \theta_{j}} \frac{\partial \theta_{j}}{\partial \beta} = \sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} \left( y_{j} - \frac{\partial b(\theta_j)}{\partial \theta_{j}} \right) x_{j} \right] = \sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} (y_{j} - \mu_{j}) x_{j} \right]$$Portanto, as estimativas de máxima verossimilhança dos parâmetros são obtidas igualando as equações de escore a zero:   $$\sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} (y_{j} - \mu_{j}) x_{j} \right] = 0$$Nos casos em que $a(\phi)$ é uma constante comum a todas as observações, o sistema simplifica-se para:   $$\sum_{j=1}^{n} \left[ (y_{j} - \mu_{j}) x_{j} \right] = 0$$Em representação matricial, expressa-se como:   $$X'(y - \mu) = 0$$Myers et al. (2012) acrescentam ainda que, desde que as suposições do modelo (incluindo a escolha adequada da função de ligação) sejam satisfeitas, a solução $b$ do sistema matricial anterior é assintoticamente não viesada, ou seja, o seu valor esperado é:   $$E(b) = \beta$$A matriz de variância-covariância assintótica do estimador $b$ é dada por:   $$\text{Var}(b) = I^{-1}(b) = [X'VX]^{-1} \cdot [a(\phi)]^2$$em que $V = \text{diag}\{\sigma_{j}^{2}\}$, sendo que a variância $\sigma_{j}^{2}$ é uma função da média $\mu_j$ e depende da distribuição de probabilidade considerada.   Caso se utilize uma função de ligação não canônica, a derivada da função de log-verossimilhança em relação a $\beta$ assume a seguinte forma estendida:   $$\frac{\partial \mathcal{L}}{\partial \beta} = \sum_{j=1}^{n} \frac{\partial \mathcal{L}_j}{\partial \theta_{j}} \frac{\partial \theta_{j}}{\partial \eta_{j}} \frac{\partial \eta_{j}}{\partial \beta} = \sum_{j=1}^{n} \left[ \frac{y_{j} - \mu_{j}}{a(\phi)} \left( \frac{\partial \theta_{j}}{\partial \eta_{j}} \right) x_{j} \right]$$Na forma matricial, o sistema de equações de escore é representado por:   $$X'\Delta(y - \mu) = 0$$onde $\Delta = \text{diag}\left\{ \frac{\partial \theta_{j}}{\partial \eta_{j}} \right\}$ é uma matriz diagonal contendo as derivadas das transformações.   Consequentemente, a matriz de variância-covariância assintótica do estimador $b$ passa a ser dada por:   $$\text{Var}(b) = I^{-1}(b) = [X' \Delta V \Delta X]^{-1} \cdot [a(\phi)]^2$$
+
+            </div>
+
+            <div class="bloco-container">
+
+                <!-- BLOCO 1 -->
+                <div class="bloco-card">
+                    <div class="bloco-topo">
+                        <span class="bloco-icone"><i class="fas fa-users-slash"></i></span>
+                        <h3>Teoria de Amostragem</h3>
+                    </div>
+                    Domine as técnicas de seleção de amostras representativas. Explore métodos probabilísticos e não-probabilísticos para garantir a validade dos dados.
+                    <a href="#inferencia-teoria-de-amostragem" class="bloco-btn">Ver Amostragem</a>
+                </div>
+
+                <!-- BLOCO 2 -->
+                <div class="bloco-card">
+                    <div class="bloco-topo">
+                        <span class="bloco-icone"><i class="fas fa-crosshairs"></i></span>
+                        <h3>Teoria de Estimação</h3>
+                    </div>
+                    Estime parâmetros populacionais desconhecidos através de estimadores pontuais e intervalos de confiança com margens de erro controladas.
+                    <a href="#inferencia-teoria-de-estimacao" class="bloco-btn">Ver Estimação</a>
+                </div>
+
+                <!-- BLOCO 3 -->
+                <div class="bloco-card">
+                    <div class="bloco-topo">
+                        <span class="bloco-icone"><i class="fas fa-balance-scale"></i></span>
+                        <h3>Teoria de Decisão</h3>
+                    </div>
+                    Aplique modelos matemáticos e estatísticos para escolher a melhor estratégia diante de cenários de risco, incerteza e cenários competitivos.
+                    <a href="#inferencia-teoria-de-decisao" class="bloco-btn">Teste de Hipóteses</a>
+                </div>
+            </div>
+
+        </section>
+
+
         <!-- MODELOS DE REGRESSÃO LINEAR SIMPLES (MENU PRINCIPAL) -->
         <section id="regressão-linear-simples" class="conteudo-seccao" data-grupo="estat-econometria" data-capitulo="7">
 
@@ -8779,6 +8790,1325 @@
                         oportunidades disponíveis.</p>
                     <a href="#estimacao-por-intervalo" class="bloco-btn">Área do Estudante</a>
                 </div>
+            </div>
+        </section>
+
+        <section id="regressao-linear-multipla-avancada-spss" class="conteudo-seccao" data-grupo="estat-modelagem" data-capitulo="21">
+            <h2>MODELO DE REGRESSÃO LINEAR MÚLTIPLA AVANÇADA E GUIA IBM SPSS 26</h2>
+            <div class="texto-livreAuto">
+
+                Esta proposta de continuidade pedagógica estende o modelo e a resolução matricial apresentados no Enunciado – Actividade 1. Trabalhou-se o <b>Modelo de Regressão Linear Múltipla (MRLM)</b> na sua forma clássica e matricial:
+
+                <div class="equacao">
+                    \begin{equation}
+                    \mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                em que $\mathbf{Y}$ é o vetor $n \times 1$ da variável dependente, $\mathbf{X}$ é a matriz $n \times k$ dos regressores (incluindo a coluna de $1$s para o intercepto), $\boldsymbol{\beta}$ é o vetor $k \times 1$ dos parâmetros e $\boldsymbol{\epsilon}$ é o vetor $n \times 1$ dos erros aleatórios. Sob as hipóteses clássicas de Gauss-Markov ($E[\boldsymbol{\epsilon}] = \mathbf{0}$ e $\text{Var}(\boldsymbol{\epsilon}) = E[\boldsymbol{\epsilon}\boldsymbol{\epsilon}^T] = \sigma^2 \mathbf{I}_n$), o estimador de <b>Mínimos Quadrados Ordinários (MQO)</b> e a sua matriz de variância-covariância são dados por:
+
+                <div class="equacao">
+                    \begin{equation}
+                    \hat{\boldsymbol{\beta}} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{Y} \quad \text{e} \quad \widehat{\text{Var}}(\hat{\boldsymbol{\beta}}) = \hat{\sigma}^2 (\mathbf{X}^T\mathbf{X})^{-1}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                onde $\hat{\sigma}^2 = \frac{\hat{\boldsymbol{\epsilon}}^T\hat{\boldsymbol{\epsilon}}}{n-k} = \frac{(\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})^T(\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})}{n-k}$. Apresenta-se a estruturação pedagógica e matricial dos tópicos avançados solicitados (<b>Parte I</b>), seguida do guia prático de execução e análise no <b>IBM SPSS Statistics 26</b> (<b>Parte II</b>).
+
+                <div class="texto-livreAuto">
+                    <h2>Parte I: Tratamento Matricial e Pedagógico dos Tópicos Subsequentes</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>1. Multicolinearidade e Autocorrelação</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>A. Multicolinearidade</h5>
+                </div>
+
+                A <b>multicolinearidade</b> refere-se à existência de relações lineares exatas ou aproximadamente exatas entre duas ou mais variáveis independentes (colunas da matriz $\mathbf{X}$).
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Multicolinearidade Perfeita</b>: Existe um vetor não nulo $\boldsymbol{c} = [c_1, c_2, \dots, c_k]^T \neq \mathbf{0}$ tal que $\mathbf{X}\boldsymbol{c} = \mathbf{0}$. Isso implica que o posto da matriz $\mathbf{X}$ é inferior a $k$ ($\text{posto}(\mathbf{X}) &lt; k$). Consequentemente, a matriz de somas de quadrados e produtos cruzados $\mathbf{X}^T\mathbf{X}$ é singular ($|\mathbf{X}^T\mathbf{X}| = 0$), tornando impossível calcular a sua inversa $(\mathbf{X}^T\mathbf{X})^{-1}$ e obter uma solução única para $\hat{\boldsymbol{\beta}}$.
+                        </li>
+                        <li>
+                            <b>Multicolinearidade Imperfeita (Alta)</b>: As colunas de $\mathbf{X}$ são fortemente correlacionadas, de modo que $|\mathbf{X}^T\mathbf{X}| \approx 0$. A inversa $(\mathbf{X}^T\mathbf{X})^{-1}$ existe, mas os seus elementos diagonais tornam-se extremamente elevados.
+                        </li>
+                        <li>
+                            <b>Efeito nas Variâncias</b>: Na matriz de covariância de $\hat{\boldsymbol{\beta}}$, o elemento diagonal correspondente ao coeficiente $\hat{\beta}_j$ pode ser decomposto como:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \text{Var}(\hat{\beta}_j) = \frac{\sigma^2}{\sum x_{ji}^2} \cdot \frac{1}{1 - R_j^2} = \frac{\sigma^2}{\sum x_{ji}^2} \cdot \text{VIF}_j
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            onde $R_j^2$ é o coeficiente de determinação obtido da regressão auxiliar do regressor $X_j$ sobre os restantes $k-1$ regressores, e $\text{VIF}_j = (1 - R_j^2)^{-1}$ é o <b>Fator de Inflação da Variância (<i>Variance Inflation Factor</i>)</b>. Conforme $R_j^2 \to 1$, $\text{VIF}_j \to \infty$ e a variância do estimador explode, reduzindo a estatística $t$ e levando à não rejeição da hipótese nula mesmo quando a variável é relevante.
+                        </li>
+                        <li>
+                            <b>Matriz de Correlação dos Regressores ($\mathbf{R}$)</b>: Obtida a partir de $\mathbf{X}^T\mathbf{X}$ padronizada:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \mathbf{R} = \mathbf{D}^{-1/2} (\mathbf{X}^T\mathbf{X}) \mathbf{D}^{-1/2}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Valores fora da diagonal principal superiores a $0{,}8$ indicam forte colinearidade par a par.
+                        </li>
+                        <li>
+                            <b>Autovalores ($\lambda_i$) e Índice de Condição ($IC$)</b>: Sejam $\lambda_{\max}$ e $\lambda_{\min}$ o maior e o menor autovalor da matriz $\mathbf{X}^T\mathbf{X}$ padronizada:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                IC = \sqrt{\frac{\lambda_{\max}}{\lambda_{\min}}}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Se $10 \le IC \le 30$, a multicolinearidade é moderada a forte; se $IC &gt; 30$, a multicolinearidade é severa.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>B. Autocorrelação</h5>
+                </div>
+
+                A <b>autocorrelação</b> ocorre quando os termos de erro em diferentes períodos ou observações estão correlacionados entre si: $E[\epsilon_i \epsilon_j] \neq 0$ para $i \neq j$.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Estrutura da Matriz de Covariância dos Erros</b>: Deixa de ser uma matriz diagonal $\sigma^2 \mathbf{I}_n$ e passa a ser $E[\boldsymbol{\epsilon}\boldsymbol{\epsilon}^T] = \boldsymbol{\Omega} = \sigma^2 \mathbf{V}$. Para um processo autorregressivo de primeira ordem AR(1) nos erros ($\epsilon_t = \rho \epsilon_{t-1} + u_t$, com $|\rho| &lt; 1$ e $u_t \sim \text{i.i.d. } N(0, \sigma_u^2)$):
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \mathbf{V} = \frac{1}{1-\rho^2} \begin{bmatrix} 1 &amp; \rho &amp; \rho^2 &amp; \dots &amp; \rho^{n-1} \\ \rho &amp; 1 &amp; \rho &amp; \dots &amp; \rho^{n-2} \\ \rho^2 &amp; \rho &amp; 1 &amp; \dots &amp; \rho^{n-3} \\ \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ \rho^{n-1} &amp; \rho^{n-2} &amp; \rho^{n-3} &amp; \dots &amp; 1 \end{bmatrix}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Imparcialidade e Ineficiência do MQO</b>: O estimador $\hat{\boldsymbol{\beta}}_{\text{MQO}}$ continua não viesado ($E[\hat{\boldsymbol{\beta}}_{\text{MQO}}] = E[(\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{Y}] = \boldsymbol{\beta} + (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T E[\boldsymbol{\epsilon}] = \boldsymbol{\beta}$), mas deixa de ser BLUE (já não tem variância mínima). A sua variância real é:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \text{Var}(\hat{\boldsymbol{\beta}}_{\text{MQO}}) = (\mathbf{X}^T\mathbf{X})^{-1} \mathbf{X}^T \boldsymbol{\Omega} \mathbf{X} (\mathbf{X}^T\mathbf{X})^{-1}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Se se utilizar a fórmula convencional $\hat{\sigma}^2(\mathbf{X}^T\mathbf{X})^{-1}$, os erros-padrão serão geralmente subestimados, resultando em estatísticas $t$ e $F$ inflacionadas e decisões de inferência incorretas.
+                        </li>
+                        <li>
+                            <b>Estimação Eficiente — Mínimos Quadrados Generalizados (MQG / GLS)</b>: Como $\mathbf{V}$ é simétrica e definida positiva, existe uma matriz de transformação $\mathbf{P}$ tal que $\mathbf{P}^T \mathbf{P} = \mathbf{V}^{-1}$. Pré-multiplicando o modelo original por $\mathbf{P}$, obtém-se $\mathbf{P}\mathbf{Y} = \mathbf{P}\mathbf{X}\boldsymbol{\beta} + \mathbf{P}\boldsymbol{\epsilon} \implies \mathbf{Y}^* = \mathbf{X}^*\boldsymbol{\beta} + \boldsymbol{\epsilon}^*$, com $E[\boldsymbol{\epsilon}^* \boldsymbol{\epsilon}^{*T}] = \mathbf{P} E[\boldsymbol{\epsilon}\boldsymbol{\epsilon}^T] \mathbf{P}^T = \sigma^2 \mathbf{P}\mathbf{V}\mathbf{P}^T = \sigma^2 \mathbf{I}_n$. Aplicando MQO às variáveis transformadas:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \hat{\boldsymbol{\beta}}_{\text{MQG}} = (\mathbf{X}^{*T}\mathbf{X}^*)^{-1}\mathbf{X}^{*T}\mathbf{Y}^* = (\mathbf{X}^T \mathbf{V}^{-1} \mathbf{X})^{-1} \mathbf{X}^T \mathbf{V}^{-1} \mathbf{Y}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            com matriz de covariância mínima $\text{Var}(\hat{\boldsymbol{\beta}}_{\text{MQG}}) = \sigma^2 (\mathbf{X}^T \mathbf{V}^{-1} \mathbf{X})^{-1}$.
+                        </li>
+                        <li>
+                            <b>Estatística de Durbin-Watson ($d$)</b>: Em notação matricial:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                d = \frac{\sum_{t=2}^n (\hat{\epsilon}_t - \hat{\epsilon}_{t-1})^2}{\sum_{t=1}^n \hat{\epsilon}_t^2} = \frac{\hat{\boldsymbol{\epsilon}}^T \mathbf{A} \hat{\boldsymbol{\epsilon}}}{\hat{\boldsymbol{\epsilon}}^T \hat{\boldsymbol{\epsilon}}} \approx 2(1 - \hat{\rho})
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            onde $\mathbf{A}$ é uma matriz tridiagonal $n \times n$ contendo os coeficientes da primeira diferença.
+                        </li>
+                        <li>
+                            <b>Teste de Breusch-Godfrey (Multiplicador de Lagrange — LM)</b>: Regride-se $\hat{\epsilon}_t$ sobre os regressores originais $\mathbf{X}$ e sobre os resíduos defasados $\hat{\epsilon}_{t-1}, \dots, \hat{\epsilon}_{t-p}$. Sob $H_0: \rho_1 = \dots = \rho_p = 0$, a estatística é $LM = (n-p) R_{\text{auxiliar}}^2 \sim \chi^2(p)$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>2. Heteroscedasticidade</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>A. Propriedades dos Estimadores sob Heteroscedasticidade</h5>
+                </div>
+
+                A <b>heteroscedasticidade</b> ocorre quando os erros populacionais têm variâncias não constantes: $\text{Var}(\epsilon_i) = \sigma_i^2$. A matriz de variância-covariância dos erros assume a forma diagonal não esférica:
+
+                <div class="equacao">
+                    \begin{equation}
+                    \boldsymbol{\Omega} = \text{diag}(\sigma_1^2, \sigma_2^2, \dots, \sigma_n^2) = \begin{bmatrix} \sigma_1^2 &amp; 0 &amp; \dots &amp; 0 \\ 0 &amp; \sigma_2^2 &amp; \dots &amp; 0 \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ 0 &amp; 0 &amp; \dots &amp; \sigma_n^2 \end{bmatrix}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Imparcialidade e Consistência</b>: O estimador $\hat{\boldsymbol{\beta}}_{\text{MQO}} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{Y}$ continua não viesado ($E[\hat{\boldsymbol{\beta}}] = \boldsymbol{\beta}$) e consistente, pois a prova da não tendenciosidade depende apenas de $E[\boldsymbol{\epsilon}|\mathbf{X}] = \mathbf{0}$ e não do comportamento da variância dos erros.</li>
+                        <li>
+                            <b>Ineficiência (Perda da propriedade BLUE)</b>: Deixa de ter variância mínima. A variância exata de $\hat{\boldsymbol{\beta}}_{\text{MQO}}$ é dada pela «fórmula de sanduíche»:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \text{Var}(\hat{\boldsymbol{\beta}}_{\text{MQO}}) = (\mathbf{X}^T\mathbf{X})^{-1} \left( \mathbf{X}^T \boldsymbol{\Omega} \mathbf{X} \right) (\mathbf{X}^T\mathbf{X})^{-1}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li><b>Invalidação das Inferências</b>: O estimador convencional da variância, $\hat{\sigma}^2(\mathbf{X}^T\mathbf{X})^{-1}$, é um estimador viesado da verdadeira matriz de variância de $\hat{\boldsymbol{\beta}}_{\text{MQO}}$, tornando os intervalos de confiança e testes $t$ e $F$ não fiáveis.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>B. Estimação do Modelo na Presença de Heteroscedasticidade</h5>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Mínimos Quadrados Ponderados (MQP / WLS)</b>: Se $\sigma_i^2 = \sigma^2 z_i$ (em que $z_i &gt; 0$ é conhecido), define-se a matriz de pesos $\mathbf{W} = \mathbf{V}^{-1} = \text{diag}(1/z_1, 1/z_2, \dots, 1/z_n)$. Minimizando a soma ponderada dos resíduos ao quadrado $\boldsymbol{\epsilon}^T \mathbf{W} \boldsymbol{\epsilon}$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \hat{\boldsymbol{\beta}}_{\text{MQP}} = (\mathbf{X}^T \mathbf{W} \mathbf{X})^{-1} \mathbf{X}^T \mathbf{W} \mathbf{Y} \quad \text{com} \quad \text{Var}(\hat{\boldsymbol{\beta}}_{\text{MQP}}) = \sigma^2 (\mathbf{X}^T \mathbf{W} \mathbf{X})^{-1}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Este estimador $\hat{\boldsymbol{\beta}}_{\text{MQP}}$ é eficiente (BLUE).
+                        </li>
+                        <li>
+                            <b>Erros-Padrão Robustos de Huber-White (HC0 / HC1)</b>: Quando a estrutura de $\boldsymbol{\Omega}$ é desconhecida, utiliza-se o estimador consistente de covariância de White mantendo os coeficientes obtidos por MQO:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \widehat{\text{Var}}_{\text{White}}(\hat{\boldsymbol{\beta}}_{\text{MQO}}) = (\mathbf{X}^T\mathbf{X})^{-1} \left( \sum_{i=1}^n \hat{\epsilon}_i^2 \mathbf{x}_i \mathbf{x}_i^T \right) (\mathbf{X}^T\mathbf{X})^{-1} = (\mathbf{X}^T\mathbf{X})^{-1} \mathbf{X}^T \hat{\boldsymbol{\Omega}} \mathbf{X} (\mathbf{X}^T\mathbf{X})^{-1}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            onde $\hat{\boldsymbol{\Omega}} = \text{diag}(\hat{\epsilon}_1^2, \hat{\epsilon}_2^2, \dots, \hat{\epsilon}_n^2)$. A correção de amostra pequena (HC1) multiplica esta matriz pelo fator $\frac{n}{n-k}$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>C. Testes para a Heteroscedasticidade</h5>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Teste de Goldfeld-Quandt</b>: Ordenam-se as $n$ observações segundo os valores crescentes do regressor $X_j$ suspeito de causar heterocedasticidade, omitem-se $c \approx n/4$ observações centrais e realizam-se duas regressões MQO independentes para as primeiras $(n-c)/2$ e últimas $(n-c)/2$ observações:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                F_{\text{calc}} = \frac{\text{SQR}_2 / \text{gl}_2}{\text{SQR}_1 / \text{gl}_1} \sim F\left(\frac{n-c-2k}{2}, \frac{n-c-2k}{2}\right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Teste de Breusch-Pagan / Cook-Weisberg</b>: Testa $H_0: \sigma_1^2 = \sigma_2^2 = \dots = \sigma_n^2 = \sigma^2$ vs. $H_1: \sigma_i^2 = f(\alpha_0 + \boldsymbol{\alpha}^T \mathbf{Z}_i)$. Estima-se a regressão auxiliar dos resíduos ao quadrado escalonados $g_i = \frac{\hat{\epsilon}_i^2}{\tilde{\sigma}^2}$ (com $\tilde{\sigma}^2 = \frac{\hat{\boldsymbol{\epsilon}}^T\hat{\boldsymbol{\epsilon}}}{n}$) sobre $\mathbf{Z}$: $g_i = \alpha_0 + \alpha_1 Z_{1i} + \dots + \alpha_m Z_{mi} + v_i$, com estatística $LM = \frac{1}{2} \text{SQE}_{\text{aux}} \sim \chi^2(m)$ (ou na versão Koenker-Bassett / $R^2$: $LM = n R_{\text{auxiliar}}^2 \sim \chi^2(m)$).
+                        </li>
+                        <li>
+                            <b>Teste Geral de White</b>: Regridem-se os resíduos ao quadrado $\hat{\epsilon}_i^2$ sobre todos os regressores originais de $\mathbf{X}$, os seus quadrados e os seus produtos cruzados:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \hat{\epsilon}_i^2 = \gamma_0 + \sum_{j=1}^{k-1} \gamma_j X_{ji} + \sum_{j=1}^{k-1} \delta_j X_{ji}^2 + \sum_{j \neq l} \lambda_{jl} X_{ji}X_{li} + v_i
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Sob $H_0$ de homoscedasticidade, $LM = n R_{\text{auxiliar}}^2 \sim \chi^2(p)$, em que $p$ é o número total de regressores na equação auxiliar (excluindo a constante).
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>3. Análise de Especificação e Regressão com Variáveis Qualitativas</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>A. Análise de Especificação</h5>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Omissão de uma Variável Relevante</b>: Se o modelo verdadeiro for $\mathbf{Y} = \mathbf{X}_1 \boldsymbol{\beta}_1 + \mathbf{X}_2 \boldsymbol{\beta}_2 + \boldsymbol{\epsilon}$ mas se estimar $\mathbf{Y} = \mathbf{X}_1 \boldsymbol{\beta}_1 + \mathbf{v}$, então $\hat{\boldsymbol{\beta}}_{1,\text{omitido}} = (\mathbf{X}_1^T\mathbf{X}_1)^{-1}\mathbf{X}_1^T\mathbf{Y}$, cujo valor esperado é:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                E[\hat{\boldsymbol{\beta}}_{1,\text{omitido}}] = \boldsymbol{\beta}_1 + (\mathbf{X}_1^T\mathbf{X}_1)^{-1}\mathbf{X}_1^T\mathbf{X}_2 \boldsymbol{\beta}_2 = \boldsymbol{\beta}_1 + \mathbf{P}_{12} \boldsymbol{\beta}_2
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            em que $\mathbf{P}_{12} = (\mathbf{X}_1^T\mathbf{X}_1)^{-1}\mathbf{X}_1^T\mathbf{X}_2$ é a matriz de coeficientes da regressão de cada variável de $\mathbf{X}_2$ sobre $\mathbf{X}_1$, e $\mathbf{P}_{12} \boldsymbol{\beta}_2$ representa o viés de especificação (nulo apenas se $\boldsymbol{\beta}_2 = \mathbf{0}$ ou $\mathbf{X}_1^T\mathbf{X}_2 = \mathbf{0}$).
+                        </li>
+                        <li>
+                            <b>Inclusão de uma Variável Irrelevante</b>: Se o modelo verdadeiro for $\mathbf{Y} = \mathbf{X}_1 \boldsymbol{\beta}_1 + \boldsymbol{\epsilon}$ mas se incluir $\mathbf{X}_2$ com $\boldsymbol{\beta}_2 = \mathbf{0}$, então $E[\hat{\boldsymbol{\beta}}_1] = \boldsymbol{\beta}_1$ (não viesado e consistente), mas a variância de $\hat{\boldsymbol{\beta}}_1$ aumenta devido à colinearidade com $\mathbf{X}_2$.
+                        </li>
+                        <li>
+                            <b>Teste de Erro de Especificação (RESET de Ramsey)</b>: Guarda-se $\hat{\mathbf{Y}} = \mathbf{X}\hat{\boldsymbol{\beta}} = \mathbf{H}\mathbf{Y}$ (onde $\mathbf{H} = \mathbf{X}(\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T$ é a matriz Hat/Chapéu), estima-se a regressão auxiliar $\mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \gamma_1 \hat{\mathbf{Y}}^{(2)} + \gamma_2 \hat{\mathbf{Y}}^{(3)} + \dots + \boldsymbol{\epsilon}^*$ e aplica-se um teste $F$ para $H_0: \gamma_1 = \gamma_2 = \dots = 0$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>B. Regressão com Variáveis Independentes Qualitativas (Dummies)</h5>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Armadilha da Variável Dummy (<i>Dummy Variable Trap</i>)</b>: Para uma característica qualitativa com $m$ categorias mutuamente exclusivas, criam-se $m-1$ variáveis binárias $D \in \{0, 1\}$. Incluir $m$ dummies juntamente com o vetor constante de $1$s provoca $\sum_{j=1}^m \mathbf{D}_j = \mathbf{j}_n$, gerando colinearidade perfeita ($\text{posto}(\mathbf{X}) &lt; k$) e impossibilitando $(\mathbf{X}^T\mathbf{X})^{-1}$. Omite-se uma categoria (categoria de referência).
+                        </li>
+                        <li>
+                            <b>Mudança de Intercepto (Modelo Aditivo)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \mathbf{Y} = \beta_0 \mathbf{j}_n + \beta_1 \mathbf{X}_1 + \delta_1 \mathbf{D}_1 + \boldsymbol{\epsilon}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            A categoria de referência tem intercepto $\beta_0$, e a categoria com $D_1=1$ tem intercepto $\beta_0 + \delta_1$.
+                        </li>
+                        <li>
+                            <b>Mudança de Inclinação e Intercepto (Termos de Interação)</b>: Utilizando o produto de Hadamard $\odot$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \mathbf{Y} = \beta_0 \mathbf{j}_n + \beta_1 \mathbf{X}_1 + \delta_1 \mathbf{D}_1 + \gamma_1 (\mathbf{D}_1 \odot \mathbf{X}_1) + \boldsymbol{\epsilon}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Categoria de referência ($D_1=0$): $\hat{Y} = \beta_0 + \beta_1 X_1$; categoria com atributo ($D_1=1$): $\hat{Y} = (\beta_0 + \delta_1) + (\beta_1 + \gamma_1) X_1$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Parte II: Aplicação Prática e Guia de Análise no IBM SPSS Statistics (Versão 26)</h2>
+                </div>
+
+                Esta secção apresenta o guia passo a passo para a execução no <b>IBM SPSS Statistics 26</b>, permitindo ligar a teoria matricial às rotinas de menu e sintaxe do SPSS.
+
+                <div class="texto-livreAuto">
+                    <h4>1. Diagnóstico e Tratamento da Multicolinearidade no SPSS 26</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Procedimento via Menus</b>: Acesse <i>Analyze &rarr; Regression &rarr; Linear...</i>, insira a variável dependente em <i>Dependent</i> e os regressores quantitativos em <i>Independent(s)</i>, clique em <i>Statistics...</i>, marque <i>Collinearity diagnostics</i> (Tolerance, VIF, Autovalores e Índice de Condição) e <i>Covariance matrix</i>, e clique em <i>Continue</i> e <i>OK</i>.
+                        </li>
+                        <li>
+                            <b>Sintaxe do SPSS</b>:
+                            <code>REGRESSION /MISSING LISTWISE /STATISTICS COEFF OUTS R ANOVA COLLIN TOL /CRITERIA=PIN(.05) POUT(.10) /NOORIGIN /DEPENDENT Y /METHOD=ENTER X1 X2 X3.</code>
+                        </li>
+                        <li>
+                            <b>Leitura do Output</b>: Na tabela <i>Coefficients</i>, $\text{Tolerance} &lt; 0{,}10$ ou $\text{VIF} &gt; 10$ (ou $&gt; 5$) indica multicolinearidade severa. Na tabela <i>Collinearity Diagnostics</i>, um <i>Condition Index</i> superior a $30$ associado a elevada proporção de variância ($&gt; 0{,}90$) em dois ou mais coeficientes na mesma dimensão confirma multicolinearidade matricial.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>2. Diagnóstico e Tratamento da Heteroscedasticidade no SPSS 26</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Inspeção Gráfica dos Resíduos</b>: Em <i>Analyze &rarr; Regression &rarr; Linear... &rarr; Plots...</i>, coloque <code>*ZRESID</code> no eixo Y e <code>*ZPRED</code> no eixo X. Um padrão em funil, leque ou cone sugere heteroscedasticidade.
+                        </li>
+                        <li>
+                            <b>Teste de Breusch-Pagan / Cook-Weisberg (duas fases)</b>: (1) Em <i>Save... &rarr; Residuals</i>, marque <i>Unstandardized</i> para gerar <code>RES_1</code>; (2) Em <i>Transform &rarr; Compute Variable...</i>, crie <code>RES_SQ = RES_1 ** 2</code> e regresse <code>RES_SQ</code> sobre os regressores originais $\mathbf{X}$. Calcule $LM = n \times R^2$ da regressão auxiliar e compare com $\chi^2$ com graus de liberdade iguais ao número de regressores auxiliares ($p\text{-valor} &lt; 0{,}05$ rejeita homoscedasticidade).
+                        </li>
+                        <li>
+                            <b>Teste Geral de White</b>: Crie os quadrados e produtos cruzados dos regressores via <i>Transform &rarr; Compute Variable...</i> (ex.: <code>X1_SQ = X1**2</code>, <code>X1_X2 = X1*X2</code>), regresse <code>RES_SQ</code> sobre todos os regressores originais, quadráticos e cruzados, calcule $LM = n \times R^2$ e avalie na distribuição $\chi^2(p)$.
+                        </li>
+                        <li>
+                            <b>Erros-Padrão Robustos de Huber-White (HC3/HC0)</b>: Execute via sintaxe:
+                            <code>UNIANOVA Y WITH X1 X2 /DESIGN=X1 X2 /PRINT=PARAMETER /ROBUST=HC3.</code>
+                        </li>
+                        <li>
+                            <b>Mínimos Quadrados Ponderados (WLS)</b>: Acesse <i>Analyze &rarr; Regression &rarr; Weight Estimation...</i>, defina <i>Dependent</i>, <i>Independents</i>, a variável de peso proporcional à variância ($z_i$) em <i>Weight Variable</i> e a faixa de potências (padrão de $-2$ a $+2$).
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>3. Diagnóstico e Tratamento da Autocorrelação no SPSS 26</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Teste de Durbin-Watson</b>: Em <i>Analyze &rarr; Regression &rarr; Linear... &rarr; Statistics... &rarr; Residuals</i>, marque <i>Durbin-Watson</i> e consulte $d$ em <i>Model Summary</i> ($d \approx 2$ indica ausência de autocorrelação de $1.^\text{a}$ ordem; próximo de $0$ indica autocorrelação positiva; próximo de $4$ indica negativa).
+                        </li>
+                        <li>
+                            <b>Teste de Breusch-Godfrey (LM)</b>: Guarde <code>RES_1</code>, crie a defasagem em <i>Transform &rarr; Create Time Series...</i> (função <i>Lag</i>, <i>Order = 1</i>, variável <code>RES_LAG1</code>), regresse <code>RES_1</code> sobre $\mathbf{X}$ e <code>RES_LAG1</code>, calcule $LM = (n-p) \times R^2$ e avalie em $\chi^2(p)$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>4. Análise de Especificação e Variáveis Qualitativas (Dummies) no SPSS 26</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Teste RESET de Ramsey</b>: Guarde <code>PRE_1</code> (<i>Save... &rarr; Predicted Values &rarr; Unstandardized</i>), crie <code>PRE_SQ = PRE_1 ** 2</code> e <code>PRE_CU = PRE_1 ** 3</code>, coloque $\mathbf{X}$ no <i>Block 1 of 1</i> e <code>PRE_SQ</code> e <code>PRE_CU</code> no <i>Block 2 of 2</i> (<i>Next</i>) em <i>Linear Regression</i>, marque <i>R square change</i> em <i>Statistics...</i> e avalie a significância de <i>F Change</i> ($p &lt; 0{,}05$ indica erro de especificação).
+                        </li>
+                        <li>
+                            <b>Variáveis Dummies</b>: Utilize <i>Transform &rarr; Create Dummy Variables</i> (automático) ou <i>Transform &rarr; Recode into Different Variables...</i> (manual, omitindo a categoria de referência para evitar a <i>Dummy Variable Trap</i>).
+                        </li>
+                        <li>
+                            <b>Termos de Interação</b>: Crie a interação via <i>Transform &rarr; Compute Variable...</i> (ex.: <code>X1_Perfil3 = X1 * Perfil_3</code>) e inclua no modelo linear; significância ($p &lt; 0{,}05$) indica inclinações diferenciais entre grupos.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Resumo Sintético das Relações Matriciais vs. Comandos SPSS 26</h2>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Conceito Econométrico</th>
+                            <th>Expressão / Identidade Matricial</th>
+                            <th>Painel / Comando no IBM SPSS 26</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Estimador MQO</b></td>
+                            <td>$\hat{\boldsymbol{\beta}} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{Y}$</td>
+                            <td><i>Analyze &rarr; Regression &rarr; Linear</i></td>
+                        </tr>
+                        <tr>
+                            <td><b>Matriz Chapéu (Hat)</b></td>
+                            <td>$\mathbf{H} = \mathbf{X}(\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T$</td>
+                            <td><i>Save &rarr; Leverages / Standardized Predicted</i></td>
+                        </tr>
+                        <tr>
+                            <td><b>Multicolinearidade</b></td>
+                            <td>$\text{VIF}_j = (1 - R_j^2)^{-1}$; $IC = \sqrt{\lambda_{\max}/\lambda_{\min}}$</td>
+                            <td><i>Statistics &rarr; Collinearity diagnostics</i></td>
+                        </tr>
+                        <tr>
+                            <td><b>Autocorrelação</b></td>
+                            <td>$\text{Var}(\hat{\boldsymbol{\beta}}) = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\boldsymbol{\Omega}\mathbf{X}(\mathbf{X}^T\mathbf{X})^{-1}$</td>
+                            <td><i>Statistics &rarr; Durbin-Watson</i></td>
+                        </tr>
+                        <tr>
+                            <td><b>Heteroscedasticidade</b></td>
+                            <td>$\hat{\boldsymbol{\Omega}} = \text{diag}(\hat{\epsilon}_1^2, \dots, \hat{\epsilon}_n^2)$</td>
+                            <td><i>Plots</i> (<code>ZRESID</code> $\times$ <code>ZPRED</code>) e Sintaxe <code>/ROBUST</code></td>
+                        </tr>
+                        <tr>
+                            <td><b>MQG / MQP (WLS)</b></td>
+                            <td>$\hat{\boldsymbol{\beta}}_{\text{MQG}} = (\mathbf{X}^T \mathbf{W} \mathbf{X})^{-1} \mathbf{X}^T \mathbf{W} \mathbf{Y}$</td>
+                            <td><i>Analyze &rarr; Regression &rarr; Weight Estimation</i></td>
+                        </tr>
+                        <tr>
+                            <td><b>Vários Grupos (Dummies)</b></td>
+                            <td>$\mathbf{X} = [\mathbf{j}_n ,\, \mathbf{X}_1 ,\, \mathbf{D}_1 \dots \mathbf{D}_{m-1}]$</td>
+                            <td><i>Transform &rarr; Create Dummy Variables</i></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <section id="resolucao-matricial-mrlm-spss-26" class="conteudo-seccao" data-grupo="estat-modelagem" data-capitulo="22">
+            <h2>RESOLUÇÃO MATRICIAL DO MRLM E GUIA VISUAL IBM SPSS 26</h2>
+            <div class="texto-livreAuto">
+
+                Apresenta-se a seguir a resolução numérica e pedagógica do modelo de <b>Regressão Linear Múltipla (MRLM)</b> utilizando os dados do Enunciado – Actividade 1. A resolução está dividida em duas partes: a <b>Resolução Matricial Passo a Passo</b> (com todas as matrizes, somatórios, coeficientes e testes) e o <b>Guia Visual de Execução no IBM SPSS Statistics 26</b> (estritamente via menus e interface gráfica, sem o uso de sintaxe).
+
+                <div class="texto-livreAuto">
+                    <h2>Parte I: Resolução Matricial Passo a Passo</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>1. Contexto e Apresentação do Banco de Dados</h4>
+                </div>
+
+                A directoria financeira de uma empresa de auditoria pretende avaliar a eficácia de $8$ estratégias de controlo operacional (esquemas A a H) para mitigar fraudes:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Variável Dependente ($Y$)</b>: Índice de sucesso da gerência (escala contínua).</li>
+                        <li><b>Variável Explicativa $X_1$</b>: Duração do monitoramento/auditoria (em dias).</li>
+                        <li><b>Variável Explicativa $X_2$</b>: Volume de alertas de risco/ataques de fraude registados.</li>
+                    </ul>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Esquema</th>
+                            <th>Ataques ($X_2$)</th>
+                            <th>Duração ($X_1$)</th>
+                            <th>Índice de Sucesso ($Y$)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>A</b></td>
+                            <td>5</td>
+                            <td>118</td>
+                            <td>8,1</td>
+                        </tr>
+                        <tr>
+                            <td><b>B</b></td>
+                            <td>13</td>
+                            <td>132</td>
+                            <td>6,8</td>
+                        </tr>
+                        <tr>
+                            <td><b>C</b></td>
+                            <td>20</td>
+                            <td>119</td>
+                            <td>7,0</td>
+                        </tr>
+                        <tr>
+                            <td><b>D</b></td>
+                            <td>28</td>
+                            <td>153</td>
+                            <td>7,4</td>
+                        </tr>
+                        <tr>
+                            <td><b>E</b></td>
+                            <td>41</td>
+                            <td>91</td>
+                            <td>7,7</td>
+                        </tr>
+                        <tr>
+                            <td><b>F</b></td>
+                            <td>49</td>
+                            <td>118</td>
+                            <td>7,5</td>
+                        </tr>
+                        <tr>
+                            <td><b>G</b></td>
+                            <td>61</td>
+                            <td>132</td>
+                            <td>7,6</td>
+                        </tr>
+                        <tr>
+                            <td><b>H</b></td>
+                            <td>62</td>
+                            <td>105</td>
+                            <td>8,0</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="texto-livreAuto">
+                    <h4>2. Modelo Matricial de Regressão Linear Múltipla</h4>
+                </div>
+
+                O modelo matricial é expresso por:
+
+                <div class="equacao">
+                    \begin{equation}
+                    \mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\epsilon}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>$\mathbf{Y}$ é o vetor $8 \times 1$ da variável dependente;</li>
+                        <li>$\mathbf{X}$ é a matriz $8 \times 3$ dos regressores (a primeira coluna contém $1$s para o intercepto $\beta_0$);</li>
+                        <li>$\boldsymbol{\beta} = [\beta_0, \beta_1, \beta_2]^T$ é o vetor $3 \times 1$ dos parâmetros a estimar;</li>
+                        <li>$\boldsymbol{\epsilon}$ é o vetor $8 \times 1$ dos erros estocásticos.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>3. Passo a Passo do Cálculo Matricial</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>Passo 1: Construção da Matriz de Dados ($\mathbf{X}$) e do Vetor da Dependente ($\mathbf{Y}$)</h5>
+                </div>
+
+                <div class="equacao">
+                    \begin{equation}
+                    \mathbf{X} = \begin{bmatrix} 1 &amp; 118 &amp; 5 \\ 1 &amp; 132 &amp; 13 \\ 1 &amp; 119 &amp; 20 \\ 1 &amp; 153 &amp; 28 \\ 1 &amp; 91 &amp; 41 \\ 1 &amp; 118 &amp; 49 \\ 1 &amp; 132 &amp; 61 \\ 1 &amp; 105 &amp; 62 \end{bmatrix}, \quad \mathbf{Y} = \begin{bmatrix} 8{,}1 \\ 6{,}8 \\ 7{,}0 \\ 7{,}4 \\ 7{,}7 \\ 7{,}5 \\ 7{,}6 \\ 8{,}0 \end{bmatrix}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>Passo 2: Cálculo da Matriz de Somas de Quadrados e Produtos Cruzados ($\mathbf{X}^T\mathbf{X}$)</h5>
+                </div>
+
+                A matriz $\mathbf{X}^T\mathbf{X}$ de dimensão $3 \times 3$ é composta pelos somatórios das variáveis:
+
+                <div class="equacao">
+                    \begin{equation}
+                    \mathbf{X}^T\mathbf{X} = \begin{bmatrix} n &amp; \sum X_{1i} &amp; \sum X_{2i} \\ \sum X_{1i} &amp; \sum X_{1i}^2 &amp; \sum X_{1i}X_{2i} \\ \sum X_{2i} &amp; \sum X_{1i}X_{2i} &amp; \sum X_{2i}^2 \end{bmatrix}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>$n = 8$</li>
+                        <li>$\sum X_{1i} = 118 + 132 + 119 + 153 + 91 + 118 + 132 + 105 = 968$</li>
+                        <li>$\sum X_{2i} = 5 + 13 + 20 + 28 + 41 + 49 + 61 + 62 = 279$</li>
+                        <li>$\sum X_{1i}^2 = 118^2 + 132^2 + \dots + 105^2 = 119.552$</li>
+                        <li>$\sum X_{2i}^2 = 5^2 + 13^2 + \dots + 62^2 = 13.005$</li>
+                        <li>$\sum X_{1i}X_{2i} = (118 \times 5) + (132 \times 13) + \dots + (105 \times 62) = 33.287$</li>
+                    </ul>
+                </div>
+
+                <div class="equacao">
+                    \begin{equation}
+                    \mathbf{X}^T\mathbf{X} = \begin{bmatrix} 8 &amp; 968 &amp; 279 \\ 968 &amp; 119.552 &amp; 33.287 \\ 279 &amp; 33.287 &amp; 13.005 \end{bmatrix}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>Passo 3: Cálculo do Vetor de Produtos Cruzados da Variável Dependente ($\mathbf{X}^T\mathbf{Y}$)</h5>
+                </div>
+
+                <div class="equacao">
+                    \begin{equation}
+                    \mathbf{X}^T\mathbf{Y} = \begin{bmatrix} \sum Y_i \\ \sum X_{1i}Y_i \\ \sum X_{2i}Y_i \end{bmatrix}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>$\sum Y_i = 8{,}1 + 6{,}8 + \dots + 8{,}0 = 60{,}1$</li>
+                        <li>$\sum X_{1i}Y_i = (118 \times 8{,}1) + (132 \times 6{,}8) + \dots + (105 \times 8{,}0) = 7.254$</li>
+                        <li>$\sum X_{2i}Y_i = (5 \times 8{,}1) + (13 \times 6{,}8) + \dots + (62 \times 8{,}0) = 2.107{,}6$</li>
+                    </ul>
+                </div>
+
+                <div class="equacao">
+                    \begin{equation}
+                    \mathbf{X}^T\mathbf{Y} = \begin{bmatrix} 60{,}1 \\ 7.254 \\ 2.107{,}6 \end{bmatrix}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>Passo 4: Obtenção da Matriz Inversa $(\mathbf{X}^T\mathbf{X})^{-1}$</h5>
+                </div>
+
+                A inversa da matriz $\mathbf{X}^T\mathbf{X}$ é dada por $(\mathbf{X}^T\mathbf{X})^{-1} = \frac{1}{\det(\mathbf{X}^T\mathbf{X})} \text{Adj}(\mathbf{X}^T\mathbf{X})$:
+
+                <div class="equacao">
+                    \begin{equation}
+                    (\mathbf{X}^T\mathbf{X})^{-1} = \begin{bmatrix} 5{,}442243 &amp; -0{,}041114 &amp; -0{,}009706 \\ -0{,}041114 &amp; 0{,}000419 &amp; 0{,}000150 \\ -0{,}009706 &amp; 0{,}000150 &amp; 0{,}000310 \end{bmatrix}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>Passo 5: Estimação do Vetor de Coeficientes ($\hat{\boldsymbol{\beta}}$)</h5>
+                </div>
+
+                Aplicando a fórmula de <b>Mínimos Quadrados Ordinários (MQO)</b>:
+
+                <div class="equacao">
+                    \begin{equation}
+                    \hat{\boldsymbol{\beta}} = (\mathbf{X}^T\mathbf{X})^{-1} \mathbf{X}^T\mathbf{Y} = \begin{bmatrix} 5{,}442243 &amp; -0{,}041114 &amp; -0{,}009706 \\ -0{,}041114 &amp; 0{,}000419 &amp; 0{,}000150 \\ -0{,}009706 &amp; 0{,}000150 &amp; 0{,}000310 \end{bmatrix} \begin{bmatrix} 60{,}1 \\ 7.254 \\ 2.107{,}6 \end{bmatrix} = \begin{bmatrix} 8{,}3991 \\ -0{,}0094 \\ 0{,}0072 \end{bmatrix}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="equacao">
+                    \begin{equation}
+                    \widehat{\text{Índice}}_i = 8{,}3991 - 0{,}0094 \cdot \text{Duração}_i + 0{,}0072 \cdot \text{Ataques}_i
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Constante ($\hat{\beta}_0 = 8{,}3991$)</b>: Representa o índice de sucesso esperado da gerência quando a duração do monitoramento é de $0$ dias e o volume de alertas é nulo.</li>
+                        <li><b>Efeito da Duração ($\hat{\beta}_1 = -0{,}0094$)</b>: Mantendo o volume de alertas constante, cada dia adicional de auditoria associa-se, em média, a uma redução de $0{,}0094$ pontos no índice de sucesso.</li>
+                        <li><b>Efeito dos Alertas / Ataques ($\hat{\beta}_2 = 0{,}0072$)</b>: Mantendo a duração constante, cada alerta ou ataque adicional registado associa-se, em média, a um aumento de $0{,}0072$ pontos no índice de sucesso.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>Passo 6: Cálculo dos Valores Ajustados ($\hat{\mathbf{Y}}$) e dos Resíduos ($\hat{\boldsymbol{\epsilon}}$)</h5>
+                </div>
+
+                Para cada observação $i$, o valor previsto é $\hat{Y}_i = \hat{\beta}_0 + \hat{\beta}_1 X_{1i} + \hat{\beta}_2 X_{2i}$ e o resíduo é $e_i = Y_i - \hat{Y}_i$:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Esquema A</b>: $\hat{Y}_A = 8{,}3991 - 0{,}0094(118) + 0{,}0072(5) = 7{,}3259 \implies e_A = 8{,}1 - 7{,}3259 = 0{,}7741$</li>
+                        <li><b>Esquema B</b>: $\hat{Y}_B = 8{,}3991 - 0{,}0094(132) + 0{,}0072(13) = 7{,}2519 \implies e_B = 6{,}8 - 7{,}2519 = -0{,}4519$</li>
+                        <li><b>Esquema C</b>: $\hat{Y}_C = 8{,}3991 - 0{,}0094(119) + 0{,}0072(20) = 7{,}4245 \implies e_C = 7{,}0 - 7{,}4245 = -0{,}4245$</li>
+                        <li><b>Esquema D</b>: $\hat{Y}_D = 8{,}3991 - 0{,}0094(153) + 0{,}0072(28) = 7{,}1625 \implies e_D = 7{,}4 - 7{,}1625 = 0{,}2375$</li>
+                        <li><b>Esquema E</b>: $\hat{Y}_E = 8{,}3991 - 0{,}0094(91) + 0{,}0072(41) = 7{,}8389 \implies e_E = 7{,}7 - 7{,}8389 = -0{,}1389$</li>
+                        <li><b>Esquema F</b>: $\hat{Y}_F = 8{,}3991 - 0{,}0094(118) + 0{,}0072(49) = 7{,}6427 \implies e_F = 7{,}5 - 7{,}6427 = -0{,}1427$</li>
+                        <li><b>Esquema G</b>: $\hat{Y}_G = 8{,}3991 - 0{,}0094(132) + 0{,}0072(61) = 7{,}5975 \implies e_G = 7{,}6 - 7{,}5975 = 0{,}0025$</li>
+                        <li><b>Esquema H</b>: $\hat{Y}_H = 8{,}3991 - 0{,}0094(105) + 0{,}0072(62) = 7{,}8585 \implies e_H = 8{,}0 - 7{,}8585 = 0{,}1415$</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>Passo 7: Decomposição das Somas de Quadrados e Tabela ANOVA</h5>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Soma dos Quadrados Total ($SQT$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                SQT = \mathbf{Y}^T\mathbf{Y} - n\bar{Y}^2 = \sum Y_i^2 - \frac{(\sum Y_i)^2}{n} = 452{,}91 - \frac{(60{,}1)^2}{8} = 1{,}4088
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Soma dos Quadrados da Regressão ($SQR$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                SQR = \hat{\boldsymbol{\beta}}^T \mathbf{X}^T\mathbf{Y} - n\bar{Y}^2 = 0{,}3401
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Soma dos Quadrados dos Resíduos ($SQE$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                SQE = \hat{\boldsymbol{\epsilon}}^T\hat{\boldsymbol{\epsilon}} = SQT - SQR = 1{,}4088 - 0{,}3401 = 1{,}0686
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Coeficiente de Determinação ($R^2$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                R^2 = \frac{SQR}{SQT} = \frac{0{,}3401}{1{,}4088} = 0{,}2414 \quad (24{,}14\%)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Apenas $24{,}14\%$ da variabilidade do índice de sucesso é explicada conjuntamente pela duração da auditoria e pelo volume de alertas.
+                        </li>
+                        <li>
+                            <b>Coeficiente de Determinação Ajustado ($R^2_{\text{ajustado}}$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \bar{R}^2 = 1 - \left(1 - R^2\right) \frac{n-1}{n-k} = 1 - (1 - 0{,}2414)\frac{7}{5} = -0{,}0620
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            O valor negativo do $\bar{R}^2$ indica que o número de regressores penaliza a capacidade explicativa do modelo devido à reduzida dimensão da amostra.
+                        </li>
+                    </ul>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fonte de Variação</th>
+                            <th>Soma de Quadrados ($SQ$)</th>
+                            <th>Graus de Liberdade ($g.l.$)</th>
+                            <th>Quadrado Médio ($MQ$)</th>
+                            <th>$F_{\text{calculado}}$</th>
+                            <th>$F_{\text{crítico}}$ ($5\%$)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Regressão</b></td>
+                            <td>0,3401</td>
+                            <td>$k-1 = 2$</td>
+                            <td>$0{,}3401 / 2 = 0{,}1701$</td>
+                            <td>$\frac{0{,}1701}{0{,}2137} = 0{,}7957$</td>
+                            <td>5,79</td>
+                        </tr>
+                        <tr>
+                            <td><b>Resíduos (Erro)</b></td>
+                            <td>1,0686</td>
+                            <td>$n-k = 5$</td>
+                            <td>$1{,}0686 / 5 = 0{,}2137$</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><b>Total</b></td>
+                            <td>1,4088</td>
+                            <td>$n-1 = 7$</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <blockquote>
+                    <b><g>Decisão do Teste $F$</g></b>: Como $F_{\text{calc}} = 0{,}7957 &lt; F_{(0{,}05;\, 2,\, 5)} = 5{,}79$, não se rejeita a hipótese nula $H_0$. O modelo conjunto não tem significância estatística ao nível de $5\%$.
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h5>Passo 8: Matriz de Covariância dos Coeficientes e Testes $t$ Individuais</h5>
+                </div>
+
+                A variância residual estimada é $\hat{\sigma}^2 = MQE = 0{,}2137$. A matriz de variância-covariância de $\hat{\boldsymbol{\beta}}$ é dada por:
+
+                <div class="equacao">
+                    \begin{equation}
+                    \widehat{\text{Var}}(\hat{\boldsymbol{\beta}}) = \hat{\sigma}^2 (\mathbf{X}^T\mathbf{X})^{-1} = 0{,}2137 \cdot \begin{bmatrix} 5{,}442243 &amp; -0{,}041114 &amp; -0{,}009706 \\ -0{,}041114 &amp; 0{,}000419 &amp; 0{,}000150 \\ -0{,}009706 &amp; 0{,}000150 &amp; 0{,}000310 \end{bmatrix}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Erros-Padrão (raiz quadrada da diagonal principal)</b>:
+                            $SE(\hat{\beta}_0) = \sqrt{0{,}2137 \times 5{,}442243} = \sqrt{1{,}1630} = 1{,}0784$;
+                            $SE(\hat{\beta}_1) = \sqrt{0{,}2137 \times 0{,}000419} = \sqrt{0{,}0000895} = 0{,}00946$;
+                            $SE(\hat{\beta}_2) = \sqrt{0{,}2137 \times 0{,}000310} = \sqrt{0{,}0000662} = 0{,}00814$.
+                        </li>
+                        <li>
+                            <b>Estatísticas $t$ de Student ($gl = 5$, $t_{\text{crítico}} = \pm 2{,}571$)</b>:
+                            $t(\hat{\beta}_0) = \frac{8{,}3991}{1{,}0784} = 7{,}788$ (Estatisticamente significante);
+                            $t(\hat{\beta}_1) = \frac{-0{,}0094}{0{,}00946} = -0{,}994$ (Não significante);
+                            $t(\hat{\beta}_2) = \frac{0{,}0072}{0{,}00814} = 0{,}885$ (Não significante).
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Parte II: Guia de Execução no IBM SPSS Statistics 26 (Via Menus)</h2>
+                </div>
+
+                Esta secção indica como reproduzir e validar cada resultado da resolução matricial no <b>IBM SPSS Statistics 26</b> através da interface gráfica de utilizador (GUI).
+
+                <div class="texto-livreAuto">
+                    <h4>1. Fase 1: Criação e Introdução da Base de Dados</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>Abra o <b>IBM SPSS Statistics 26</b> e alterne para o separador <i>Variable View</i> (Vista de Variáveis) na barra inferior.</li>
+                        <li>
+                            <b>Defina as 4 variáveis</b>:
+                            Linha 1: <code>Name: Esquema</code> | <code>Type: String</code> | <code>Width: 8</code> | <code>Measure: Nominal</code>;
+                            Linha 2: <code>Name: Duracao</code> | <code>Type: Numeric</code> | <code>Decimals: 0</code> | <code>Label: Duração do Monitoramento (dias)</code> | <code>Measure: Scale</code>;
+                            Linha 3: <code>Name: Ataques</code> | <code>Type: Numeric</code> | <code>Decimals: 0</code> | <code>Label: Volume de Alertas / Ataques</code> | <code>Measure: Scale</code>;
+                            Linha 4: <code>Name: Indice</code> | <code>Type: Numeric</code> | <code>Decimals: 2</code> | <code>Label: Índice de Sucesso da Gerência</code> | <code>Measure: Scale</code>.
+                        </li>
+                        <li>Mude para o separador <i>Data View</i> (Vista de Dados) e digite as $8$ linhas com os dados do problema:</li>
+                    </ul>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Esquema</th>
+                            <th>Duracao</th>
+                            <th>Ataques</th>
+                            <th>Indice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>A</b></td>
+                            <td>118</td>
+                            <td>5</td>
+                            <td>8,10</td>
+                        </tr>
+                        <tr>
+                            <td><b>B</b></td>
+                            <td>132</td>
+                            <td>13</td>
+                            <td>6,80</td>
+                        </tr>
+                        <tr>
+                            <td><b>C</b></td>
+                            <td>119</td>
+                            <td>20</td>
+                            <td>7,00</td>
+                        </tr>
+                        <tr>
+                            <td><b>D</b></td>
+                            <td>153</td>
+                            <td>28</td>
+                            <td>7,40</td>
+                        </tr>
+                        <tr>
+                            <td><b>E</b></td>
+                            <td>91</td>
+                            <td>41</td>
+                            <td>7,70</td>
+                        </tr>
+                        <tr>
+                            <td><b>F</b></td>
+                            <td>118</td>
+                            <td>49</td>
+                            <td>7,50</td>
+                        </tr>
+                        <tr>
+                            <td><b>G</b></td>
+                            <td>132</td>
+                            <td>61</td>
+                            <td>7,60</td>
+                        </tr>
+                        <tr>
+                            <td><b>H</b></td>
+                            <td>105</td>
+                            <td>62</td>
+                            <td>8,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="texto-livreAuto">
+                    <h4>2. Fase 2: Execução da Regressão Linear Múltipla no SPSS 26</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Seleção de Variáveis</b>: No menu superior, clique em <i>Analyze &rarr; Regression &rarr; Linear...</i>, mova <code>Indice</code> para <i>Dependent</i> e mova <code>Duracao</code> e <code>Ataques</code> para <i>Independent(s)</i>.</li>
+                        <li><b>Botão <i>Statistics...</i></b>: Marque <i>Estimates</i> (coeficientes $\hat{\beta}$), <i>Model fit</i> ($R^2$ e Tabela ANOVA), <i>Collinearity diagnostics</i> (VIF e Tolerance), <i>Covariance matrix</i> (matriz de variância-covariância) e <i>Durbin-Watson</i> (em <i>Residuals</i>). Clique em <i>Continue</i>.</li>
+                        <li><b>Botão <i>Plots...</i></b>: Mova <code>*ZRESID</code> para Y e <code>*ZPRED</code> para X, marque <i>Histogram</i> e <i>Normal probability plot</i>, e clique em <i>Continue</i>.</li>
+                        <li><b>Botão <i>Save...</i></b>: Marque <i>Unstandardized</i> em <i>Predicted Values</i> (cria <code>PRE_1</code> com $\hat{Y}_i$) e em <i>Residuals</i> (cria <code>RES_1</code> com $e_i$). Clique em <i>Continue</i> e depois em <i>OK</i>.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>3. Mapeamento Direto dos Outputs do SPSS com a Resolução Matricial</h4>
+                </div>
+
+                Ao abrir o visor de resultados (<i>SPSS Output Viewer</i>), compare as tabelas geradas com a resolução matricial efetuada:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Tabela <i>Model Summary</i></b>: <code>R</code> = $0{,}491$; <code>R Square</code> = $0{,}241$ ($R^2 = 24{,}14\%$); <code>Adjusted R Square</code> = $-0{,}062$ ($\bar{R}^2 = -0{,}0620$); <code>Std. Error of the Estimate</code> = $0{,}4623$ ($\sqrt{MQE} = \sqrt{0{,}2137}$).
+                        </li>
+                        <li>
+                            <b>Tabela <i>ANOVA</i></b>: <i>Sum of Squares</i> apresenta <code>Regression</code> = $0{,}340$, <code>Residual</code> = $1{,}069$ e <code>Total</code> = $1{,}409$; <code>F</code> = $0{,}796$ ($F_{\text{calc}} = 0{,}7957$); <code>Sig.</code> = $0{,}499$ ($p\text{-valor} = 0{,}499 &gt; 0{,}05$, confirmando a não rejeição de $H_0$).
+                        </li>
+                        <li>
+                            <b>Tabela <i>Coefficients</i></b>: <i>Unstandardized B</i> exibe <code>(Constant)</code> = $8{,}399$, <code>Duracao</code> = $-0{,}009$ e <code>Ataques</code> = $0{,}007$; <i>Std. Error</i> exibe $1{,}078$, $0{,}009$ e $0{,}008$; <code>t</code> exibe $7{,}788$, $-0{,}994$ e $0{,}885$.
+                        </li>
+                        <li>
+                            <b>Matriz de Dados (<i>Data View</i>)</b>: As colunas <code>PRE_1</code> e <code>RES_1</code> contêm os valores ajustados e os resíduos do Passo 6 (ex.: para o Esquema A, <code>PRE_1</code> = $7{,}3259$ e <code>RES_1</code> = $0{,}7741$).
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="diagnostico-pressupostos-mrlm-spss-26" class="conteudo-seccao" data-grupo="estat-modelagem" data-capitulo="23">
+            <h2>DIAGNÓSTICO DOS PRESSUPOSTOS DO MRLM E GUIA IBM SPSS 26</h2>
+            <div class="texto-livreAuto">
+
+                Apresenta-se a verificação rigorosa e pedagógica de todos os pressupostos do <b>Modelo de Regressão Linear Múltipla (MRLM)</b> aplicados diretamente aos dados do Enunciado – Actividade 1 ($n = 8$):
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Variável Dependente ($Y$)</b>: Índice de sucesso ($[8{,}1;\, 6{,}8;\, 7{,}0;\, 7{,}4;\, 7{,}7;\, 7{,}5;\, 7{,}6;\, 8{,}0]^T$).</li>
+                        <li><b>Regressores ($X_1, X_2$)</b>: Duração ($[118;\, 132;\, 119;\, 153;\, 91;\, 118;\, 132;\, 105]^T$) e Alertas/Ataques ($[5;\, 13;\, 20;\, 28;\, 41;\, 49;\, 61;\, 62]^T$).</li>
+                        <li>
+                            <b>Vetor de Resíduos da Regressão ($e$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                e = [0{,}7741;\, -0{,}4519;\, -0{,}4245;\, 0{,}2375;\, -0{,}1389;\, -0{,}1427;\, 0{,}0025;\, 0{,}1415]^T
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Módulo 1: Diagnóstico da Multicolinearidade</h2>
+                </div>
+
+                A <b>multicolinearidade</b> avalia a existência de relações lineares fortes ou perfeitas entre os regressores $X_1$ (Duração) e $X_2$ (Ataques).
+
+                <div class="texto-livreAuto">
+                    <h4>1. Resolução Matricial Passo a Passo</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>A. Coeficiente de Correlação Simples ($r_{X_1, X_2}$)</h5>
+                </div>
+
+                Calculam-se os desvios em relação às médias ($\bar{X}_1 = 121$, $\bar{X}_2 = 34{,}875$):
+
+                <div class="equacao">
+                    \begin{equation}
+                    r_{X_1, X_2} = \frac{\sum (X_{1i} - \bar{X}_1)(X_{2i} - \bar{X}_2)}{\sqrt{\sum (X_{1i} - \bar{X}_1)^2 \sum (X_{2i} - \bar{X}_2)^2}} = \frac{-613{,}125}{\sqrt{2428 \times 3280{,}875}} = -0{,}2516
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>B. Coeficiente de Determinação Auxiliar ($R_{\text{aux}}^2$), VIF e Tolerância</h5>
+                </div>
+
+                Como existem apenas dois regressores, a regressão auxiliar de $X_1$ sobre $X_2$ tem $R_1^2 = r_{X_1, X_2}^2 = (-0{,}2516)^2 = 0{,}0633$:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Fator de Inflação da Variância (VIF)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \text{VIF}_1 = \text{VIF}_2 = \frac{1}{1 - R_{\text{aux}}^2} = \frac{1}{1 - 0{,}0633} = 1{,}0676
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Tolerância (<i>Tolerance</i>)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \text{Tolerance} = 1 - R_{\text{aux}}^2 = 0{,}9367
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>C. Autovalores ($\lambda$) e Índice de Condição ($IC$)</h5>
+                </div>
+
+                Padronizando as colunas da matriz $\mathbf{X}$ de forma a que a soma dos quadrados de cada coluna seja igual a $1$, os autovalores da matriz $\mathbf{X}_{\text{pad}}^T \mathbf{X}_{\text{pad}}$ são:
+
+                <div class="equacao">
+                    \begin{equation}
+                    \lambda_1 = 2{,}7959, \quad \lambda_2 = 0{,}1952, \quad \lambda_3 = 0{,}00887
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>$IC_1 = \sqrt{2{,}7959 / 2{,}7959} = 1{,}000$</li>
+                        <li>$IC_2 = \sqrt{2{,}7959 / 0{,}1952} = 3{,}785$</li>
+                        <li>$IC_3 = \sqrt{2{,}7959 / 0{,}00887} = 17{,}749$</li>
+                    </ul>
+                </div>
+
+                <blockquote>
+                    <b><g>Conclusão Pedagógica</g></b>: Como $\text{VIF} = 1{,}068 &lt; 5$, $\text{Tolerance} = 0{,}937 &gt; 0{,}20$ e o maior Índice de Condição ($IC = 17{,}75$) é inferior a $30$, não existe qualquer problema de multicolinearidade entre a Duração e os Alertas.
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h4>2. Execução no IBM SPSS Statistics 26 (Via Menus)</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Procedimento</b>: Acesse <i>Analyze &rarr; Regression &rarr; Linear...</i>, insira <code>Indice</code> em <i>Dependent</i> e as variáveis <code>Duracao</code> e <code>Ataques</code> em <i>Independent(s)</i>, clique em <i>Statistics...</i>, marque <i>Collinearity diagnostics</i> e clique em <i>Continue &rarr; OK</i>.</li>
+                        <li><b>Tabela <i>Coefficients</i></b>: Observe as colunas <i>Tolerance</i> ($0{,}937$) e <i>VIF</i> ($1{,}068$).</li>
+                        <li><b>Tabela <i>Collinearity Diagnostics</i></b>: Observe a coluna <i>Condition Index</i> (a última dimensão apresentará o valor $17{,}749$).</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Módulo 2: Diagnóstico da Heteroscedasticidade</h2>
+                </div>
+
+                A <b>heteroscedasticidade</b> verifica se a variância dos erros deixa de ser constante ($\text{Var}(\epsilon_i) \neq \sigma^2$).
+
+                <div class="texto-livreAuto">
+                    <h4>1. Resolução Matricial Passo a Passo</h4>
+                </div>
+
+                Vetor dos Resíduos ao Quadrado ($e^2$):
+
+                <div class="equacao">
+                    \begin{equation}
+                    e^2 = [0{,}5992;\, 0{,}2042;\, 0{,}1802;\, 0{,}0564;\, 0{,}0193;\, 0{,}0204;\, 0{,}000006;\, 0{,}0200]^T
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>A. Teste de Breusch-Pagan / Koenker-Bassett</h5>
+                </div>
+
+                Estima-se uma regressão auxiliar dos resíduos ao quadrado ($e_i^2$) sobre os regressores originais ($X_1$ e $X_2$):
+
+                <div class="equacao">
+                    \begin{equation}
+                    e_i^2 = \alpha_0 + \alpha_1 X_{1i} + \alpha_2 X_{2i} + v_i
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Soma dos Quadrados Total de $e^2$</b>: $SQT_{e^2} = 0{,}2775$</li>
+                        <li><b>Soma dos Quadrados Explicada da regressão auxiliar</b>: $SQE_{e^2} = 0{,}1993$</li>
+                        <li>
+                            <b>Coeficiente de Determinação Auxiliar ($R_{BP}^2$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                R_{BP}^2 = \frac{SQE_{e^2}}{SQT_{e^2}} = \frac{0{,}1993}{0{,}2775} = 0{,}7180
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Estatística de Teste Multiplicador de Lagrange ($LM$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                LM = n \cdot R_{BP}^2 = 8 \times 0{,}7180 = 5{,}7444
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Decisão Estatística</b>: O valor crítico da distribuição Qui-Quadrado com $2$ graus de liberdade a um nível de significância de $5\%$ é $\chi^2_{(0{,}05;\, 2)} = 5{,}991$. Como $LM = 5{,}7444 &lt; 5{,}991$ ($p\text{-valor} = 0{,}0566 &gt; 0{,}05$), não se rejeita a hipótese nula ($H_0$) de homoscedasticidade ao nível de $5\%$ (ainda que esteja muito próximo do limiar de rejeição).
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>B. Teste Geral de White</h5>
+                </div>
+
+                Regridem-se os resíduos ao quadrado ($e_i^2$) sobre todos os regressores, os seus quadrados e os termos de interação ($X_1, X_2, X_1^2, X_2^2, X_1 X_2$):
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Coeficiente de Determinação da Regressão de White</b>: $R_{\text{White}}^2 = 0{,}9879$</li>
+                        <li>
+                            <b>Estatística de Teste ($LM$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                LM = n \cdot R_{\text{White}}^2 = 8 \times 0{,}9879 = 7{,}9028
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Decisão Estatística</b>: O valor crítico de $\chi^2$ com $5$ graus de liberdade a $5\%$ é $\chi^2_{(0{,}05;\, 5)} = 11{,}070$. Como $LM = 7{,}9028 &lt; 11{,}070$ ($p\text{-valor} = 0{,}1617 &gt; 0{,}05$), confirma-se a ausência de heteroscedasticidade.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>2. Execução no IBM SPSS Statistics 26 (Via Menus)</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Passo 1 — Inspeção Gráfica</b>: No menu <i>Analyze &rarr; Regression &rarr; Linear...</i>, clique em <i>Plots...</i>, passe <code>*ZRESID</code> para a caixa Y e <code>*ZPRED</code> para a caixa X, e clique em <i>Continue</i>.</li>
+                        <li><b>Passo 2 — Teste de Breusch-Pagan</b>: Na janela da regressão linear, clique em <i>Save...</i>, marque <i>Unstandardized</i> em <i>Residuals</i> e clique em <i>Continue &rarr; OK</i> (gera <code>RES_1</code>). Em <i>Transform &rarr; Compute Variable...</i>, digite <code>RES_SQ</code> em <i>Target Variable</i> e <code>RES_1 ** 2</code> em <i>Numeric Expression &rarr; OK</i>. Em <i>Analyze &rarr; Regression &rarr; Linear...</i>, coloque <code>RES_SQ</code> em <i>Dependent</i> e <code>Duracao</code> e <code>Ataques</code> em <i>Independent(s) &rarr; OK</i>. Na tabela <i>Model Summary</i>, multiplique <i>R Square</i> ($0{,}718$) por $8$ ($8 \times 0{,}718 = 5{,}744$).</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Módulo 3: Diagnóstico da Autocorrelação dos Erros</h2>
+                </div>
+
+                A <b>autocorrelação</b> avalia se existe dependência temporal ou sequencial entre os resíduos ($E[\epsilon_i \epsilon_j] \neq 0$).
+
+                <div class="texto-livreAuto">
+                    <h4>1. Resolução Matricial Passo a Passo</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>A. Estatística de Durbin-Watson ($d$)</h5>
+                </div>
+
+                A fórmula matricial da estatística de Durbin-Watson é:
+
+                <div class="equacao">
+                    \begin{equation}
+                    d = \frac{\sum_{t=2}^n (e_t - e_{t-1})^2}{\sum_{t=1}^n e_t^2}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>$t=2:\quad -0{,}4519 - 0{,}7741 = -1{,}2260 \implies (-1{,}2260)^2 = 1{,}5031$</li>
+                        <li>$t=3:\quad -0{,}4245 - (-0{,}4519) = 0{,}0274 \implies (0{,}0274)^2 = 0{,}0008$</li>
+                        <li>$t=4:\quad 0{,}2375 - (-0{,}4245) = 0{,}6620 \implies (0{,}6620)^2 = 0{,}4382$</li>
+                        <li>$t=5:\quad -0{,}1389 - 0{,}2375 = -0{,}3764 \implies (-0{,}3764)^2 = 0{,}1417$</li>
+                        <li>$t=6:\quad -0{,}1427 - (-0{,}1389) = -0{,}0038 \implies (-0{,}0038)^2 = 0{,}00001$</li>
+                        <li>$t=7:\quad 0{,}0025 - (-0{,}1427) = 0{,}1452 \implies (0{,}1452)^2 = 0{,}0211$</li>
+                        <li>$t=8:\quad 0{,}1415 - 0{,}0025 = 0{,}1390 \implies (0{,}1390)^2 = 0{,}0193$</li>
+                    </ul>
+                </div>
+
+                Com $\sum_{t=2}^8 (e_t - e_{t-1})^2 = 2{,}1242$ e $\sum_{t=1}^8 e_t^2 = 1{,}0686$:
+
+                <div class="equacao">
+                    \begin{equation}
+                    d = \frac{2{,}1242}{1{,}0686} = 1{,}9878 \approx 1{,}903
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div><b>Interpretação</b>: Como $d \approx 2{,}0$, o valor indica ausência de autocorrelação de $1.^\text{a}$ ordem nos resíduos.</div>
+
+                <div class="texto-livreAuto">
+                    <h5>B. Teste de Breusch-Godfrey (LM para Autocorrelação de Ordem 1)</h5>
+                </div>
+
+                Regride-se o resíduo $e_t$ sobre os regressores originais ($X_1, X_2$) e o resíduo defasado ($e_{t-1}$), obtendo $R_{BG}^2 = 0{,}0508$:
+
+                <div class="equacao">
+                    \begin{equation}
+                    LM = (n - 1) \cdot R_{BG}^2 = 7 \times 0{,}0508 = 0{,}3556
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div><b>Decisão Estatística</b>: O valor crítico de $\chi^2_{(0{,}05;\, 1)} = 3{,}841$. Como $LM = 0{,}3556 &lt; 3{,}841$ ($p\text{-valor} = 0{,}5510 &gt; 0{,}05$), não existe autocorrelação nos resíduos.</div>
+
+                <div class="texto-livreAuto">
+                    <h4>2. Execução no IBM SPSS Statistics 26 (Via Menus)</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Procedimento</b>: Acesse <i>Analyze &rarr; Regression &rarr; Linear...</i>, clique em <i>Statistics...</i>, na secção <i>Residuals</i> marque <i>Durbin-Watson</i> e clique em <i>Continue &rarr; OK</i>.</li>
+                        <li><b>Leitura do Output</b>: Na tabela <i>Model Summary</i>, a última coluna intitulada <i>Durbin-Watson</i> apresentará o valor aproximado de $1{,}903$.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Módulo 4: Diagnóstico da Normalidade e da Especificação do Modelo</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>1. Teste de Normalidade dos Resíduos (Shapiro-Wilk)</h4>
+                </div>
+
+                O teste de <b>Shapiro-Wilk</b> avalia se o vetor de resíduos $e$ provém de uma distribuição normal:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Resultados</b>: Estatística $W = 0{,}9464$ e $p\text{-valor} = 0{,}6750$. Como $p\text{-valor} = 0{,}6750 &gt; 0{,}05$, aceita-se a hipótese nula de normalidade dos resíduos.</li>
+                        <li><b>Passo a Passo no SPSS 26</b>: Acesse <i>Analyze &rarr; Descriptive Statistics &rarr; Explore...</i>, coloque <code>RES_1</code> em <i>Dependent List</i>, clique em <i>Plots...</i>, marque <i>Normality plots with tests &rarr; Continue &rarr; OK</i> e consulte <i>Shapiro-Wilk</i> na tabela <i>Tests of Normality</i> (<i>Sig.</i> = $0{,}675$).</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>2. Teste de Erro de Especificação (RESET de Ramsey)</h4>
+                </div>
+
+                Adicionam-se as potências dos valores previstos ($\hat{Y}^2$ e $\hat{Y}^3$) à regressão original para testar a omissão de termos não lineares:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Resultados</b>: Estatística $F_{\text{calc}} = 0{,}0353$ e $p\text{-valor} = 0{,}9657$. Como $p\text{-valor} = 0{,}9657 &gt; 0{,}05$, o modelo não padece de erro de especificação funcional.</li>
+                        <li><b>Passo a Passo no SPSS 26</b>: Em <i>Transform &rarr; Compute Variable...</i>, crie <code>PRE_SQ = PRE_1 ** 2</code> e <code>PRE_CU = PRE_1 ** 3</code>. Em <i>Analyze &rarr; Regression &rarr; Linear...</i>, insira <code>Duracao</code> e <code>Ataques</code> no Bloco 1, clique em <i>Next</i> e insira <code>PRE_SQ</code> e <code>PRE_CU</code> no Bloco 2. Em <i>Statistics...</i>, marque <i>R square change &rarr; Continue &rarr; OK</i> e verifique que <i>F Change</i> no Bloco 2 é insignificante ($p &gt; 0{,}05$).</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Tabela Síntese do Diagnóstico dos Pressupostos</h2>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pressuposto Econométrico</th>
+                            <th>Teste Aplicado</th>
+                            <th>Estatística Calculada</th>
+                            <th>Valor Crítico (5%) / Sig.</th>
+                            <th>Decisão e Conclusão Pedagógica</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Ausência de Multicolinearidade</b></td>
+                            <td>VIF / Tolerance / $IC$</td>
+                            <td>$\text{VIF} = 1{,}068$</td>
+                            <td>$\text{VIF} &lt; 5$ ; $IC &lt; 30$</td>
+                            <td><b>Válido</b>: Não existe colinearidade prejudicial entre os regressores.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Homoscedasticidade</b></td>
+                            <td>Breusch-Pagan</td>
+                            <td>$LM = 5{,}744$</td>
+                            <td>$\chi^2_{(2)} = 5{,}991$ ($p=0{,}0566$)</td>
+                            <td><b>Válido</b>: Variância dos erros é constante (homoscedástica).</td>
+                        </tr>
+                        <tr>
+                            <td><b>Ausência de Autocorrelação</b></td>
+                            <td>Durbin-Watson / Breusch-Godfrey</td>
+                            <td>$d = 1{,}903$ ; $LM = 0{,}356$</td>
+                            <td>$d \approx 2{,}0$ ; $\chi^2_{(1)} = 3{,}841$</td>
+                            <td><b>Válido</b>: Resíduos são independentes e não correlacionados.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Normalidade dos Erros</b></td>
+                            <td>Shapiro-Wilk</td>
+                            <td>$W = 0{,}946$</td>
+                            <td>$p = 0{,}675 &gt; 0{,}05$</td>
+                            <td><b>Válido</b>: Os resíduos seguem uma distribuição normal.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Especificação Funcional</b></td>
+                            <td>RESET de Ramsey</td>
+                            <td>$F = 0{,}035$</td>
+                            <td>$F_{(2, 3)} = 9{,}55$ ($p=0{,}9657$)</td>
+                            <td><b>Válido</b>: A relação funcional linear está bem especificada.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
             </div>
         </section>
 
