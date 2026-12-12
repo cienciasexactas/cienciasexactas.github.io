@@ -1,6 +1,6 @@
 // ============================================================================
 // MÓDULO DE GESTÃO DE TRABALHOS (trabalhos.js)
-// - Lê a árvore real do GitHub via API (?caminho=www/Trabalho)
+// - Lê a árvore real do GitHub via API (?caminho=www/Trabalhos)
 // - Exibe cartões de pasta (📁) com o nome de cada Curso (ordenados alfabeticamente)
 // - Ao clicar no curso, abre a vista compacta com múltiplas tabelas
 //   (uma por Unidade Curricular / pasta) empilhadas uma abaixo da outra
@@ -8,8 +8,8 @@
 // ============================================================================
 
 let arvoreCompleta = null;              // Guarda o objeto { path, type, children } devolvido pela API
-const CAMINHO_RAIZ_TRABALHO = "www/Trabalho";
-const CHAVE_CACHE_TRABALHO = "Trabalho";
+const CAMINHO_RAIZ_TRABALHO = "www/Trabalhos";
+const CHAVE_CACHE_TRABALHO = "Trabalhos_Raiz";
 let origemDadosAtual = "api";           // "api" | "cache"
 let cursoAbertoRaw = null;              // null (vista de pastas dos cursos) | nome bruto do curso aberto
 
@@ -20,13 +20,13 @@ const TTL_TRABALHOS_MS = 3 * 60 * 1000; // 3 minutos de validade do cache
 const TIMEOUT_TRABALHOS_MS = 8000;     // 8 segundos de timeout para o fetch
 
 const NOMES_CURSOS = {
-  "Biologia & Enfermagem": "Licenciatura em Biologia / Enfermagem",
-  "Matematica": "Licenciatura em Matemática",
-  "Economia & Gestão": "Licenciatura em Economia / Gestão",
-  "Agronomia": "Licenciatura em Agronomia",
-  "Turismo": "Licenciatura em Turismo",
-  "Geografia": "Licenciatura em Geografia",
-  "Ensino Básico": "Licenciatura em Ensino Básico / Infância",
+  "biologia-enfermagem": "Licenciatura em Biologia / Enfermagem",
+  "matematica": "Licenciatura em Matemática",
+  "economia-gestao": "Licenciatura em Economia / Gestão",
+  "agronomia": "Licenciatura em Agronomia",
+  "turismo": "Licenciatura em Turismo",
+  "geografia": "Licenciatura em Geografia",
+  "ensino-basico": "Licenciatura em Ensino Básico / Infância"
 };
 
 const PREFIXOS_MODELO = ["Modelo_", "Template_", "Enunciado_", "Ficha_", "Lista_", "Base_", "Dados_"];
@@ -203,6 +203,18 @@ function extrairCursosOrdenados(arvore) {
     const anosNos = Array.isArray(noCurso.children)
       ? noCurso.children.filter(n => n.type === "dir" && n.name && !n.name.startsWith("."))
       : [];
+
+    const ficheirosDiretosNoCurso = (noCurso.children || []).filter(
+      item => item.type === "file" && item.name && !item.name.startsWith(".")
+    );
+
+    if (ficheirosDiretosNoCurso.length > 0) {
+      entradaCurso.tabelas.push({
+        ano: "2026-2027",
+        pastaNome: formatarNomeUnidadeOuPasta(noCurso.name),
+        ficheiros: ordenarFicheirosTabela(ficheirosDiretosNoCurso)
+      });
+    }
 
     for (const noAno of anosNos) {
       const subpastas = (noAno.children || []).filter(
