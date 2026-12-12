@@ -20,19 +20,13 @@ const TTL_TRABALHOS_MS = 3 * 60 * 1000; // 3 minutos de validade do cache
 const TIMEOUT_TRABALHOS_MS = 8000;     // 8 segundos de timeout para o fetch
 
 const NOMES_CURSOS = {
-  "biologia": "Licenciatura em Biologia",
-  "cienciasnaturais": "Licenciatura em Ensino Básico - C. N. Sociais",
-  "matematica": "Licenciatura em Matemática",
-  "economia": "Licenciatura em Economia",
-  "gestao-empresa": "Licenciatura em Gestão de Empresa",
-  "gestao-iscgvsm": "Licenciatura em Gestão - ISCSVSM",
-  "enfermagem-a": "Licenciatura em Enfermagem - A",
-  "enfermagem-b": "Licenciatura em Enfermagem - B",
-  "contabilidade": "Licenciatura em Contabilidade",
-  "agronomia": "Licenciatura em Agronomia",
-  "turismo": "Licenciatura em Turismo",
-  "geografia": "Licenciatura em Geografia",
-  "educacao-infancia": "Licenciatura em Educação de Infância"
+  "Biologia & Enfermagem": "Licenciatura em Biologia / Enfermagem",
+  "Matematica": "Licenciatura em Matemática",
+  "Economia & Gestão": "Licenciatura em Economia / Gestão",
+  "Agronomia": "Licenciatura em Agronomia",
+  "Turismo": "Licenciatura em Turismo",
+  "Geografia": "Licenciatura em Geografia",
+  "Ensino Básico": "Licenciatura em Ensino Básico / Infância",
 };
 
 const PREFIXOS_MODELO = ["Modelo_", "Template_", "Enunciado_", "Ficha_", "Lista_", "Base_", "Dados_"];
