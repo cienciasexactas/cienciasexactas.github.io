@@ -170,7 +170,6 @@
                             <a href="#medidas-de-pobreza">Medidas de Pobreza</a>
                         </div>
                     </div>
-                    <a href="#exercicios-estatísticai">Exercícios Propostos</a>
                 </div>
             </div>
 
@@ -186,15 +185,15 @@
                             <a href="#distribuicao-continua-de-probabilidade">Distribuições Contínuas</a>
                         </div>
                     </div>
-                    <a href="#exercicios-probabilidade">Exercícios Propostos</a>
+                    <a href="#distribuicoes-conjuntas-e-condicionais">Distribuições Conjuntas</a>
+                    <a href="#vetores-aleatorios-e-distribuicoes-multidimensionais">Distribuições Multidimensionais</a>
                 </div>
             </div>
 
             <!-- MENU: INFERÊNCIA ESTATÍSTICA (Com Submenus em Cascata) -->
             <div class="dropdown">
-                <a href="#estatistica-inferencial">Estatística II</a>
+                <a href="#inferencia-teoria-de-amostragem">Estatística II</a>
                 <div class="dropdown-content">
-                    <a href="#inferencia-teoria-de-amostragem">Teoria da Amostragem</a>
                     <!-- Submenu 1: Teoria de Estimação -->
                     <div class="dropdown">
                         <a href="#inferencia-teoria-de-estimacao">Teoria de Estimação</a>
@@ -211,7 +210,6 @@
                             <a href="#testes-nao-parametricos">Testes Não-Paramétricos</a>
                         </div>
                     </div>
-                    <a href="#exercicios-estatísticaii">Exercícios Propostos</a>
                 </div>
             </div>
 
@@ -248,7 +246,6 @@
                         </div>
                     </div>
                     <a href="#estat-inf">Confundimento & Fracionamento</a>
-                    <a href="#exercicios-anova">Exercícios Propostos</a>
                 </div>
             </div>
 
@@ -258,7 +255,7 @@
                 <div class="dropdown-content">
                     <a href="#repositorio-academico">Trabalhos de Grupo</a>
                     <a href="#trabalhos-individuais">Actividades Práticas</a>
-                    <a href="#producao-cientifica">Artigos / Dissertações</a>
+                    <a href="#testes-e-exames-realizados">Testes & Exames</a>
                 </div>
             </div>
 
@@ -4232,209 +4229,138 @@
             </div>
         </section>
 
+
         <!-- TEORIA DE PROBABILIDADE (MENU PRINCIPAL) -->
         <section id="teoria-de-probabilidade" class="conteudo-seccao" data-grupo="probabilidade" data-capitulo="17">
             <h2>NOÇÕES DE PROBABILIDADE</h2>
             <div class="texto-livreAuto">
 
-                Na análise quantitativa da realidade observável, os fenómenos dividem-se em duas categorias fundamentais: determinísticos e aleatórios.
+                A <b>Teoria das Probabilidades</b> é o ramo da matemática que desenvolve modelos formais para quantificar e analisar a incerteza associada a fenómenos em que a observação empírica não conduz a um resultado determinístico único. A sua importância reside no facto de fornecer o suporte concetual e matemático indispensável para a inferência estatística, a tomada de decisão em cenários de risco empresarial e a modelação do comportamento de sistemas biológicos e económicos complexos.
+
+                <div class="texto-livreAuto">
+                    <h4>Experiências Aleatórias e Espaço Amostral</h4>
+                </div>
+
+                Uma <b>experiência aleatória</b> (ou fenómeno aleatório) é qualquer processo de observação ou ensaio que cumpre três requisitos: (i) os seus resultados possíveis são conhecidos antecipadamente, mas o resultado concreto de uma realização específica não pode ser previsto com certeza antes da sua execução; (ii) pode ser repetida indefinidamente sob condições substancialmente idênticas; e (iii) apresenta variabilidade nos resultados ao longo de sucessivas repetições.
+
+                <blockquote>
+                    <b><azul>Exemplos</azul></b>: O tempo de espera até à chegada de uma chamada telefónica a uma central, a contagem diária de produtos defeituosos numa linha de produção ou o rastreio de um marcador sérico num paciente.
+                </blockquote>
+                
+                O <b>espaço amostral</b> (denotado por $\Omega$ ou $S$) é o conjunto de todos os resultados possíveis e mutuamente exclusivos de uma experiência aleatória, onde cada elemento individual $\omega \in \Omega$ é designado por <b>ponto amostral</b> ou resultado elementar. Classifica-se quanto à sua cardinalidade em:
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
-                        <li>
-                            <b>Conceito e Caracterização</b>: Um fenómeno determinístico caracteriza-se por produzir resultados perfeitamente previsíveis quando repetido sob as mesmas condições experimentais (como a transição de fase de um sólido a uma dada temperatura). Em contrapartida, um experimento aleatório (ou experiência aleatória) consiste em qualquer processo de observação ou medição cujo resultado exato é intrinsecamente imprevisível antes da sua realização, devido à intervenção determinante do acaso.
-                        </li>
-                        <li>
-                            <b>Regularidade Estatística</b>: Apesar da imprevisibilidade individual de cada ensaio, a repetição sucessiva de um experimento aleatório sob condições essencialmente idênticas revela uma propriedade fundamental denominada regularidade estatística. À medida que o número de repetições aumenta, os resultados globais apresentam proporções estáveis, permitindo a modelação probabilística dos fenómenos.
+                        <li><b>Discretos Finitos</b>: O número de pontos amostrais é finito. Exemplo: $\Omega = \{1, 2, 3, 4, 5, 6\}$ no lançamento de um dado.</li>
+                        <li><b>Discretos Infinitos (Numeráveis)</b>: Os resultados podem ser colocados em correspondência biunívoca com o conjunto dos números naturais $\mathbb{N}$. Exemplo: $\Omega = \{0, 1, 2, \dots\}$ na contagem de peças inspecionadas até encontrar a primeira defeituosa.</li>
+                        <li><b>Contínuos</b>: O conjunto de resultados constitui um intervalo ou região do espaço euclidiano $\mathbb{R}^n$. Exemplo: $\Omega = \{t \in \mathbb{R} : t \ge 0\}$ na medição do tempo de vida útil de um dispositivo.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Acontecimentos (Eventos)</h4>
+                </div>
+
+                Um <b>acontecimento</b> (ou evento) $A$ relativo a um espaço amostral $\Omega$ é qualquer subconjunto do próprio espaço amostral ($A \subseteq \Omega$), realizando-se sempre que o resultado efetivo da experiência for um elemento $\omega \in A$.
+
+                <b>Tipos de Acontecimentos</b>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Elementar (Simples)</b>: Contém um único ponto amostral, $A = \{\omega\}$.</li>
+                        <li><b>Composto</b>: É constituído por dois ou mais resultados elementares.</li>
+                        <li><b>Certo</b>: Coincide com o próprio espaço amostral $\Omega$. Realiza-se sempre que a experiência é executada, logo $P(\Omega) = 1$.</li>
+                        <li><b>Impossível</b>: Corresponde ao conjunto vazio $\emptyset$. Nunca se realiza, logo $P(\emptyset) = 0$.</li>
+                    </ul>
+                </div>
+
+                <b>Operações com Acontecimentos</b>
+
+                Sendo $A$ e $B$ acontecimentos associados a $\Omega$, definem-se as operações fundamentais da álgebra de conjuntos:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>União $A \cup B$</b>: Ocorre se e somente se ocorrer ao menos um dos acontecimentos $A$ ou $B$: $A \cup B = \{\omega \in \Omega : \omega \in A \lor \omega \in B\}$.</li>
+                        <li><b>Interseção $A \cap B$</b>: Ocorre se e somente se ocorrerem simultaneamente $A$ e $B$: $A \cap B = \{\omega \in \Omega : \omega \in A \land \omega \in B\}$.</li>
+                        <li><b>Complementar $\bar{A}$ (ou $A^c$)</b>: Ocorre se e somente se o acontecimento $A$ não ocorrer: $\bar{A} = \{\omega \in \Omega : \omega \notin A\}$, cumprindo $A \cap \bar{A} = \emptyset$ e $A \cup \bar{A} = \Omega$.</li>
+                        <li><b>Diferença $A \setminus B$ (ou $A - B$)</b>: Ocorre se $A$ se realizar sem que $B$ ocorra: $A \setminus B = A \cap \bar{B} = \{\omega \in \Omega : \omega \in A \land \omega \notin B\}$.</li>
+                    </ul>
+                </div>
+
+                <b>Relações entre Acontecimentos e Partição</b>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Acontecimentos Mutuamente Exclusivos (Incompatíveis)</b>: Dois acontecimentos $A$ e $B$ são mutuamente exclusivos se a sua interseção for o acontecimento impossível ($A \cap B = \emptyset$), não podendo ocorrer em simultâneo numa mesma realização.</li>
+                        <li><b>Inclusão de Acontecimentos ($A \subseteq B$)</b>: A ocorrência de $A$ implica necessariamente a ocorrência de $B$.</li>
+                        <li><b>Partição do Espaço Amostral</b>: Uma coleção de acontecimentos $\{A_1, A_2, \dots, A_n\}$ constitui uma partição de $\Omega$ se cumprir três condições: (1) $A_i \neq \emptyset,\, \forall i$; (2) $A_i \cap A_j = \emptyset,\, \forall i \neq j$ (mutuamente exclusivos); e (3) $\bigcup_{i=1}^n A_i = \Omega$ (exaustivos).
+
+                        <div class="texto-livreAuto">
+                            <ol class="romano-minusculo">
+                                <li>$A_i \neq \emptyset,\, \forall i$;</li>
+                                <li>$A_i \cap A_j = \emptyset,\, \forall i \neq j$ (mutuamente exclusivos);</li>
+                                <li>$\bigcup_{i=1}^n A_i = \Omega$ (exaustivos).</li>
+                            </ol>
+                        </div>
                         </li>
                     </ul>
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Espaço Amostral (ou Espaço de Resultados)</h4>
+                    <h2>Fundamentos da Probabilidade</h2>
                 </div>
 
-                O espaço amostral (geralmente denotado por $\Omega$ ou $S$) é definido como o conjunto de todos os resultados possíveis de um experimento aleatório. Cada elemento individual pertencente a $\Omega$ é designado por ponto amostral ou resultado elemental. Por exemplo, no lançamento de um dado equilibrado de seis faces, o espaço amostral é explicitado por $S = \{1, 2, 3, 4, 5, 6\}$.
+                A <b>probabilidade</b> é uma função real $P$ definida sobre uma classe de acontecimentos $\mathcal{A}$ que atribui a cada acontecimento $A \in \mathcal{A}$ uma medida quantitativa compreendida no intervalo $[0, 1]$, refletindo o seu grau de verosimilhança ou probabilidade de ocorrência.
 
-                Os espaços amostrais classificam-se com base na sua estrutura matemática:
+                <div class="texto-livreAuto">
+                    <h4>Abordagens Clássica (Laplace) e Frequencista</h4>
+                </div>
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
                         <li>
-                            <b>Espaço Amostral Discreto Finito</b>: Contém um número finito de pontos amostrais, como o resultado da contagem de peças num lote.
-                        </li>
-                        <li>
-                            <b>Espaço Amostral Discreto Infinito Numerável</b>: O número de resultados é infinito, mas pode ser colocado em correspondência bijetiva com o conjunto dos números naturais ($\mathbb{N}$), tal como a contagem anual de acidentes rodoviários.
-                        </li>
-                        <li>
-                            <b>Espaço Amostral Contínuo</b>: Formado por um número infinito não numerável de pontos amostrais (geralmente intervalos da reta real $\mathbb{R}$), como a medição contínua da resistência elétrica ou do tempo de vida útil de um componente eletrónico.
-                        </li>
-                    </ul>
-                </div>
+                            <b>Teoria Clássica da Probabilidade (Lei de Laplace)</b>: Aplica-se exclusivamente a espaços amostrais finitos e constituídos por pontos amostrais equiprováveis (igualmente verossímeis):
 
-                <div class="texto-livreAuto">
-                    <h4>Eventos e Álgebra de Eventos</h4>
-                </div>
-
-                Um evento (ou acontecimento) é formalmente definido como qualquer subconjunto do espaço amostral $\Omega$. Diz-se que o evento $A$ ocorreu se o resultado observado no experimento aleatório pertencer ao conjunto $A$.
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>Evento Elemental (ou Simples)</b>: Formado por um único ponto amostral.
-                        </li>
-                        <li>
-                            <b>Evento Certo</b>: Corresponde ao próprio espaço amostral $\Omega$, possuindo probabilidade máxima de ocorrência.
-                        </li>
-                        <li>
-                            <b>Evento Impossível</b>: Representado pelo conjunto vazio ($\emptyset$), não contendo qualquer ponto amostral.
-                        </li>
-                        <li>
-                            <b>Classe dos Eventos Aleatórios</b>: Corresponde ao conjunto de todos os subconjuntos de $\Omega$ (conjunto das partes ou $\sigma$-álgebra de eventos). Se $\Omega$ for finito e contiver $n$ elementos, a classe de eventos $\mathcal{F}(\Omega)$ conterá exatamente $2^n$ subconjuntos.
-                        </li>
-                    </ul>
-                </div>
-
-                As relações entre eventos são estruturadas através da teoria dos conjuntos:
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>União ($A \cup B$ ou "A ou B")</b>: Representa o evento formado pelos pontos amostrais que pertencem a $A$, a $B$ ou a ambos, ocorrendo quando pelo menos um dos eventos se realiza.
-                        </li>
-                        <li>
-                            <b>Intersecção ($A \cap B$ ou "A e B")</b>: Representa o evento formado pelos pontos amostrais comuns a $A$ e a $B$, ocorrendo quando ambos se realizam simultaneamente.
-                        </li>
-                        <li>
-                            <b>Complementação ($\bar{A}$ ou $A^c$)</b>: Representa o evento formado por todos os pontos amostrais de $\Omega$ que não pertencem a $A$, ocorrendo quando $A$ não ocorre.
-                        </li>
-                    </ul>
-                </div>
-
-                As operações com eventos satisfazem as propriedades algébricas fundamentais:
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>Idempotentes</b>: $A \cap A = A$ e $A \cup A = A$.
-                        </li>
-                        <li>
-                            <b>Comutativas</b>: $A \cup B = B \cup A$ e $A \cap B = B \cap A$.
-                        </li>
-                        <li>
-                            <b>Associativas</b>: $A \cap (B \cap C) = (A \cap B) \cap C$ e $A \cup (B \cup C) = (A \cup B) \cup C$.
-                        </li>
-                        <li>
-                            <b>Distributivas</b>: $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ e $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$.
-                        </li>
-                        <li>
-                            <b>Leis de De Morgan</b>: $\overline{A \cap B} = \bar{A} \cup \bar{B}$ e $\overline{A \cup B} = \bar{A} \cap \bar{B}$.
-                        </li>
-                    </ul>
-                </div>
-
-                Uma coleção de eventos $\{A_1, A_2, \dots, A_n\}$ constitui uma <b>partição</b> do espaço amostral $\Omega$ se e somente se cumprir simultaneamente três condições formais:
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>Exclusão Mútua (Disjunção Dois a Dois)</b>: $A_i \cap A_j = \emptyset$ para todo $i \neq j$.
-                        </li>
-                        <li>
-                            <b>Cobertura Exaustiva</b>: A união de todos os eventos cobre integralmente o espaço amostral:
-
-                            <div class="equacao" id="equacao-58">
+                            <div class="equacao">
                                 \begin{equation}
-                                \bigcup_{i=1}^{n} A_i = \Omega
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>Probabilidade Estritamente Positiva</b>: Todos os eventos possuem probabilidade estritamente positiva: $P(A_i) > 0$.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <h2>Definições e Axiomática da Probabilidade</h2>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <h4>Perspetivas Histórico-Conceptuais</h4>
-                </div>
-
-                As abordagens históricas da probabilidade refletem diferentes interpretações do acaso e da informação disponível:
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>Definição Clássica de Laplace</b>: Formulada originalmente no âmbito dos jogos de azar, estabelece que, se um experimento aleatório apresentar um número finito de $n$ resultados possíveis, mutuamente exclusivos e equiprováveis (com igual probabilidade de ocorrência), a probabilidade de um evento $A$ composto por $m$ casos favoráveis é calculada por:
-
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                P(A) = \frac{\text{número de casos favoráveis a } A}{\text{número total de casos possíveis}} = \frac{n_A}{n} = \frac{\#A}{\#\Omega}
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>Limitações da Abordagem Clássica</b>: A definição laplaciana apresenta restrições concetuais graves: (1) exige que o espaço amostral seja estritamente finito ($\#\Omega < +\infty$); (2) incorre num raciocínio circular ao definir probabilidade com base na premissa de que os eventos elementares são "igualmente prováveis"; e (3) torna-se inaplicável a fenómenos do mundo real onde os resultados não possuem simetria física.
-                        </li>
-                        <li>
-                            <b>Definição Frequencista</b>: Baseia-se na lei empírica das grandes séries. Se um experimento for repetido $N$ vezes sob as mesmas condições e o evento $A$ ocorrer $n_N(A)$ vezes, a frequência relativa é dada por $f_N(A) = \frac{n_N(A)}{N}$. A probabilidade do evento $A$ é definida como o limite para o qual essa frequência relativa estabiliza quando o número de ensaios tende para o infinito:
-
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                P(A) = \lim_{N \to +\infty} f_N(A)
+                                P(A) = \frac{\#A}{\#\Omega} = \frac{\text{Número de casos favoráveis a } A}{\text{Número de casos possíveis}}
                                 \end{equation}
                                 <span class="rotulo-equacao"></span>
                             </div>
 
-                            <div>A limitação fundamental desta perspetiva reside na inviabilidade de aplicar o conceito a experimentos hipotéticos ou impossíveis de repetir sucessivamente.</div>
+                            <div><b>Limitações</b>: Falha quando o espaço amostral é infinito ou quando os resultados elementares não apresentam simetria física que garanta a equiprobabilidade.</div>
                         </li>
                         <li>
-                            <b>Definição Subjetivista</b>: A probabilidade subjetiva quantifica o grau de credibilidade ou convicção pessoal que um determinado indivíduo atribui à ocorrência de um evento, com base nas informações e evidências disponíveis no momento.
+                            <b>Abordagem Frequencista da Probabilidade</b>: Baseada no comportamento assintótico das frequências relativas acumuladas $f_A = \frac{n_A}{n}$ em $n$ ensaios repetidos:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P(A) = \lim_{n \to \infty} \frac{n_A}{n}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            <div><b>Limitações</b>: Pressupõe a capacidade de repetir a experiência sob condições rigorosamente idênticas infinitas vezes e não é aplicável a acontecimentos únicos ou não repetíveis.</div>
                         </li>
                     </ul>
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>A Construção Axiomática de Kolmogorov</h4>
+                    <h4>Axiomas de Kolmogorov</h4>
                 </div>
 
-                Para superar as limitações das abordagens anteriores, Andrey Kolmogorov formalizou a probabilidade como uma medida definida sobre uma $\sigma$-álgebra de eventos $\mathcal{A}$ com contradomínio no intervalo real $[0, 1]$.
-
-                Uma função $P: \mathcal{A} \to [0, 1]$ é designada por função de probabilidade se e somente se satisfizer os três axiomas fundamentais:
+                Formulada por Andrey Kolmogorov em 1933, a teoria axiomática fundamenta matematicamente a probabilidade sobre a Teoria da Medida. Sendo $\Omega$ o espaço amostral e $\mathcal{A}$ uma $\sigma$-álgebra de subconjuntos de $\Omega$, o terno formal $(\Omega, \mathcal{A}, P)$ denomina-se <b>espaço de probabilidade</b> sempre que a função $P: \mathcal{A} \to [0, 1]$ cumpra os três axiomas:
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
+                        <li><b>Axioma I (Não-negatividade)</b>: Para qualquer acontecimento $A \in \mathcal{A}$, tem-se $P(A) \ge 0$.</li>
+                        <li><b>Axioma II (Acontecimento Certo)</b>: A probabilidade do espaço amostral é unitária, $P(\Omega) = 1$.</li>
                         <li>
-                            <b>Axioma 1 (Certeza / Normalização)</b>: A probabilidade do espaço amostral é igual à unidade:
+                            <b>Axioma III (Aditividade Contável)</b>: Se $\{A_1, A_2, \dots, A_n, \dots\}$ for uma sequência numerável de acontecimentos mutuamente exclusivos dois a dois ($A_i \cap A_j = \emptyset$ para $i \neq j$), então:
 
-                            <div class="equacao" id="equacao-58">
+                            <div class="equacao">
                                 \begin{equation}
-                                P(\Omega) = 1
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>Axioma 2 (Não-Negatividade)</b>: A probabilidade atribuída a qualquer evento $A$ é não-negativa e limitada superiormente por $1$:
-
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                0 \le P(A) \le 1, \quad \forall A \in \mathcal{A}
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>Axioma 3 ($\sigma$-Aditividade)</b>: Se $\{A_1, A_2, \dots\}$ for uma sequência contável de eventos mutuamente exclusivos ($A_i \cap A_j = \emptyset$ para todo $i \neq j$), a probabilidade da união é a soma das probabilidades individuais:
-
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                P\left(\bigcup_{i=1}^{+\infty} A_i\right) = \sum_{i=1}^{+\infty} P(A_i)
+                                P\left( \bigcup_{i=1}^\infty A_i \right) = \sum_{i=1}^\infty P(A_i)
                                 \end{equation}
                                 <span class="rotulo-equacao"></span>
                             </div>
@@ -4443,409 +4369,350 @@
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Teoremas Decorrentes dos Axiomas</h4>
+                    <h4>Teorema - Propriedades Fundamentais Derivadas</h4>
                 </div>
-
-                A partir da estrutura axiomática de Kolmogorov, derivam-se teoremas essenciais para o cálculo probabilístico:
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
+                        <li><b>Acontecimento Impossível</b>: $P(\emptyset) = 0$.</li>
+                        <li><b>Regra do Complementar</b>: $P(\bar{A}) = 1 - P(A)$.</li>
                         <li>
-                            <b>Probabilidade do Evento Impossível</b>: A probabilidade do conjunto vazio é nula:
+                            <b>Teorema da Soma (Regra Geral da União)</b>: Para quaisquer dois acontecimentos $A$ e $B$:
 
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                P(\emptyset) = 0
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>Teorema do Evento Complementar</b>: Para qualquer evento $A \subseteq \Omega$, a probabilidade do seu complementar $\bar{A}$ satisfaz:
-
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                P(\bar{A}) = 1 - P(A)
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>Teorema da Soma (Regra da Adição Generalizada)</b>: Para quaisquer dois eventos $A$ e $B$ do mesmo espaço amostral:
-
-                            <div class="equacao" id="equacao-58">
+                            <div class="equacao">
                                 \begin{equation}
                                 P(A \cup B) = P(A) + P(B) - P(A \cap B)
                                 \end{equation}
                                 <span class="rotulo-equacao"></span>
                             </div>
-
-                            <div>Caso $A$ e $B$ sejam mutuamente exclusivos ($A \cap B = \emptyset$), a expressão reduz-se à aditividade simples: $P(A \cup B) = P(A) + P(B)$.</div>
                         </li>
-                        <li>
-                            <b>Generalização do Teorema da Soma para Três Eventos</b>: Para os eventos $A$, $B$ e $C$:
-
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(A \cap C) - P(B \cap C) + P(A \cap B \cap C)
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
+                        <li><b>Monotonicidade</b>: Se $A \subseteq B$, então $P(A) \le P(B)$.</li>
+                        <li><b>Subaditividade (Inequação de Boole)</b>: Para quaisquer acontecimentos $A$ e $B$, $P(A \cup B) \le P(A) + P(B)$.</li>
+                        <li><b>Probabilidade da Diferença</b>: $P(A \setminus B) = P(A) - P(A \cap B)$.</li>
                     </ul>
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h2>Probabilidade Condicional e Independência Estocástica</h2>
+                    <h2>Probabilidade Condicionada</h2>
                 </div>
 
-                <div class="texto-livreAuto">
-                    <h4>Conceito e Formalização da Probabilidade Condicional</h4>
-                </div>
+                A <b>probabilidade condicionada</b> mede a incerteza associada à ocorrência de um acontecimento $A$, sabendo previamente que outro acontecimento $B$ ocorreu, o que reduz o espaço amostral relevante de $\Omega$ para $B$. Sejam $A$ e $B$ dois acontecimentos com $P(B) &gt; 0$:
 
-                A ocorrência de informação adicional referente à realização prévia de um determinado evento $B$ altera a avaliação probabilística associada à ocorrência do evento $A$. Operacionalmente, a informação de que $B$ ocorreu atua reduzindo o espaço amostral de $\Omega$ para o próprio conjunto $B$.
-
-                Seja $B$ um evento tal que $P(B) > 0$. A probabilidade condicional de $A$ dado a ocorrência de $B$, denotada por $P(A|B)$, é expressa pela razão:
-
-                <div class="equacao" id="equacao-58">
+                <div class="equacao">
                     \begin{equation}
                     P(A|B) = \frac{P(A \cap B)}{P(B)}
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
 
-                A função condicional $P(\cdot|B)$ satisfaz rigorosamente os axiomas de Kolmogorov:
+                A função $P(\cdot|B)$ cumpre rigorosamente todos os axiomas de Kolmogorov no espaço reduzido $B$ ($P(B|B) = 1$, $P(A|B) \ge 0$ e aditividade sobre disjuntos). Da definição decorre a <b>Regra do Produto (Teorema da Multiplicação)</b>:
 
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>Normalização Condicional</b>: $P(\Omega|B) = 1$.
-                        </li>
-                        <li>
-                            <b>Não-Negatividade Condicional</b>: $0 \le P(A|B) \le 1$ para todo o evento $A$.
-                        </li>
-                        <li>
-                            <b>Aditividade Condicional</b>: Para eventos mutuamente exclusivos, $P\left(\bigcup A_i \mid B\right) = \sum P(A_i|B)$.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <h4>Regra da Multiplicação (Teorema do Produto)</h4>
-                </div>
-
-                A partir da definição de probabilidade condicional, deriva-se a regra da multiplicação, que permite calcular a probabilidade da ocorrência simultânea de dois eventos:
-
-                <div class="equacao" id="equacao-58">
+                <div class="equacao">
                     \begin{equation}
-                    P(A \cap B) = P(A) \cdot P(B|A) = P(B) \cdot P(A|B)
+                    P(A \cap B) = P(B) \cdot P(A|B) = P(A) \cdot P(B|A)
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
 
-                Para a ocorrência simultânea de três eventos ($A$, $B$ e $C$), a expressão generaliza-se encadeadamente:
+                Generalizando para uma coleção $\{A_1, A_2, \dots, A_n\}$ com $P(A_1 \cap \dots \cap A_{n-1}) &gt; 0$:
 
-                <div class="equacao" id="equacao-58">
+                <div class="equacao">
                     \begin{equation}
-                    P(A \cap B \cap C) = P(A) \cdot P(B|A) \cdot P(C|A \cap B)
+                    P(A_1 \cap A_2 \cap \dots \cap A_n) = P(A_1) \cdot P(A_2|A_1) \cdot P(A_3|A_1 \cap A_2) \cdots P(A_n|A_1 \cap \dots \cap A_{n-1})
                     \end{equation}
                     <span class="rotulo-equacao"></span>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <h2>Independência Estocástica vs. Exclusão Mútua</h2>
-                </div>
-
-                Dois eventos $A$ e $B$ são estatisticamente independentes se e somente se a ocorrência de um não alterar a probabilidade de ocorrência do outro. Formalmente, $A$ e $B$ são independentes se cumprirem a condição multiplicativa:
-
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    P(A \cap B) = P(A) \cdot P(B)
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
-                </div>
-
-                Sob a premissa de independência estocástica, as probabilidades condicionais simplificam-se diretamente para as respetivas probabilidades marginais:
-
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    P(A|B) = P(A) \quad \text{e} \quad P(B|A) = P(B)
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>Eventos Mutuamente Exclusivos</b>: Têm intersecção nula ($A \cap B = \emptyset$), o que implica que $P(A \cap B) = 0$. Se $P(A) > 0$ e $P(B) > 0$, o facto de $A$ ocorrer impede absolutamente a ocorrência de $B$ ($P(B|A) = 0 \neq P(B)$), demonstrando que eventos mutuamente exclusivos são estritamente dependentes.
-                        </li>
-                        <li>
-                            <b>Eventos Independentes</b>: Podem ocorrer simultaneamente, sendo a probabilidade da sua intersecção igual ao produto das suas probabilidades individuais ($P(A \cap B) = P(A) \cdot P(B) > 0$).
-                        </li>
-                        <li>
-                            <b>Independência Completa de Três Eventos</b>: Três eventos $A$, $B$ e $C$ são completamente independentes se e somente se cumprirem simultaneamente quatro condições: $P(A \cap B) = P(A) \cdot P(B)$, $P(A \cap C) = P(A) \cdot P(C)$, $P(B \cap C) = P(B) \cdot P(C)$ e $P(A \cap B \cap C) = P(A) \cdot P(B) \cdot P(C)$.
-                        </li>
-                    </ul>
-                </div>
-
-                <blockquote>
-                <b><g>Erro Conceptual Frequente</g></b>: Confundir independência estocástica com exclusão mútua constitui uma falha analítica recorrente. Quando dois eventos têm probabilidade estritamente positiva, a exclusão mútua implica dependência condicional ($P(B|A) = 0$), ao passo que a independência exige que a realização de um evento não altere a probabilidade do outro.
-                </blockquote>
-
-                <div class="texto-livreAuto">
-                    <h2>Teoremas Fundamentais da Inferência Probabilística</h2>
                 </div>
 
                 <div class="texto-livreAuto">
                     <h4>Teorema da Probabilidade Total</h4>
                 </div>
 
-                Seja $\{A_1, A_2, \dots, A_n\}$ uma partição do espaço amostral $\Omega$ tal que $P(A_i) > 0$ para todo $i = 1, \dots, n$. Para qualquer evento $B \subseteq \Omega$, a sua probabilidade marginal é obtida pelo somatório das probabilidades das interseções de $B$ com cada elemento da partição.
+                Seja $\{A_1, A_2, \dots, A_n\}$ uma partição de $\Omega$ tal que $P(A_i) &gt; 0$ para todo $i = 1, \dots, n$. Para qualquer acontecimento $B \subseteq \Omega$, a sua probabilidade total obtém-se pela média ponderada das probabilidades condicionadas:
 
-                Aplicando a regra da multiplicação a cada parcela disjunta, obtém-se a Lei da Probabilidade Total:
-
-                <div class="equacao" id="equacao-58">
+                <div class="equacao">
                     \begin{equation}
-                    P(B) = \sum_{i=1}^{n} P(A_i \cap B) = \sum_{i=1}^{n} P(A_i) \cdot P(B|A_i)
+                    P(B) = \sum_{i=1}^n P(B \cap A_i) = \sum_{i=1}^n P(A_i) \cdot P(B|A_i)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <b>Demonstração Matemática</b>: Como $\{A_1, \dots, A_n\}$ é uma partição de $\Omega$, tem-se $\Omega = \bigcup_{i=1}^n A_i$ com $A_i \cap A_j = \emptyset$ para $i \neq j$. Logo, $B = B \cap \Omega = B \cap \left( \bigcup_{i=1}^n A_i \right) = \bigcup_{i=1}^n (B \cap A_i)$. Sendo $(B \cap A_i)$ e $(B \cap A_j)$ mutuamente exclusivos para $i \neq j$, aplicando o Axioma III da aditividade finita e a regra do produto:
+
+                <div class="equacao">
+                    \begin{equation}
+                    P(B) = P\left( \bigcup_{i=1}^n (B \cap A_i) \right) = \sum_{i=1}^n P(B \cap A_i) = \sum_{i=1}^n P(A_i) \cdot P(B|A_i) \quad \blacksquare
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Teorema de Bayes e Atualização de Probabilidades</h4>
+                    <h2>Independência de Acontecimentos</h2>
                 </div>
 
-                O Teorema de Bayes fornece o mecanismo matemático formal para a reavaliação de probabilidades à luz de nova informação empírica:
+                Dois acontecimentos $A$ e $B$ dizem-se <b>estocasticamente independentes</b> se a ocorrência (ou não ocorrência) de um deles não altera a probabilidade de ocorrência do outro:
+
+                <div class="equacao">
+                    \begin{equation}
+                    P(A \cap B) = P(A) \cdot P(B)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Se $P(B) &gt; 0$, esta definição equivale logicamente a $P(A|B) = P(A)$ e $P(B|A) = P(B)$.
+
+                <blockquote>
+                    <b><g>Distinção Crítica entre Independência e Incompatibilidade</g></b>: Acontecimentos incompatíveis ($A \cap B = \emptyset$) impedem a ocorrência simultânea ($P(A \cap B) = 0$), ao passo que acontecimentos independentes com $P(A) &gt; 0$ e $P(B) &gt; 0$ verificam $P(A \cap B) = P(A)P(B) &gt; 0$. Consequentemente, dois acontecimentos com probabilidades não nulas <b>nunca</b> podem ser simultaneamente independentes e mutuamente exclusivos: se forem incompatíveis, são fortemente dependentes, pois a ocorrência de $A$ reduz a probabilidade de $B$ a zero.
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h4>Independência de Três ou Mais Acontecimentos</h4>
+                </div>
+
+                Para três acontecimentos $A$, $B$ e $C$, a <b>independência mútua (completa)</b> exige o cumprimento simultâneo de quatro condições:
+                
+                <div class="texto-livreAuto">
+                    <ol class="romano-minusculo">
+                        <li>$P(A \cap B) = P(A)P(B)$;</li>
+                        <li>$P(A \cap C) = P(A)P(C)$;</li>
+                        <li>$P(B \cap C) = P(B)P(C)$;</li>
+                        <li>$P(A \cap B \cap C) = P(A)P(B)P(C)$.</li>
+                    </ol>
+                </div>
+                
+                A independência par a par é condição necessária, mas não suficiente para a independência mútua.
+
+                <div class="texto-livreAuto">
+                    <h2>Teorema de Bayes</h2>
+                </div>
+
+                O <b>Teorema de Bayes</b> (ou Teorema da Probabilidade a Posteriori) estabelece a regra de inversão lógica das probabilidades condicionadas, permitindo atualizar a probabilidade associada a uma determinada causa ou hipótese $A_j$ após a observação empírica do acontecimento ou efeito $B$.
+
+                Seja $\{A_1, A_2, \dots, A_n\}$ uma partição de $\Omega$ com $P(A_i) &gt; 0$ e seja $B$ um acontecimento tal que $P(B) &gt; 0$. A probabilidade a posteriori de $A_j$ dado $B$ é dada por:
+
+                <div class="equacao">
+                    \begin{equation}
+                    P(A_j|B) = \frac{P(B|A_j) \cdot P(A_j)}{P(B)} = \frac{P(B|A_j) \cdot P(A_j)}{\sum_{i=1}^n P(B|A_i) \cdot P(A_i)}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
+                        <li><b>Probabilidade a Priori $P(A_j)$</b>: Probabilidade inicial atribuída à causa ou hipótese $A_j$ antes de considerar a informação do acontecimento $B$.</li>
+                        <li><b>Verosimilhança $P(B|A_j)$</b>: Probabilidade de observar o resultado $B$ assumindo que a hipótese $A_j$ é verdadeira.</li>
+                        <li><b>Probabilidade a Posteriori $P(A_j|B)$</b>: Probabilidade atualizada da causa $A_j$ após constatar a ocorrência do evento $B$.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Exemplo Resolvido 1: Ciências Económicas e Empresariais</h4>
+                </div>
+
+                <b>Enunciado</b>: Uma instituição financeira processa candidaturas a crédito através de três canais automatizados: Canal Agência ($A_1$), Canal Online ($A_2$) e Canal Parceiros ($A_3$). Do total de propostas recebidas, $40\%$ provêm da Agência, $35\%$ do Online e $25\%$ dos Parceiros. Sabe-se historicamente que a taxa de incumprimento ($D$) no primeiro ano é de $2\%$ para propostas da Agência, $5\%$ para propostas Online e $8\%$ para propostas de Parceiros. Determine: (1) a probabilidade global de incumprimento $P(D)$; e (2) a probabilidade $P(A_2|D)$ de uma proposta em incumprimento ter sido submetida via Canal Online.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Dados de Entrada</b>: Partição do canal $P(A_1) = 0{,}40$, $P(A_2) = 0{,}35$, $P(A_3) = 0{,}25$; incumprimento condicionado $P(D|A_1) = 0{,}02$, $P(D|A_2) = 0{,}05$, $P(D|A_3) = 0{,}08$.</li>
                         <li>
-                            <b>Probabilidade A Priori $P(A_i)$</b>: Representa a probabilidade inicial atribuída à hipótese ou evento $A_i$ antes de se conhecer o resultado do teste ou evidência $B$.
+                            <b>1. Probabilidade Total de Incumprimento</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P(D) = (0{,}40 \times 0{,}02) + (0{,}35 \times 0{,}05) + (0{,}25 \times 0{,}08) = 0{,}008 + 0{,}0175 + 0{,}020 = \mathbf{0{,}0455} \quad (4{,}55\%)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
                         </li>
                         <li>
-                            <b>Probabilidade A Posteriori $P(A_i|B)$</b>: Representa a probabilidade atualizada do evento $A_i$, dado que a evidência $B$ foi efetivamente observada.
+                            <b>2. Probabilidade a Posteriori (Teorema de Bayes)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P(A_2|D) = \frac{P(A_2) \cdot P(D|A_2)}{P(D)} = \frac{0{,}35 \times 0{,}05}{0{,}0455} = \frac{0{,}0175}{0{,}0455} \approx \mathbf{0{,}3846} \quad (38{,}46\%)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
                         </li>
                     </ul>
                 </div>
 
-                Combinando a definição de probabilidade condicional com a Lei da Probabilidade Total, o Teorema de Bayes estabelece que:
+                <pre><code class="language-r">
+# --- Resolução Computacional em R ---
 
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    P(A_i|B) = \frac{P(A_i \cap B)}{P(B)} = \frac{P(A_i) \cdot P(B|A_i)}{\sum_{j=1}^{n} P(A_j) \cdot P(B|A_j)}
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
+# Probabilidades a priori dos canais
+p_A &lt;- c(Agencia = 0.40, Online = 0.35, Parceiros = 0.25)
+
+# Probabilidades condicionadas de incumprimento D dado o canal
+p_D_dado_A &lt;- c(Agencia = 0.02, Online = 0.05, Parceiros = 0.08)
+
+# 1. Aplicação do Teorema da Probabilidade Total
+p_D &lt;- sum(p_A * p_D_dado_A)
+cat("1. Probabilidade Total de Incumprimento P(D):", round(p_D, 4), "(", p_D * 100, "%)\n")
+
+# 2. Aplicação do Teorema de Bayes para o Canal Online (A2)
+p_A2_dado_D &lt;- (p_A["Online"] * p_D_dado_A["Online"]) / p_D
+cat("2. Probabilidade P(Online | Incumprimento):", round(p_A2_dado_D, 4), "(", round(p_A2_dado_D * 100, 2), "%)\n")
+
+# Tabela completa de probabilidades a posteriori (Bayes) para todos os canais
+p_posteriori &lt;- (p_A * p_D_dado_A) / p_D
+print("Quadro de Probabilidades a Posteriori:")
+print(round(p_posteriori, 4))
+                </code></pre>
+
+                <div class="texto-livreAuto">
+                    <h4>Exemplo Resolvido 2: Ciências da Saúde</h4>
                 </div>
 
-                <blockquote>
-                <b><g>Relevância Bioestatística</g></b>: Na investigação médica e biológica, o Teorema de Bayes é a base para a interpretação de testes de diagnóstico, permitindo recalcular a probabilidade de um indivíduo ser efetivamente portador de uma patologia (hipótese $A_i$) mediante o resultado positivo ou negativo apresentado por um ensaio laboratorial (evidência $B$).
-                </blockquote>
+                <b>Enunciado</b>: Um teste imunológico para rastreio de um patógeno apresenta uma sensibilidade de $95\%$ (probabilidade de dar positivo em indivíduos doentes) e uma especificidade de $90\%$ (probabilidade de dar negativo em indivíduos saudáveis). Numa determinada população em risco, a prevalência da infeção é de $2\%$. Calcule: (1) a probabilidade de um indivíduo aleatório testar positivo $P(T^+)$; e (2) o Valor Preditivo Positivo (VPP) do teste, $P(D^+|T^+)$.
 
-            </div>
-            <div class="bloco-container">
-                <!-- BLOCO 1 -->
-                <div class="bloco-card">
-                    <div class="bloco-topo">
-                        <span class="bloco-icone"><i class="fas fa-filter"></i></span>
-                        <h3>Teorema de Bayes</h3>
-                    </div>
-                    Calcule probabilidades condicionais e atualize chances à luz de novas evidências. Aplique a inferência bayesiana para a tomada de decisões sob incerteza.
-                    <a href="#variaveis-aleatorias" class="bloco-btn">Ver Teorema</a>
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Dados de Entrada</b>: Estado do indivíduo: Doente ($D^+$) com $P(D^+) = 0{,}02$; Saudável ($D^-$) com $P(D^-) = 1 - 0{,}02 = 0{,}98$. Desempenho do teste: Sensibilidade $P(T^+|D^+) = 0{,}95$; Especificidade $P(T^-|D^-) = 0{,}90 \implies P(T^+|D^-) = 1 - 0{,}90 = 0{,}10$.</li>
+                        <li>
+                            <b>1. Probabilidade Total de Teste Positivo</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P(T^+) = (0{,}02 \times 0{,}95) + (0{,}98 \times 0{,}10) = 0{,}019 + 0{,}098 = \mathbf{0{,}117} \quad (11{,}7\%)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>2. Valor Preditivo Positivo (Teorema de Bayes)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P(D^+|T^+) = \frac{P(D^+) \cdot P(T^+|D^+)}{P(T^+)} = \frac{0{,}02 \times 0{,}95}{0{,}117} = \frac{0{,}019}{0{,}117} \approx \mathbf{0{,}1624} \quad (16{,}24\%)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
 
-                <!-- BLOCO 2 -->
-                <div class="bloco-card">
-                    <div class="bloco-topo">
-                        <span class="bloco-icone"><i class="fas fa-dice"></i></span>
-                        <h3>Variáveis Aleatórias</h3>
-                    </div>
-                    Compreenda os conceitos de variáveis aleatórias discretas e contínuas. Estude suas funções de probabilidade, densidade e valor esperado.
-                    <a href="#distribuicao-discreta-de-probabilidade" class="bloco-btn">Ver Variáveis</a>
+                <pre><code class="language-r">
+# --- Resolução Computacional em R: Exemplo Saúde ---
+
+# Parâmetros clínicos
+prevalencia &lt;- 0.02        # P(D+)
+sensibilidade &lt;- 0.95      # P(T+|D+)
+especificidade &lt;- 0.90     # P(T-|D-)
+
+# Probabilidades complementares
+p_D_menos &lt;- 1 - prevalencia                # P(D-)
+p_T_mais_dado_D_menos &lt;- 1 - especificidade # Falsos Positivos P(T+|D-)
+
+# 1. Probabilidade Total de Teste Positivo P(T+)
+p_T_mais &lt;- (prevalencia * sensibilidade) + (p_D_menos * p_T_mais_dado_D_menos)
+cat("1. Probabilidade Total de Teste Positivo P(T+):", round(p_T_mais, 4), "(", p_T_mais * 100, "%)\n")
+
+# 2. Valor Preditivo Positivo (VPP) via Teorema de Bayes
+VPP &lt;- (prevalencia * sensibilidade) / p_T_mais
+cat("2. Valor Preditivo Positivo P(D+|T+):", round(VPP, 4), "(", round(VPP * 100, 2), "%)\n")
+
+# Valor Preditivo Negativo (VPN) para comparação complementar
+p_T_menos &lt;- 1 - p_T_mais
+VPN &lt;- (p_D_menos * especificidade) / p_T_menos
+cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100, 2), "%)\n")
+                </code></pre>
+
+                <div class="texto-livreAuto">
+                    <h2>Exercícios Propostos (Por Resolver)</h2>
                 </div>
 
-                <!-- BLOCO 3 -->
-                <div class="bloco-card">
-                    <div class="bloco-topo">
-                        <span class="bloco-icone"><i class="fas fa-chart-area"></i></span>
-                        <h3>Distribuições de Probabilidades</h3>
-                    </div>
-                    Mapeie os modelos probabilísticos mais utilizados (Binomial, Poisson, Normal, entre outros) e entenda como eles descrevem o comportamento de eventos reais.
-                    <a href="#distribuicao-continua-de-probabilidade" class="bloco-btn">Ver Distribuições</a>
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Exercício Proposto 1 — Ciências Económicas e Empresariais</b>: Uma cadeia internacional de <i>e-commerce</i> analisa as transações fraudulentas nas suas compras online. Do total de transações efetuadas, $70\%$ são realizadas através de dispositivos móveis ($M$) e $30\%$ através de computadores de secretária ($C$). A probabilidade de uma transação ser assinalada como fraudulenta ($F$) é de $1{,}5\%$ quando efetuada por dispositivo móvel e de $0{,}5\%$ quando efetuada por computador de secretária.
+
+                            <div class="texto-livreAuto">
+                                <ol class="letras-minusculas">
+                                    <li>Formule o espaço amostral e defina os acontecimentos envolvidos na verificação do canal e da segurança da transação;</li>
+                                    <li>Calcule a probabilidade de uma transação genérica escolhida ao acaso ser fraudulenta $P(F)$;</li>
+                                    <li>Admitindo que o sistema de segurança detetou uma transação fraudulenta, determine a probabilidade de esta ter sido efetuada através de um dispositivo móvel $P(M|F)$.</li>
+                                </ol>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Exercício Proposto 2 — Ciências da Saúde</b>: Num estudo epidemiológico sobre a transmissão de um vírus respiratório em ambiente hospitalar, avalia-se o risco de contágio de profissionais de saúde em três alas distintas: Unidade de Cuidados Intensivos ($A_1$), Urgência ($A_2$) e Enfermaria Geral ($A_3$). $20\%$ dos profissionais trabalham na UCI, $30\%$ na Urgência e $50\%$ na Enfermaria Geral. Durante um surto, a probabilidade de infeção ($I$) observada foi de $10\%$ na UCI, $15\%$ na Urgência e $4\%$ na Enfermaria Geral.
+
+                            <div class="texto-livreAuto">
+                                <ol class="letras-minusculas">
+                                    <li>Verifique se a distribuição dos profissionais pelas três alas constitui uma partição do espaço amostral dos trabalhadores;</li>
+                                    <li>Determine a probabilidade global de um profissional de saúde hospitalar contrair a infeção durante o surto $P(I)$;</li>
+                                    <li>Se um profissional de saúde selecionado aleatoriamente testou positivo para o vírus, qual é a probabilidade de que ele trabalhe na Urgência $P(A_2|I)$?</li>
+                                </ol>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
+
             </div>
         </section>
 
         <!-- TEOREMA DE BAYES (SUB-MENU) -->
-        <section id="variaveis-aleatorias" class="conteudo-seccao" data-grupo="estat-probabilidade" data-capitulo="18">
+        <section id="variaveis-aleatorias" class="conteudo-seccao" data-grupo="estat-probabilidades" data-capitulo="22">
             <h2>VARIÁVEIS ALEATÓRIAS</h2>
             <div class="texto-livreAuto">
+
+                Numa experiência aleatória, os resultados do espaço amostral $\Omega$ nem sempre são quantitativos (por exemplo, a classificação do estado de saúde de um paciente ou o sucesso/insucesso de um projeto de investimento). Para aplicar métodos analíticos e estatísticos, é necessário associar números reais a esses resultados.
+
+                <blockquote>
+                    <b><g>Definição Formal</g></b>: Uma <b>variável aleatória (v.a.)</b> $X$ definida sobre um espaço de probabilidade $(\Omega, \mathcal{A}, P)$ é uma função mensurável que associa a cada ponto amostral $\omega \in \Omega$ um único número real $X(\omega) \in \mathbb{R}$:
+
+                    <div class="equacao">
+                        \begin{equation}
+                        X: \Omega \longrightarrow \mathbb{R}
+                        \end{equation}
+                        <span class="rotulo-equacao"></span>
+                    </div>
+                </blockquote>
+
+                O conjunto de todos os valores assumidos por $X$ designa-se por <b>contradomínio</b>, <b>imagem</b> ou <b>suporte</b> da variável aleatória, denotado por $R_X = X(\Omega) \subseteq \mathbb{R}$.
+
+                As variáveis aleatórias classificam-se fundamentalmente segundo a natureza do seu suporte $R_X$.
+
+                <div class="tabela-container">
+                    <table id="tabela-1" class="tabela-frequencias">
+                        <caption><span class="rotulo-tabela"></span> - Tipo Sanguíneo dos doadores</caption>
+                        <thead>
+                            <tr>
+                                <th>Critério</th>
+                                <th>Variável Aleatória Discreta</th>
+                                <th>Variável Aleatória Contínua</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Natureza do Suporte ($R_X$)</th>
+                                <td scope="row" style="white-space: normal; overflow-wrap: break-word; vertical-align: top;">Finito ou infinito numerável: $R_X = \{x_1, x_2, \dots\}$</td>
+                                <td scope="row" style="white-space: normal; overflow-wrap: break-word; vertical-align: top;">Intervalo ou união de intervalos em $\mathbb{R}$ (infinito não numerável)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Função Caracterizadora</th>
+                                <td scope="row" style="white-space: normal; overflow-wrap: break-word; vertical-align: top;">Função de Probabilidade (f.p. / f.m.p.): $p_X(x) = P(X = x)$</td>
+                                <td scope="row" style="white-space: normal; overflow-wrap: break-word; vertical-align: top;">Função Densidade de Probabilidade (f.d.p.): $f_X(x) = F'_X(x)$</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Atribuição de Probabilidade</th>
+                                <td scope="row" style="white-space: normal; overflow-wrap: break-word; vertical-align: top;">Massa de probabilidade concentrada em pontos isolados</td>
+                                <td scope="row" style="white-space: normal; overflow-wrap: break-word; vertical-align: top;">Área sob a curva $f_X(x)$ em intervalos ($P(X = x_0) = 0$)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
                 <div class="texto-livreAuto">
                     <h2>Variáveis Aleatórias Discretas</h2>
                 </div>
 
-                Uma variável aleatória pode ser definida formalmente como uma função que associa a cada evento ou resultado pertencente ao espaço amostral de um experimento aleatório um único valor real. No âmbito da modelação quantitativa, diz-se que uma variável aleatória é discreta quando o conjunto de todos os valores que ela pode assumir (o seu contradomínio ou intervalo de variação) é constituído por um número finito ou por um número infinito numerável de elementos.
-
-                Em investigações bioestatísticas e epidemiológicas, exemplos típicos de variáveis aleatórias discretas incluem a contagem do número de pacientes curados após um ensaio clínico, o número de respostas corretas num teste diagnóstico, a contagem de lesões cariadas em exames odontológicos ou a ocorrência de colónias celulares numa placa de Petri.
-
-                A variável aleatória discreta $X$ atua como um operador de transformação matemática, estabelecendo uma correspondência bijetiva ou injetiva entre os pontos elementares do espaço amostral $\Omega$ e o conjunto discreto dos números reais $\mathbb{R}_X = \{x_1, x_2, \dots, x_n, \dots\}$. Desta forma, qualquer evento estruturado por $\{\omega \in \Omega : X(\omega) = x_i\}$ passa a ser algebricamente manipulável através do ponto real $x_i$ associado.
-
-                <div class="texto-livreAuto">
-                    <h4>Função de Massa de Probabilidade (f.m.p.)</h4>
-                </div>
-
-                A caracterização probabilística integral de uma variável aleatória discreta é formalizada através da sua função de probabilidade (também designada na literatura por função massa de probabilidade ou f.m.p.). A f.m.p., denotada por $p(x_i) = P(X = x_i)$, associa a cada valor possível $x_i$ do contradomínio a probabilidade exata de a variável aleatória assumir esse valor.
-
-                Para garantir a coerência com a teoria axiomática de Kolmogorov, qualquer função de massa de probabilidade deve satisfazer duas condições fundamentais:
+                Diz-se que $X$ é uma <b>variável aleatória discreta</b> se o seu suporte $R_X = \{x_1, x_2, \dots\}$ for um conjunto finito ou infinito numerável. A <b>Função de Probabilidade (f.p.)</b> ou <b>Função Massa de Probabilidade (f.m.p.)</b> é a função $p_X(x) = P(X = x)$ que atribui a cada valor $x_i \in R_X$ a respetiva probabilidade pontual, satisfazendo as propriedades:
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
-                        <li>
-                            <b>Não-Negatividade</b>: $p(x_i) \ge 0$, para todo o valor $x_i \in \mathbb{R}_X$.
-                        </li>
-                        <li>
-                            <b>Soma Unitária (Normalização)</b>: A soma das probabilidades atribuídas a todos os pontos do contradomínio é estritamente igual à unidade:
-
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                \sum_{i=1}^{n} p(x_i) = 1
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-
-                A distribuição de probabilidades de uma variável aleatória discreta é comummente sintetizada por meio de tabelas de distribuição de frequência teórica ou por representações gráficas em diagrama de hastes/linhas verticais. Graficamente, a altura de cada haste erguida no ponto $x_i$ do eixo horizontal é estritamente proporcional à massa de probabilidade $P(X = x_i)$.
-
-                <div class="texto-livreAuto">
-                    <h4>Função de Distribuição Acumulada (f.d.a.)</h4>
-                </div>
-
-                A função de distribuição acumulada (f.d.a.), representada convencionalmente por $F(x)$ ou $F_X(x)$, quantifica a probabilidade acumulada de a variável aleatória $X$ assumir valores menores ou iguais a um número real arbitrário $x$. No caso discreto, a f.d.a. é obtida mediante a somatória das probabilidades pontuais de todos os valores $x_i$ que não excedem $x$:
-
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    F(x) = P(X \le x) = \sum_{x_i \le x} P(X = x_i)
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
-                </div>
-
-                A função de distribuição acumulada de uma variável discreta possui as seguintes propriedades analíticas essenciais:
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>Limites de Amplitude</b>: $0 \le F(x) \le 1$, verificando-se que $\lim_{x \to -\infty} F(x) = 0$ e $\lim_{x \to +\infty} F(x) = 1$.
-                        </li>
-                        <li>
-                            <b>Monotonia Não-Decrescente</b>: Se $a < b$, então $F(a) \le F(b)$.
-                        </li>
-                        <li>
-                            <b>Estrutura Descontínua em Degrau</b>: O gráfico de $F(x)$ exibe uma geometria em escada (função constante por partes, descontínua à esquerda e contínua à direita), na qual a magnitude da descontinuidade ou "degrau" verificada no ponto $X = a$ corresponde exatamente à probabilidade pontual $P(X = a)$.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <h2>Medidas de Localização Central e Dispersão</h2>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <h4>Valor Esperado (Esperança Matemática)</h4>
-                </div>
-
-                O valor esperado (ou esperança matemática, média populacional, denotado por $E(X)$ ou $\mu$) de uma variável aleatória discreta $X$ que assume os valores $\{x_1, x_2, \dots, x_n\}$ com respetivas probabilidades $\{p(x_1), p(x_2), \dots, p(x_n)\}$ é definido pela média ponderada dos seus valores possíveis, utilizando as probabilidades como pesos:
-
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    E(X) = \mu = \sum_{i=1}^{n} x_i \cdot P(X = x_i)
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
-                </div>
-
-                Sob o ponto de vista físico e mecânico, a esperança matemática é análoga ao centro de gravidade ou centro de massa do sistema de probabilidades distribuído ao longo da reta real. Cumpre notar que, em termos gerais, o valor esperado $E(X)$ não necessita de coincidir com nenhum dos valores concretos pertencentes ao contradomínio da variável aleatória.
-
-                O operador esperança matemática obedece às seguintes propriedades algébricas fundamentais:
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>Esperança de uma Constante</b>: $E(c) = c$, para qualquer constante real $c$.
-                        </li>
-                        <li>
-                            <b>Linearidade da Esperança</b>: Para constantes reais $a$ e $b$, tem-se:
-
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                E(aX + b) = a E(X) + b
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>Aditividade com Múltiplas Variáveis</b>: Para duas variáveis aleatórias $X$ e $Y$, cumpre-se sempre $E(X \pm Y) = E(X) \pm E(Y)$, independentemente de haver ou não independência estocástica entre elas.
-                        </li>
-                        <li>
-                            <b>Desvio Central Nulo</b>: A esperança dos desvios de uma variável em relação à sua média é rigorosamente igual a zero, isto é, $E[X - E(X)] = 0$.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <h4>Variância e Desvio-Padrão</h4>
-                </div>
-
-                A variância, representada por $\text{Var}(X)$, $V(X)$ ou $\sigma^2$, mede o grau de dispersão ou concentração da massa de probabilidade em torno do valor esperado $E(X)$. Formalmente, corresponde ao segundo momento central da variável, calculado como a média ponderada dos quadrados dos desvios entre cada valor $x_i$ e a média $\mu$:
-
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    \text{Var}(X) = \sigma^2 = E\left[\left(X - E(X)\right)^2\right] = \sum_{i=1}^{n} (x_i - \mu)^2 \cdot P(X = x_i)
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
-                </div>
-
-                Para efeitos computacionais e de aplicação prática, utiliza-se a expressão simplificada obtida por expansão algébrica:
-
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    \text{Var}(X) = E(X^2) - [E(X)]^2
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
-                </div>
-
-                Dado que a variância é expressa no quadrado das unidades da variável original, emprega-se habitualmente o desvio-padrão $\sigma(X) = \sqrt{\text{Var}(X)}$ como medida de dispersão absoluta expressa na mesma escala dimensional dos dados observados.
-
-                A variância apresenta as seguintes propriedades operatórias essenciais:
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>Não-Negatividade</b>: $\text{Var}(X) \ge 0$, para qualquer variável aleatória $X$.
-                        </li>
-                        <li>
-                            <b>Variância de uma Constante</b>: $\text{Var}(c) = 0$, para qualquer valor constante $c \in \mathbb{R}$.
-                        </li>
-                        <li>
-                            <b>Efeito da Mudança de Escala e Origem</b>: Para constantes reais $a$ e $b$, aplica-se:
-
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                \text{Var}(aX + b) = a^2 \text{Var}(X)
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>Soma de Variáveis Independentes</b>: Se $X$ e $Y$ forem variáveis aleatórias estocasticamente independentes, a variância da soma ou da diferença é dada por:
-
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                \text{Var}(X \pm Y) = \text{Var}(X) + \text{Var}(Y)
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
+                        <li><b>Não-negatividade</b>: $p_X(x_i) \ge 0, \quad \forall x_i \in R_X$.</li>
+                        <li><b>Normalização (Soma Unitária)</b>: $\sum_{i} p_X(x_i) = 1$.</li>
                     </ul>
                 </div>
 
@@ -4853,27 +4720,64 @@
                     <h2>Variáveis Aleatórias Contínuas</h2>
                 </div>
 
+                Diz-se que $X$ é uma <b>variável aleatória contínua</b> se o seu suporte $R_X$ constituir um intervalo ou uma união de intervalos no conjunto dos números reais $\mathbb{R}$ (infinito não numerável). A <b>Função Densidade de Probabilidade (f.d.p.)</b> é uma função não-negativa $f_X(x)$ que descreve a distribuição relativa da probabilidade ao longo do suporte, satisfazendo:
+
                 <div class="texto-livreAuto">
-                    <h4>Definição Formal e Função Densidade de Probabilidade (f.d.p.)</h4>
+                    <ul class="quadrado">
+                        <li><b>Não-negatividade</b>: $f_X(x) \ge 0, \quad \forall x \in \mathbb{R}$.</li>
+                        <li><b>Normalização (Integral Unitário)</b>: $\int_{-\infty}^{+\infty} f_X(x) \, dx = 1$.</li>
+                    </ul>
                 </div>
 
-                Uma variável aleatória contínua é definida formalmente como uma função cujo contradomínio ou conjunto de valores possíveis é constituído por um número infinito não numerável de pontos, correspondendo tipicamente a intervalos da reta real $\mathbb{R}$. Enquanto as variáveis discretas resultam habitualmente de processos de contagem, as variáveis contínuas emergem de processos de medição, tais como a medição da altura, do tempo de vida útil de um equipamento ou da concentração plasmática de um fármaco.
+                <div><b>Propriedade Fundamental do Caso Contínuo</b>: Para qualquer valor pontual isolado $x_0 \in \mathbb{R}$, a probabilidade pontual é rigorosamente nula:</div>
 
-                Diferentemente do caso discreto, a caracterização probabilística de uma variável aleatória contínua $X$ não é realizada por probabilidades pontuais, mas sim através de uma função real de variável real não-negativa denominada <b>função densidade de probabilidade (f.d.p.)</b>, denotada por $f(x)$ ou $f_X(x)$.
+                <div class="equacao">
+                    \begin{equation}
+                    P(X = x_0) = \int_{x_0}^{x_0} f_X(x) \, dx = 0
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
 
-                Para que uma função $f(x)$ seja uma f.d.p. legítima, deve satisfazer obrigatoriamente duas condições axiomáticas essenciais:
+                Consequentemente, a probabilidade de $X$ pertencer a um intervalo $[a, b]$ é dada pela área sob a curva $f_X(x)$ entre $a$ e $b$, sendo indiferente a inclusão dos extremos:
+
+                <div class="equacao">
+                    \begin{equation}
+                    P(a \le X \le b) = P(a &lt; X \le b) = P(a \le X &lt; b) = P(a &lt; X &lt; b) = \int_{a}^{b} f_X(x) \, dx
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Função de Distribuição Acumulada (f.d.a.)</h2>
+                </div>
+
+                A <b>Função de Distribuição Acumulada (f.d.a.)</b> ou simplesmente função de distribuição (f.d.), denotada por $F_X(x)$, quantifica a probabilidade acumulada de a variável aleatória $X$ assumir um valor menor ou igual a um determinado número real $x$:
+
+                <div class="equacao">
+                    \begin{equation}
+                    F_X(x) = P(X \le x), \quad \forall x \in \mathbb{R}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
                         <li>
-                            <b>Não-Negatividade</b>: $f(x) \ge 0$, para todo o $x \in \mathbb{R}$.
+                            <b>No Caso Discreto</b>: $F_X(x)$ é uma função em escada (com descontinuidades de salto em cada $x_i$, onde a amplitude do salto é igual a $P(X = x_i)$):
+
+                            <div class="equacao">
+                                \begin{equation}
+                                F_X(x) = \sum_{x_i \le x} P(X = x_i)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
                         </li>
                         <li>
-                            <b>Normalização (Área Total Unitária)</b>: A área total sob a curva da f.d.p. integrada em todo o suporte real é rigorosamente igual à unidade:
+                            <b>No Caso Contínuo</b>: $F_X(x)$ é uma função absolutamente contínua dada por $F_X(x) = \int_{-\infty}^{x} f_X(t) \, dt$. Pelo Teorema Fundamental do Cálculo, nos pontos de continuidade de $f_X(x)$, a f.d.p. é a derivada da f.d.a.:
 
-                            <div class="equacao" id="equacao-58">
+                            <div class="equacao">
                                 \begin{equation}
-                                \int_{-\infty}^{+\infty} f(x) \, dx = 1
+                                f_X(x) = \frac{d}{dx} F_X(x) = F_X'(x)
                                 \end{equation}
                                 <span class="rotulo-equacao"></span>
                             </div>
@@ -4881,88 +4785,371 @@
                     </ul>
                 </div>
 
-                A probabilidade de a variável aleatória $X$ assumir valores num determinado intervalo $[a, b]$ corresponde à área delimitada pela curva da f.d.p., pelo eixo das abcissas e pelas retas verticais $x = a$ e $x = b$:
+                <div><b>Distribuições de Probabilidade sobre a Reta Real ($\mathbb{R}$)</b>: A especificação de uma variável aleatória $X$ induz uma medida de probabilidade $P_X$ sobre a $\sigma$-álgebra de Borel de $\mathbb{R}$, definida por $P_X(B) = P(X^{-1}(B)) = P(\{\omega \in \Omega : X(\omega) \in B\})$. A f.d.a. $F_X(x)$ caracteriza univocamente esta distribuição sobre a reta real.</div>
 
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    P(a \le X \le b) = \int_{a}^{b} f(x) \, dx
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
-                </div>
+                <b>Propriedades Fundamentais da f.d.a.</b>
 
-                Uma propriedade analítica fundamental das variáveis aleatórias contínuas é que a probabilidade de a variável assumir um valor numérico exato e isolado $c \in \mathbb{R}$ é rigorosamente igual a zero ($\int_c^c f(x)\,dx = 0$). Em consequência, a inclusão ou exclusão dos extremos num intervalo não altera o valor da probabilidade calculada:
+                Para qualquer variável aleatória $X$ (discreta ou contínua), a f.d.a. cumpre rigorosamente cinco propriedades teóricas:
 
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    P(a < X < b) = P(a \le X < b) = P(a < X \le b) = P(a \le X \le b) = \int_a^b f(x) \, dx
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Limites do Contradomínio</b>: $0 \le F_X(x) \le 1, \quad \forall x \in \mathbb{R}$.</li>
+                        <li><b>Monotonicidade Não-Decrescente</b>: Se $x_1 &lt; x_2$, então $F_X(x_1) \le F_X(x_2)$.</li>
+                        <li><b>Comportamento Assintótico nos Limites</b>: $\lim_{x \to -\infty} F_X(x) = F_X(-\infty) = 0$ e $\lim_{x \to +\infty} F_X(x) = F_X(+\infty) = 1$.</li>
+                        <li><b>Continuidade à Direita</b>: $\lim_{h \to 0^+} F_X(x + h) = F_X(x)$.</li>
+                        <li><b>Cálculo de Probabilidade em Intervalos</b>: Para quaisquer $a &lt; b$, tem-se $P(a &lt; X \le b) = F_X(b) - F_X(a)$.</li>
+                    </ul>
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Função de Distribuição Acumulada (f.d.a.)</h4>
+                    <h5>Expressão da f.d.a. Conforme a Natureza da Variável Aleatória</h5>
                 </div>
 
-                A função de distribuição acumulada (f.d.a.), denotada por $F(x)$ ou $F_X(x)$, expressa a probabilidade de a variável aleatória $X$ assumir valores menores ou iguais a um número real arbitrário $x$:
 
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    F(x) = P(X \le x) = \int_{-\infty}^{x} f(t) \, dt
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
+                <div class="texto-livreAuto">
+                    <h2>Características Numéricas das Variáveis Aleatórias</h2>
                 </div>
 
-                Para variáveis aleatórias contínuas, a f.d.a. goza das seguintes propriedades fundamentais:
+                As características numéricas (ou parâmetros distributivos) sintetizam a informação de uma variável aleatória em valores escalares que descrevem a sua localização, dispersão, assimetria e achatamento.
+
+                <div class="texto-livreAuto">
+                    <h4>Esperança Matemática ou Valor Esperado ($E[X]$ ou $\mu_X$)</h4>
+                </div>
+
+                A <b>esperança matemática</b> representa a média ponderada de todos os valores possíveis de $X$, atuando como o centro de gravidade da distribuição de probabilidade:
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
                         <li>
-                            <b>Limites de Amplitude</b>: $0 \le F(x) \le 1$, verificando-se $\lim_{x \to -\infty} F(x) = 0$ e $\lim_{x \to +\infty} F(x) = 1$.
+                            <b>Variável Discreta</b> (existindo se $\sum_i |x_i| P(X = x_i) &lt; \infty$):
+
+                            <div class="equacao">
+                                \begin{equation}
+                                E[X] = \sum_{i} x_i \cdot P(X = x_i)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
                         </li>
                         <li>
-                            <b>Continuidade Intrínseca</b>: Ao contrário do caso discreto (cujo gráfico é uma função em degrau), a f.d.a. de uma variável contínua é uma função contínua em todo o seu domínio $\mathbb{R}$, sem saltos ou descontinuidades.
-                        </li>
-                        <li>
-                            <b>Monotonia Não-Decrescente</b>: Se $a < b$, então $F(a) \le F(b)$.
-                        </li>
-                        <li>
-                            <b>Cálculo de Probabilidades por Diferença</b>: Para qualquer intervalo $a < b$, a probabilidade é dada simplesmente por $P(a < X \le b) = F(b) - F(a)$.
+                            <b>Variável Contínua</b> (existindo se $\int_{-\infty}^{+\infty} |x| f_X(x) \, dx &lt; \infty$):
+
+                            <div class="equacao">
+                                \begin{equation}
+                                E[X] = \int_{-\infty}^{+\infty} x \cdot f_X(x) \, dx
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
                         </li>
                     </ul>
                 </div>
 
-                Pelo Teorema Fundamental do Cálculo, nos pontos em que a f.d.a. $F(x)$ é derivável, a função densidade de probabilidade $f(x)$ corresponde exatamente à primeira derivada da função de distribuição acumulada:
+                <div class="texto-livreAuto">
+                    <h4>Teorema (Linearidade e Propriedades da Esperança)</h4>
+                </div>
 
-                <div class="equacao" id="equacao-58">
+                Sejam $X$ e $Y$ variáveis aleatórias com esperança finita e $a, b, k \in \mathbb{R}$ constantes reais:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Constante</b>: $E[k] = k$.</li>
+                        <li><b>Multiplicação por Escalar</b>: $E[k \cdot X] = k \cdot E[X]$.</li>
+                        <li><b>Transformação Linear</b>: $E[aX + b] = a E[X] + b$.</li>
+                        <li><b>Aditividade (Linearidade Geral)</b>: $E[X + Y] = E[X] + E[Y]$.</li>
+                        <li><b>Independência</b>: Se $X$ e $Y$ forem estocasticamente independentes, então $E[X \cdot Y] = E[X] \cdot E[Y]$.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Variância ($Var(X)$ ou $\sigma_X^2$)</h4>
+                </div>
+
+                A <b>variância</b> mede o grau de concentração ou dispersão da massa de probabilidade em redor do valor esperado, sendo definida por $Var(X) = E\left[(X - E[X])^2\right]$. O <b>desvio-padrão</b> $\sigma_X = \sqrt{Var(X)}$ é a raiz quadrada positiva da variância, expresso nas mesmas unidades físicas que $X$.
+
+                <blockquote>
+                    <b><g>Teorema (Fórmula Computacional da Variância)</g></b>: A variância é igual à diferença entre o segundo momento ordinário e o quadrado do valor esperado:
+
+                    <div class="equacao">
+                        \begin{equation}
+                        Var(X) = E[X^2] - (E[X])^2
+                        \end{equation}
+                        <span class="rotulo-equacao"></span>
+                    </div>
+                </blockquote>
+
+                <b>Demonstração</b>: Desenvolvendo o quadrado em $Var(X) = E\left[(X - \mu)^2\right] = E\left[X^2 - 2\mu X + \mu^2\right]$ e aplicando a linearidade da esperança:
+
+                <div class="equacao">
                     \begin{equation}
-                    f(x) = \frac{d}{dx} F(x)
+                    Var(X) = E[X^2] - 2\mu E[X] + \mu^2 = E[X^2] - 2\mu(\mu) + \mu^2 = E[X^2] - \mu^2 = E[X^2] - (E[X])^2 \quad \blacksquare
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Medidas de Localização e Dispersão</h4>
+                    <ul class="quadrado">
+                        <li><b>Expressão Discreta</b>: $Var(X) = \sum_i x_i^2 P(X = x_i) - \mu^2$.</li>
+                        <li><b>Expressão Contínua</b>: $Var(X) = \int_{-\infty}^{+\infty} x^2 f_X(x) \, dx - \mu^2$.</li>
+                    </ul>
                 </div>
 
-                O valor esperado (ou esperança matemática, denotado por $E(X)$ ou $\mu$) de uma variável aleatória contínua $X$ com f.d.p. $f(x)$ representa o seu centro de gravidade ou centro de massa da distribuição de probabilidades. É formalizado pela integração ponderada da variável em todo o seu suporte:
+                <div class="texto-livreAuto">
+                    <h4>Propriedades da Variância</h4>
+                </div>
 
-                <div class="equacao" id="equacao-58">
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Não-negatividade</b>: $Var(X) \ge 0$.</li>
+                        <li><b>Constante</b>: $Var(k) = 0$.</li>
+                        <li><b>Invariância por Translação</b>: $Var(X + k) = Var(X)$.</li>
+                        <li><b>Escala Quadrática</b>: $Var(aX + b) = a^2 Var(X)$.</li>
+                        <li><b>Soma de Variáveis Independentes</b>: Se $X$ e $Y$ forem independentes, $Var(X \pm Y) = Var(X) + Var(Y)$.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Momentos de uma Variável Aleatória</h2>
+                </div>
+
+                Os <b>momentos</b> constituem uma família de parâmetros que caraterizam globalmente a forma da distribuição de probabilidade. O momento de ordem $k \in \mathbb{N}$ em relação a um ponto constante $C$ é definido por $\mu_{k, C} = E[(X - C)^k]$.
+
+                <div class="tabela-container">
+                    <table id="tabela-1" class="tabela-frequencias">
+                        <caption><span class="rotulo-tabela"></span> - Momentos de uma Variável Aleatória</caption>
+                        <thead>
+                            <tr>
+                                <th>Tipo de Momento</th>
+                                <th>Ponto de Referência</th>
+                                <th>Expressão Geral</th>
+                                <th>Casos Notáveis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td scope="row">Ordinários (à Origem)</td>
+                                <td>$C = 0$</td>
+                                <td>$\mu_k' = \alpha_k = E[X^k]$</td>
+                                <td>$\mu_0' = 1$; $\mu_1' = E[X] = \mu$; $\mu_2' = E[X^2]$</td>
+                            </tr>
+                            <tr>
+                                <td scope="row">Centrados (à Média)</td>
+                                <td>$C = \mu$</td>
+                                <td>$\mu_k = E[(X - \mu)^k]$</td>
+                                <td>$\mu_0 = 1$; $\mu_1 = 0$; $\mu_2 = Var(X)$</td>
+                            </tr>
+                         </tbody>
+                    </table>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Teorema (Relações entre Momentos Centrais e Ordinários)</h4>
+                </div>
+
+                Desenvolvendo o binómio de Newton para $E[(X - \mu)^k]$:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>2.º Momento Central (Variância)</b>: $\mu_2 = \mu_2' - (\mu_1')^2$.</li>
+                        <li><b>3.º Momento Central</b>: $\mu_3 = \mu_3' - 3\mu_2'\mu_1' + 2(\mu_1')^3$ (usado no Coeficiente de Assimetria: $A = \frac{\mu_3}{\sigma^3}$).</li>
+                        <li><b>4.º Momento Central</b>: $\mu_4 = \mu_4' - 4\mu_3'\mu_1' + 6\mu_2'(\mu_1')^2 - 3(\mu_1')^4$ (usado na Curtose: $K = \frac{\mu_4}{\sigma^4}$).</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Exemplo Resolvido 1: Ciências Económicas e Empresariais (Caso Discreto)</h4>
+                </div>
+
+                <b>Enunciado</b>: O número de contratos de consultoria financeira celebrados diariamente por uma empresa de investimento é uma variável aleatória discreta $X$ com a seguinte função de probabilidade $p_X(x)$:
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>$x$ (Contratos)</th>
+                            <th>$0$</th>
+                            <th>$1$</th>
+                            <th>$2$</th>
+                            <th>$3$</th>
+                            <th>$4$</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>$p_X(x) = P(X = x)$</b></td>
+                            <td>$0{,}10$</td>
+                            <td>$0{,}30$</td>
+                            <td>$0{,}35$</td>
+                            <td>$0{,}15$</td>
+                            <td>$0{,}10$</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div>Determine: (1) validade de $p_X(x)$ e expressão da f.d.a. $F_X(x)$; (2) $E[X]$, $Var(X)$ e $\sigma_X$; (3) momentos $\mu_1', \mu_2'$ e $\mu_3$; e (4) quartis $Q_1, Q_2$ e $Q_3$.</div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Validação e f.d.a.</b>: Todos os $p_X(x_i) \ge 0$ e $\sum p_X(x_i) = 0{,}10 + 0{,}30 + 0{,}35 + 0{,}15 + 0{,}10 = 1{,}00$ (f.p. válida). A f.d.a. em escada é:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                F_X(x) = \begin{cases} 0 &amp; \text{se } x &lt; 0 \\ 0{,}10 &amp; \text{se } 0 \le x &lt; 1 \\ 0{,}40 &amp; \text{se } 1 \le x &lt; 2 \\ 0{,}75 &amp; \text{se } 2 \le x &lt; 3 \\ 0{,}90 &amp; \text{se } 3 \le x &lt; 4 \\ 1{,}00 &amp; \text{se } x \ge 4 \end{cases}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>2. Esperança, Variância e Desvio-Padrão</b>:
+                            $E[X] = \mu_1' = (0 \times 0{,}10) + (1 \times 0{,}30) + (2 \times 0{,}35) + (3 \times 0{,}15) + (4 \times 0{,}10) = \mathbf{1{,}85} \text{ contratos}$;
+                            $\mu_2' = E[X^2] = (0^2 \times 0{,}10) + (1^2 \times 0{,}30) + (2^2 \times 0{,}35) + (3^2 \times 0{,}15) + (4^2 \times 0{,}10) = \mathbf{4{,}65}$;
+                            $Var(X) = 4{,}65 - (1{,}85)^2 = 4{,}65 - 3{,}4225 = \mathbf{1{,}2275} \text{ contratos}^2$;
+                            $\sigma_X = \sqrt{1{,}2275} \approx \mathbf{1{,}1079} \text{ contratos}$.
+                        </li>
+                        <li>
+                            <b>3. Momentos</b>: $\mu_1' = 1{,}85$, $\mu_2' = 4{,}65$, $\mu_3' = (0^3 \times 0{,}10) + (1^3 \times 0{,}30) + (2^3 \times 0{,}35) + (3^3 \times 0{,}15) + (4^3 \times 0{,}10) = 13{,}55$, donde $\mu_3 = 13{,}55 - 3(4{,}65)(1{,}85) + 2(1{,}85)^3 = 13{,}55 - 25{,}8075 + 12{,}66325 = \mathbf{0{,}40575}$.
+                        </li>
+                        <li>
+                            <b>4. Quartis (via f.d.a.)</b>: $F_X(1) = 0{,}40 \ge 0{,}25 \implies Q_1 = \mathbf{1}$; $F_X(2) = 0{,}75 \ge 0{,}50 \implies Q_2 = \mathbf{2}$; $F_X(2) = 0{,}75 \ge 0{,}75 \implies Q_3 = \mathbf{2}$.
+                        </li>
+                    </ul>
+                </div>
+
+                <pre><code class="language-r"># --- Resolução Computacional em R: Exemplo Económicas (Caso Discreto) ---
+
+        # Definição do suporte e probabilidades
+        x &lt;- 0:4
+        p_x &lt;- c(0.10, 0.30, 0.35, 0.15, 0.10)
+
+        # 1. Validação e f.d.a.
+        cat("Soma das probabilidades:", sum(p_x), "\n")
+        F_x &lt;- cumsum(p_x)
+        names(F_x) &lt;- paste0("x&lt;=", x)
+        print("Função de Distribuição Acumulada nos pontos:")
+        print(F_x)
+
+        # 2. Esperança, Variância e Desvio-Padrão
+        E_X &lt;- sum(x * p_x)
+        E_X2 &lt;- sum((x^2) * p_x)
+        Var_X &lt;- E_X2 - (E_X)^2
+        sigma_X &lt;- sqrt(Var_X)
+
+        cat("\nEsperança E[X]:", E_X, "contratos\n")
+        cat("Segundo momento ordinário E[X^2]:", E_X2, "\n")
+        cat("Variância Var(X):", Var_X, "\n")
+        cat("Desvio-Padrão sigma_X:", round(sigma_X, 4), "\n")
+
+        # 3. Terceiro momento central mu_3
+        E_X3 &lt;- sum((x^3) * p_x)
+        mu_3 &lt;- sum(((x - E_X)^3) * p_x)
+        cat("Terceiro momento central mu_3:", round(mu_3, 5), "\n")
+
+        # 4. Cálculo dos Quartis
+        Q1 &lt;- x[which(F_x &gt;= 0.25)[1]]
+        Q2_Mediana &lt;- x[which(F_x &gt;= 0.50)[1]]
+        Q3 &lt;- x[which(F_x &gt;= 0.75)[1]]
+        cat("Q1:", Q1, "| Q2 (Mediana):", Q2_Mediana, "| Q3:", Q3, "\n")</code></pre>
+
+                <div class="texto-livreAuto">
+                    <h4>3.2. Exemplo Resolvido 2: Ciências da Saúde (Caso Contínuo)</h4>
+                </div>
+
+                <b>Enunciado</b>: O tempo de recuperação $X$ (em dias) de pacientes submetidos a um procedimento dermatológico cirúrgico é uma variável aleatória contínua com a seguinte função densidade de probabilidade $f_X(x)$:
+
+                <div class="equacao">
                     \begin{equation}
-                    E(X) = \mu = \int_{-\infty}^{+\infty} x \cdot f(x) \, dx
+                    f_X(x) = \begin{cases} \frac{3}{8} x^2 &amp; \text{se } 0 \le x \le 2 \\ 0 &amp; \text{caso contrário} \end{cases}
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
 
-                A variância, denotada por $\text{Var}(X)$ ou $\sigma^2$, quantifica o grau de dispersão da massa de probabilidade em redor do valor esperado $\mu$. Define-se como o segundo momento central e pode ser calculada operacionalmente pela expressão simplificada:
+                <div>Determine: (1) validade de $f_X(x)$ e expressão da f.d.a. $F_X(x)$; (2) $E[X]$, $Var(X)$ e $\sigma_X$; (3) momentos $\mu_1', \mu_2'$ e $\mu_3$; e (4) Mediana ($m_X$) e $1.^\text{o}$ Quartil ($Q_1$).</div>
 
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    \text{Var}(X) = \sigma^2 = E\left[(X - \mu)^2\right] = \int_{-\infty}^{+\infty} (x - \mu)^2 \cdot f(x) \, dx = \int_{-\infty}^{+\infty} x^2 \cdot f(x) \, dx - \mu^2
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Validação e f.d.a.</b>: Para $x \in [0, 2]$, $f_X(x) = \frac{3}{8} x^2 \ge 0$ e $\int_{0}^{2} \frac{3}{8} x^2 \, dx = \left[ \frac{x^3}{8} \right]_0^2 = \mathbf{1}$. Integrando em $[0, x]$ obtém-se $F_X(x) = \frac{x^3}{8}$ para $x \in [0, 2]$ ($0$ para $x &lt; 0$ e $1$ para $x &gt; 2$).
+                        </li>
+                        <li>
+                            <b>2. Esperança, Variância e Desvio-Padrão</b>:
+                            $E[X] = \frac{3}{8} \int_{0}^{2} x^3 \, dx = \frac{3}{8} \left[ \frac{x^4}{4} \right]_0^2 = \frac{48}{32} = \mathbf{1{,}5} \text{ dias}$;
+                            $\mu_2' = E[X^2] = \frac{3}{8} \int_{0}^{2} x^4 \, dx = \frac{3}{8} \left[ \frac{x^5}{5} \right]_0^2 = \frac{12}{5} = \mathbf{2{,}4}$;
+                            $Var(X) = 2{,}4 - (1{,}5)^2 = \mathbf{0{,}15} \text{ dias}^2$;
+                            $\sigma_X = \sqrt{0{,}15} \approx \mathbf{0{,}3873} \text{ dias}$.
+                        </li>
+                        <li>
+                            <b>3. Momentos</b>: $\mu_3' = \frac{3}{8} \int_{0}^{2} x^5 \, dx = \frac{3}{8} \left[ \frac{x^6}{6} \right]_0^2 = 4$, donde $\mu_3 = 4 - 3(2{,}4)(1{,}5) + 2(1{,}5)^3 = 4 - 10{,}8 + 6{,}75 = \mathbf{-0{,}05}$.
+                        </li>
+                        <li>
+                            <b>4. Quantis Analíticos</b>:
+                            Mediana ($m_X$): $\frac{m_X^3}{8} = 0{,}50 \iff m_X^3 = 4 \iff m_X = \sqrt[3]{4} \approx \mathbf{1{,}5874} \text{ dias}$;
+                            $1.^\text{o}$ Quartil ($Q_1$): $\frac{Q_1^3}{8} = 0{,}25 \iff Q_1^3 = 2 \iff Q_1 = \sqrt[3]{2} \approx \mathbf{1{,}2599} \text{ dias}$.
+                        </li>
+                    </ul>
                 </div>
 
-                O desvio-padrão $\sigma$ é obtido pela raiz quadrada positiva da variância ($\sigma = \sqrt{\text{Var}(X)}$), garantindo uma medida de dispersão expressa nas mesmas unidades da variável $X$.
+                <pre><code class="language-r"># --- Resolução Computacional em R: Exemplo Saúde (Caso Contínuo) ---
+
+        # Definição da f.d.p. e f.d.a.
+        f_X &lt;- function(x) { ifelse(x &gt;= 0 &amp; x &lt;= 2, (3/8) * x^2, 0) }
+        F_X &lt;- function(x) { ifelse(x &lt; 0, 0, ifelse(x &gt; 2, 1, (x^3)/8)) }
+
+        # 1. Validação por integração numérica
+        int_total &lt;- integrate(f_X, 0, 2)$value
+        cat("Integral total da f.d.p.:", int_total, "\n")
+
+        # 2. Esperança e Variância via integração numérica
+        E_X &lt;- integrate(function(x) x * f_X(x), 0, 2)$value
+        E_X2 &lt;- integrate(function(x) (x^2) * f_X(x), 0, 2)$value
+        Var_X &lt;- E_X2 - (E_X)^2
+        sigma_X &lt;- sqrt(Var_X)
+
+        cat("Esperança E[X]:", E_X, "dias\n")
+        cat("E[X^2]:", E_X2, "\n")
+        cat("Variância Var(X):", Var_X, "\n")
+        cat("Desvio-Padrão sigma_X:", round(sigma_X, 4), "\n")
+
+        # 3. Momentos
+        E_X3 &lt;- integrate(function(x) (x^3) * f_X(x), 0, 2)$value
+        mu_3 &lt;- integrate(function(x) ((x - E_X)^3) * f_X(x), 0, 2)$value
+        cat("mu_3 (terceiro momento central):", round(mu_3, 5), "\n")
+
+        # 4. Cálculo dos Quantis Analíticos / Inversão da f.d.a.
+        mediana &lt;- 4^(1/3)
+        Q1 &lt;- 2^(1/3)
+        cat("1º Quartil Q1:", round(Q1, 4), "dias\n")
+        cat("Mediana (Q2):", round(mediana, 4), "dias\n")</code></pre>
+
+                <div class="texto-livreAuto">
+                    <h2>4. Exercícios Propostos (Por Resolver)</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Exercício Proposto 1 — Ciências Económicas e Empresariais</b>: Uma empresa de telecomunicações analisa a quantidade diária $X$ de novos serviços contratados por pequenas e médias empresas, cuja função de distribuição acumulada $F_X(x)$ é:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                F_X(x) = \begin{cases} 0 &amp; \text{se } x &lt; 0 \\ 0{,}15 &amp; \text{se } 0 \le x &lt; 1 \\ 0{,}45 &amp; \text{se } 1 \le x &lt; 2 \\ 0{,}80 &amp; \text{se } 2 \le x &lt; 3 \\ 1{,}00 &amp; \text{se } x \ge 3 \end{cases}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            <div>(1) Reconstrua a função de probabilidade $p_X(x) = P(X = x)$ para todo o suporte de $X$; (2) Calcule a esperança matemática $E[X]$ e a variância $Var(X)$; (3) Determine o valor do $1.^\text{o}$ Quartil ($Q_1$) e da Mediana ($Q_2$).</div>
+                        </li>
+                        <li>
+                            <b>Exercício Proposto 2 — Ciências da Saúde</b>: A concentração $X$ (em $\mu\text{g/mL}$) de um agente ativo na corrente sanguínea de um paciente, $t$ horas após a administração intravenosa, é modelada como uma variável aleatória contínua com f.d.p.:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                f_X(x) = \begin{cases} k(2 - x) &amp; \text{se } 0 \le x \le 2 \\ 0 &amp; \text{caso contrário} \end{cases}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            <div>(1) Determine a constante de normalização $k$ para que $f_X(x)$ seja uma f.d.p. legítima; (2) Deduza a expressão da função de distribuição acumulada $F_X(x)$; (3) Calcule a concentração média esperada $E[X]$ e o respetivo desvio-padrão $\sigma_X$; (4) Determine analiticamente a Mediana da concentração do agente ativo.</div>
+                        </li>
+                    </ul>
+                </div>
 
             </div>
         </section>
@@ -5423,6 +5610,977 @@
                         </li>
                     </ul>
                 </div>
+            </div>
+        </section>
+
+        <section id="distribuicoes-conjuntas-e-condicionais" class="conteudo-seccao" data-grupo="estat-probabilidades" data-capitulo="23">
+            <h2>DISTRIBUIÇÕES CONJUNTAS E CONDICIONAIS</h2>
+            <div class="texto-livreAuto">
+
+                <div class="texto-livreAuto">
+                    <h2>Introdução</h2>
+                </div>
+
+                Na análise estatística de fenómenos complexos, a observação isolada de variáveis aleatórias unidimensionais revela-se frequentemente insuficiente para compreender a estrutura subjacente aos dados. Em áreas como as Ciências Económicas e as Ciências da Saúde, os fenómenos são inerentemente multidimensionais: o comportamento do consumo de uma família depende simultaneamente do rendimento e do nível de taxa de juro; do mesmo modo, a resposta terapêutica de um paciente correlaciona-se com a dosagem administrada do fármaco e a sua taxa de metabolização hepática.
+
+                O estudo das <b>distribuições conjuntas</b> estende o cálculo de probabilidades ao espaço euclidiano multidimensional $\mathbb{R}^n$ (com especial relevo para o caso bidimensional $\mathbb{R}^2$), permitindo modelar a ocorrência simultânea de duas ou mais variáveis aleatórias. A partir do modelo conjunto, deduzem-se as <b>distribuições marginais</b>, que descrevem o comportamento individual de cada variável, e as <b>distribuições condicionais</b>, que reavaliam a incerteza de uma variável dado o conhecimento do valor assumido por outra. A comparação entre distribuições condicionais e marginais estabelece a base formal para definir a independência estocástica entre variáveis aleatórias.
+
+                <div class="texto-livreAuto">
+                    <h2>3.1. Distribuições Conjuntas de Variáveis Aleatórias</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Vetor Aleatório Bidimensional e f.d.a. Conjunta</h4>
+                </div>
+
+                Seja $(\Omega, \mathcal{A}, P)$ um espaço de probabilidade. Um <b>vetor aleatório bidimensional</b> (ou par aleatório) é uma aplicação mensurável $(X, Y): \Omega \longrightarrow \mathbb{R}^2$ que associa a cada elemento do espaço amostral $\omega \in \Omega$ um par ordenado de números reais $(X(\omega), Y(\omega)) \in \mathbb{R}^2$.
+
+                <blockquote>
+                    <b><g>Função de Distribuição Acumulada Conjunta (f.d.a. Conjunta)</g></b>: A função de distribuição acumulada conjunta de um par aleatório $(X, Y)$, denotada por $F_{X,Y}(x, y)$, é a função real definida sobre $\mathbb{R}^2$ dada por:
+
+                    <div class="equacao">
+                        \begin{equation}
+                        F_{X,Y}(x, y) = P(X \le x,\, Y \le y), \quad \forall (x, y) \in \mathbb{R}^2
+                        \end{equation}
+                        <span class="rotulo-equacao"></span>
+                    </div>
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h5>Propriedades Fundamentais da f.d.a. Conjunta</h5>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Limites do Contradomínio</b>: $0 \le F_{X,Y}(x, y) \le 1, \quad \forall (x, y) \in \mathbb{R}^2$.</li>
+                        <li><b>Monotonicidade</b>: $F_{X,Y}(x, y)$ é uma função monotótona não decrescente em cada uma das variáveis isoladamente.</li>
+                        <li><b>Comportamento Limite nos Infinitos</b>: $\lim_{x \to -\infty} F_{X,Y}(x, y) = 0$, $\lim_{y \to -\infty} F_{X,Y}(x, y) = 0$ e $\lim_{x \to +\infty,\, y \to +\infty} F_{X,Y}(x, y) = 1$.</li>
+                        <li><b>Continuidade à Direita</b>: $F_{X,Y}(x, y)$ é contínua à direita em relação a cada uma das variáveis.</li>
+                        <li>
+                            <b>Teorema da Probabilidade no Retângulo</b>: Para quaisquer constantes $x_1 &lt; x_2$ e $y_1 &lt; y_2$, a probabilidade de o par $(X, Y)$ pertencer ao retângulo $(x_1, x_2] \times (y_1, y_2]$ é dada por:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P(x_1 &lt; X \le x_2,\, y_1 &lt; Y \le y_2) = F_{X,Y}(x_2, y_2) - F_{X,Y}(x_2, y_1) - F_{X,Y}(x_1, y_2) + F_{X,Y}(x_1, y_1)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Par Aleatório Discreto Bidimensional</h4>
+                </div>
+
+                Diz-se que $(X, Y)$ é um <b>par aleatório discreto</b> se o seu contradomínio $R_{X,Y}$ for um conjunto finito ou infinito numerável de pontos do plano $\mathbb{R}^2$. A <b>função de probabilidade conjunta (f.p. conjunta)</b> ou função massa de probabilidade conjunta é a função $p_{X,Y}(x, y) = P(X = x, Y = y)$, satisfazendo:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Não-negatividade</b>: $p_{X,Y}(x_i, y_j) \ge 0, \quad \forall (x_i, y_j) \in R_{X,Y}$.</li>
+                        <li><b>Normalização Global</b>: $\sum_{i} \sum_{j} p_{X,Y}(x_i, y_j) = 1$.</li>
+                        <li>
+                            <b>f.d.a. Conjunta</b>: Obtém-se através do somatório duplo acumulado:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                F_{X,Y}(x, y) = \sum_{x_i \le x} \sum_{y_j \le y} p_{X,Y}(x_i, y_j)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Par Aleatório Contínuo Bidimensional</h4>
+                </div>
+
+                Diz-se que $(X, Y)$ é um <b>par aleatório contínuo</b> se existir uma função não-negativa $f_{X,Y}(x, y)$, designada por <b>função densidade de probabilidade conjunta (f.d.p. conjunta)</b>, tal que a f.d.a. conjunta possa ser expressa na forma integral dupla:
+
+                <div class="equacao">
+                    \begin{equation}
+                    F_{X,Y}(x, y) = \int_{-\infty}^x \int_{-\infty}^y f_{X,Y}(u, v) \, dv \, du, \quad \forall (x, y) \in \mathbb{R}^2
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Não-negatividade</b>: $f_{X,Y}(x, y) \ge 0, \quad \forall (x, y) \in \mathbb{R}^2$.</li>
+                        <li><b>Normalização Global</b>: $\int_{-\infty}^{+\infty} \int_{-\infty}^{+\infty} f_{X,Y}(x, y) \, dx \, dy = 1$.</li>
+                        <li>
+                            <b>Cálculo de Probabilidade em Regiões Limitadas $A \subset \mathbb{R}^2$</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P((X, Y) \in A) = \iint_A f_{X,Y}(x, y) \, dx \, dy
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Diferenciação</b>: Nos pontos de continuidade da f.d.p. conjunta, $f_{X,Y}(x, y) = \frac{\partial^2 F_{X,Y}(x, y)}{\partial x \partial y}$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>3.2. Distribuições Marginais</h2>
+                </div>
+
+                Dado um par aleatório $(X, Y)$, as <b>distribuições marginais</b> descrevem o comportamento probabilístico individual da variável $X$ (desconsiderando os valores de $Y$) e da variável $Y$ (desconsiderando os valores de $X$).
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Natureza do Par</th>
+                            <th>Distribuição Marginal de $X$</th>
+                            <th>Distribuição Marginal de $Y$</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Caso Discreto</b></td>
+                            <td>$p_X(x_i) = P(X = x_i) = \sum_{j} p_{X,Y}(x_i, y_j)$</td>
+                            <td>$p_Y(y_j) = P(Y = y_j) = \sum_{i} p_{X,Y}(x_i, y_j)$</td>
+                        </tr>
+                        <tr>
+                            <td><b>Caso Contínuo</b></td>
+                            <td>$f_X(x) = \int_{-\infty}^{+\infty} f_{X,Y}(x, y) \, dy$</td>
+                            <td>$f_Y(y) = \int_{-\infty}^{+\infty} f_{X,Y}(x, y) \, dx$</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div><b>f.d.a. Marginais</b>: Relacionam-se diretamente com a f.d.a. conjunta nos limites: $F_X(x) = \lim_{y \to +\infty} F_{X,Y}(x, y) = F_{X,Y}(x, +\infty)$ e $F_Y(y) = \lim_{x \to +\infty} F_{X,Y}(x, y) = F_{X,Y}(+\infty, y)$.</div>
+
+                <div class="texto-livreAuto">
+                    <h2>3.3. Distribuições Condicionais</h2>
+                </div>
+
+                As <b>distribuições condicionais</b> avaliam a estrutura probabilística de uma variável aleatória sabendo que a outra variável assumiu um determinado valor fixo.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Caso Discreto</b>: Sendo $p_Y(y_j) = P(Y = y_j) &gt; 0$, a função de probabilidade condicionada de $X$ dado $Y = y_j$ é:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                p_{X|Y}(x_i \mid y_j) = P(X = x_i \mid Y = y_j) = \frac{p_{X,Y}(x_i, y_j)}{p_Y(y_j)}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Caso Contínuo</b>: Sendo $f_Y(y) &gt; 0$ e $f_X(x) &gt; 0$, as funções densidade de probabilidade condicionadas são:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                f_{X|Y}(x \mid y) = \frac{f_{X,Y}(x, y)}{f_Y(y)} \quad \text{e} \quad f_{Y|X}(y \mid x) = \frac{f_{X,Y}(x, y)}{f_X(x)}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Esperança Matemática Condicionada e Leis Associadas</h4>
+                </div>
+
+                O <b>valor esperado condicionado</b> de $X$ dado $Y = y$ é o centro de gravidade da distribuição condicionada: $E[X \mid Y = y_j] = \sum_i x_i \cdot p_{X|Y}(x_i \mid y_j)$ (caso discreto) e $E[X \mid Y = y] = \int_{-\infty}^{+\infty} x \cdot f_{X|Y}(x \mid y) \, dx$ (caso contínuo).
+
+                <blockquote>
+                    <b><g>Teorema (Lei das Expectativas Iteradas / Lei da Esperança Total)</g></b>: Seja $X$ uma variável aleatória com esperança finita. A esperança matemática da esperança condicionada $E[X \mid Y]$ (que é ela própria uma variável aleatória função de $Y$) é rigorosamente igual à esperança incondicional de $X$:
+
+                    <div class="equacao">
+                        \begin{equation}
+                        E\left[ E[X \mid Y] \right] = E[X]
+                        \end{equation}
+                        <span class="rotulo-equacao"></span>
+                    </div>
+                </blockquote>
+
+                <b>Demonstração (para o caso contínuo)</b>: Pela definição de valor esperado de uma função de variável aleatória, substituindo $E[X \mid Y = y]$ e aplicando o Teorema de Fubini:
+
+                <div class="equacao">
+                    \begin{equation}
+                    E\left[ E[X \mid Y] \right] = \int_{-\infty}^{+\infty} \left[ \int_{-\infty}^{+\infty} x \cdot \frac{f_{X,Y}(x, y)}{f_Y(y)} \, dx \right] f_Y(y) \, dy = \int_{-\infty}^{+\infty} x \left[ \int_{-\infty}^{+\infty} f_{X,Y}(x, y) \, dy \right] dx = \int_{-\infty}^{+\infty} x \cdot f_X(x) \, dx = E[X] \quad \blacksquare
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Teorema (Lei da Variância Total)</b>: A variância incondicional de $X$ decompõe-se na soma da média das variâncias condicionadas com a variância das médias condicionadas:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                Var(X) = E\left[ Var(X \mid Y) \right] + Var\left( E[X \mid Y] \right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>3.4. Independência de Variáveis Aleatórias</h2>
+                </div>
+
+                Duas variáveis aleatórias $X$ e $Y$ dizem-se <b>estocasticamente independentes</b> (denotado por $X \perp\!\!\!\perp Y$) se e só se a f.d.a. conjunta se fatorizar perfeitamente no produto das f.d.a. marginais para todos os pontos do plano $\mathbb{R}^2$:
+
+                <div class="equacao">
+                    \begin{equation}
+                    F_{X,Y}(x, y) = F_X(x) \cdot F_Y(y), \quad \forall (x, y) \in \mathbb{R}^2
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Critério para Variáveis Discretas</b>: $p_{X,Y}(x_i, y_j) = p_X(x_i) \cdot p_Y(y_j), \quad \forall (x_i, y_j) \in R_{X,Y}$, ou equivalentemente $p_{X|Y}(x_i \mid y_j) = p_X(x_i), \quad \forall x_i, y_j$.</li>
+                        <li><b>Critério para Variáveis Contínuas</b>: $f_{X,Y}(x, y) = f_X(x) \cdot f_Y(y), \quad \forall (x, y) \in \mathbb{R}^2$.</li>
+                    </ul>
+                </div>
+
+                <blockquote>
+                    <b><g>Lema da Fatoração do Suporte e Dependência de Fronteira</g></b>: Para que duas variáveis contínuas sejam independentes, é condição necessária que o suporte do par aleatório seja um retângulo cartesiano do tipo $R_{X,Y} = (a, b) \times (c, d)$. Se o suporte contiver restrições cruzadas entre as variáveis (por exemplo, $0 &lt; x &lt; y &lt; 1$), as variáveis são obrigatoriamente dependentes, mesmo que a expressão algébrica de $f_{X,Y}(x, y)$ pareça separável em termos de $x$ e $y$.
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h2>3.5. Exemplos Resolvidos com Implementação Computacional em R</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Exemplo Resolvido 1: Ciências Económicas e Empresariais (Caso Discreto)</h4>
+                </div>
+
+                <b>Enunciado</b>: Um fundo de investimento analisa o desempenho de carteiras de ativos segundo duas variáveis aleatórias discretas: $X$, número de projetos de inovação aprovados no trimestre ($R_X = \{0, 1, 2\}$), e $Y$, nível de volatilidade do mercado financeiro ($R_Y = \{1, 2\}$, em que $1$ representa Baixa Volatilidade e $2$ representa Alta Volatilidade), com função de probabilidade conjunta $p_{X,Y}(x, y)$:
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>$X \backslash Y$</th>
+                            <th>$1$ (Baixa)</th>
+                            <th>$2$ (Alta)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>$0$</b></td>
+                            <td>$0{,}10$</td>
+                            <td>$0{,}05$</td>
+                        </tr>
+                        <tr>
+                            <td><b>$1$</b></td>
+                            <td>$0{,}20$</td>
+                            <td>$0{,}25$</td>
+                        </tr>
+                        <tr>
+                            <td><b>$2$</b></td>
+                            <td>$0{,}15$</td>
+                            <td>$0{,}25$</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div>Determine: (1) validade de $p_{X,Y}(x, y)$, distribuições marginais e valores esperados $E[X]$ e $E[Y]$; (2) f.p. condicionada $p_{X|Y}(x \mid 2)$ e esperança condicionada $E[X \mid Y = 2]$; e (3) independência estocástica entre $X$ e $Y$.</div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Validação, Marginais e Esperanças</b>: Soma total $\sum_i \sum_j p_{X,Y}(x_i, y_j) = 0{,}10 + 0{,}05 + 0{,}20 + 0{,}25 + 0{,}15 + 0{,}25 = 1{,}00$ (válida).
+                            f.p. Marginal de $X$: $p_X(0) = 0{,}10 + 0{,}05 = \mathbf{0{,}15}$; $p_X(1) = 0{,}20 + 0{,}25 = \mathbf{0{,}45}$; $p_X(2) = 0{,}15 + 0{,}25 = \mathbf{0{,}40}$.
+                            f.p. Marginal de $Y$: $p_Y(1) = 0{,}10 + 0{,}20 + 0{,}15 = \mathbf{0{,}45}$; $p_Y(2) = 0{,}05 + 0{,}25 + 0{,}25 = \mathbf{0{,}55}$.
+                            Valores Esperados: $E[X] = (0 \times 0{,}15) + (1 \times 0{,}45) + (2 \times 0{,}40) = \mathbf{1{,}25} \text{ projetos}$; $E[Y] = (1 \times 0{,}45) + (2 \times 0{,}55) = \mathbf{1{,}55}$.
+                        </li>
+                        <li>
+                            <b>2. Distribuição e Esperança Condicionada ($X \mid Y = 2$)</b>: Com $p_Y(2) = 0{,}55$, tem-se $p_{X|Y}(0 \mid 2) = \frac{0{,}05}{0{,}55} = \frac{1}{11} \approx \mathbf{0{,}0909}$, $p_{X|Y}(1 \mid 2) = \frac{0{,}25}{0{,}55} = \frac{5}{11} \approx \mathbf{0{,}4545}$ e $p_{X|Y}(2 \mid 2) = \frac{0{,}25}{0{,}55} = \frac{5}{11} \approx \mathbf{0{,}4545}$. Logo:
+                            $E[X \mid Y = 2] = \left(0 \times \frac{1}{11}\right) + \left(1 \times \frac{5}{11}\right) + \left(2 \times \frac{5}{11}\right) = \frac{15}{11} \approx \mathbf{1{,}3636} \text{ projetos}$.
+                        </li>
+                        <li>
+                            <b>3. Teste de Independência Estocástica</b>: Para $(0, 1)$, $p_{X,Y}(0, 1) = 0{,}10 \neq p_X(0) \cdot p_Y(1) = 0{,}15 \times 0{,}45 = 0{,}0675$. Como a condição falha, as variáveis $X$ e $Y$ são <b>estocasticamente dependentes</b>.
+                        </li>
+                    </ul>
+                </div>
+
+                <pre><code class="language-r"># ==============================================================================
+        # RESOLUÇÃO COMPUTACIONAL EM R - EXEMPLO 1 (DISCRETO / ECONÓMICAS)
+        # ==============================================================================
+
+        # 1. Definição da Matriz de Probabilidade Conjunta
+        # Linhas: X (0, 1, 2) | Colunas: Y (1, 2)
+        p_conjunta &lt;- matrix(c(0.10, 0.05,
+                            0.20, 0.25,
+                            0.15, 0.25),
+                            nrow = 3, ncol = 2, byrow = TRUE)
+        rownames(p_conjunta) &lt;- c("X=0", "X=1", "X=2")
+        colnames(p_conjunta) &lt;- c("Y=1", "Y=2")
+
+        cat("--- Matriz de Probabilidade Conjunta ---\n")
+        print(p_conjunta)
+        cat("Soma Global de Probabilidades:", sum(p_conjunta), "\n\n")
+
+        # 2. Distribuições Marginais e Esperanças
+        p_X &lt;- rowSums(p_conjunta)
+        p_Y &lt;- colSums(p_conjunta)
+
+        val_X &lt;- c(0, 1, 2)
+        val_Y &lt;- c(1, 2)
+
+        E_X &lt;- sum(val_X * p_X)
+        E_Y &lt;- sum(val_Y * p_Y)
+
+        cat("--- Distribuição Marginal de X ---\n")
+        print(p_X)
+        cat("E[X] =", E_X, "projetos\n\n")
+
+        cat("--- Distribuição Marginal de Y ---\n")
+        print(p_Y)
+        cat("E[Y] =", E_Y, "\n\n")
+
+        # 3. Distribuição e Esperança Condicionada (X | Y = 2)
+        p_X_dado_Y2 &lt;- p_conjunta[, "Y=2"] / p_Y["Y=2"]
+        E_X_dado_Y2 &lt;- sum(val_X * p_X_dado_Y2)
+
+        cat("--- Distribuição Condicionada p(X | Y=2) ---\n")
+        print(round(p_X_dado_Y2, 4))
+        cat("E[X | Y=2] =", round(E_X_dado_Y2, 4), "projetos\n\n")
+
+        # 4. Teste de Independência Estocástica
+        p_indep_teorica &lt;- outer(p_X, p_Y)
+        is_independent &lt;- all(abs(p_conjunta - p_indep_teorica) &lt; 1e-9)
+
+        cat("--- Matriz Teórica Sob Independência P(X)*P(Y) ---\n")
+        print(p_indep_teorica)
+        cat("\nAs variáveis X e Y são independentes?", is_independent, "\n")</code></pre>
+
+                <div class="texto-livreAuto">
+                    <h4>Exemplo Resolvido 2: Ciências da Saúde (Caso Contínuo)</h4>
+                </div>
+
+                <b>Enunciado</b>: Num ensaio farmacocinético, avalia-se a relação entre a concentração plasmática de um agente imunomodulador $X$ (em $\text{mg/dL}$) e o tempo de resposta celular $Y$ (em horas), com função densidade de probabilidade conjunta:
+
+                <div class="equacao">
+                    \begin{equation}
+                    f_{X,Y}(x, y) = \begin{cases} c(x + 2y) &amp; \text{se } 0 \le x \le 1 \text{ e } 0 \le y \le 1 \\ 0 &amp; \text{caso contrário} \end{cases}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div>Determine: (1) constante de normalização $c$ e densidade conjunta final; (2) densidades marginais $f_X(x)$ e $f_Y(y)$; (3) densidade condicionada $f_{Y|X}(y \mid 0{,}5)$ e esperança condicionada $E[Y \mid X = 0{,}5]$; e (4) independência entre $X$ e $Y$.</div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Normalização da f.d.p. Conjunta</b>: Pela condição $\int_0^1 \int_0^1 c(x + 2y) \, dx \, dy = 1$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                c \int_0^1 \left[ \frac{x^2}{2} + 2xy \right]_{x=0}^{x=1} dy = c \int_0^1 \left( \frac{1}{2} + 2y \right) dy = c \left[ \frac{y}{2} + y^2 \right]_0^1 = \frac{3}{2} c = 1 \implies \mathbf{c = \frac{2}{3}}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            <div>Logo, $f_{X,Y}(x, y) = \frac{2}{3}(x + 2y)$ para $0 \le x \le 1,\, 0 \le y \le 1$ (e $0$ caso contrário).</div>
+                        </li>
+                        <li>
+                            <b>2. Densidades Marginais</b>:
+                            $f_X(x) = \int_0^1 \frac{2}{3}(x + 2y) \, dy = \frac{2}{3} \left[ xy + y^2 \right]_{y=0}^{y=1} = \mathbf{\frac{2}{3}(x + 1)}$ ($0 \le x \le 1$);
+                            $f_Y(y) = \int_0^1 \frac{2}{3}(x + 2y) \, dx = \frac{2}{3} \left[ \frac{x^2}{2} + 2xy \right]_{x=0}^{x=1} = \mathbf{\frac{1}{3}(1 + 4y)}$ ($0 \le y \le 1$).
+                        </li>
+                        <li>
+                            <b>3. Densidade e Esperança Condicionada ($Y \mid X = 0{,}5$)</b>: Com $f_X(0{,}5) = \frac{2}{3}(0{,}5 + 1) = 1$, obtém-se $f_{Y|X}(y \mid 0{,}5) = \frac{\frac{2}{3}(0{,}5 + 2y)}{1} = \mathbf{\frac{1}{3}(1 + 4y)}$ para $0 \le y \le 1$, donde:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                E[Y \mid X = 0{,}5] = \int_0^1 y \cdot \frac{1}{3}(1 + 4y) \, dy = \frac{1}{3} \left[ \frac{y^2}{2} + \frac{4y^3}{3} \right]_0^1 = \frac{1}{3} \left( \frac{11}{6} \right) = \mathbf{\frac{11}{18} \approx 0{,}6111} \text{ horas}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>4. Teste de Independência Estocástica</b>: Como $f_X(x) \cdot f_Y(y) = \frac{2}{9}(x + 1)(1 + 4y) = \frac{2}{9}(x + 4xy + 1 + 4y) \neq f_{X,Y}(x, y)$, conclui-se que $X$ e $Y$ são <b>estocasticamente dependentes</b>.
+                        </li>
+                    </ul>
+                </div>
+
+                <pre><code class="language-r"># ==============================================================================
+        # RESOLUÇÃO COMPUTACIONAL EM R - EXEMPLO 2 (CONTÍNUO / SAÚDE)
+        # ==============================================================================
+
+        # 1. Definição da f.d.p. Conjunta do Par (X, Y)
+        f_conjunta &lt;- function(x, y) {
+        ifelse(x &gt;= 0 &amp; x &lt;= 1 &amp; y &gt;= 0 &amp; y &lt;= 1, (2/3) * (x + 2*y), 0)
+        }
+
+        # Validação da Normalização via Integração Numérica Dupla
+        int_I &lt;- integrate(function(y) {
+        sapply(y, function(y_i) {
+            integrate(function(x) f_conjunta(x, y_i), 0, 1)$value
+        })
+        }, 0, 1)$value
+
+        cat("Integral Dupla da f.d.p. Conjunta:", int_I, "\n\n")
+
+        # 2. Definição Analítica das Densidades Marginais
+        f_X &lt;- function(x) { ifelse(x &gt;= 0 &amp; x &lt;= 1, (2/3) * (x + 1), 0) }
+        f_Y &lt;- function(y) { ifelse(y &gt;= 0 &amp; y &lt;= 1, (1/3) * (1 + 4*y), 0) }
+
+        # 3. Densidade e Esperança Condicionada (Y | X = 0.5)
+        f_Y_dado_X05 &lt;- function(y) {
+        f_conjunta(0.5, y) / f_X(0.5)
+        }
+
+        E_Y_dado_X05 &lt;- integrate(function(y) y * f_Y_dado_X05(y), 0, 1)$value
+
+        cat("--- Resultado Condicionado (Y | X = 0.5) ---\n")
+        cat("E[Y | X = 0.5] (Numérico) :", round(E_Y_dado_X05, 4), "horas\n")
+        cat("E[Y | X = 0.5] (Teórico 11/18):", round(11/18, 4), "horas\n\n")
+
+        # 4. Teste Numérico de Independência no ponto (0.5, 0.5)
+        val_conjunta &lt;- f_conjunta(0.5, 0.5)
+        val_prod_marginais &lt;- f_X(0.5) * f_Y(0.5)
+
+        cat("--- Teste de Independência em (0.5, 0.5) ---\n")
+        cat("f_XY(0.5, 0.5) =", val_conjunta, "\n")
+        cat("f_X(0.5) * f_Y(0.5) =", round(val_prod_marginais, 4), "\n")
+        cat("São Independentes?", abs(val_conjunta - val_prod_marginais) &lt; 1e-9, "\n")</code></pre>
+
+                <div class="texto-livreAuto">
+                    <h2>3.6. Exercícios Propostos (Por Resolver)</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Exercício Proposto 1 — Ciências Económicas e Empresariais (Caso Contínuo)</b>: Uma empresa de logística modela a despesa operacional diária de manutenção $X$ (em milhares de euros) e a receita líquida obtida por fretes $Y$ (em milhares de euros) através do par aleatório contínuo $(X, Y)$ com f.d.p. conjunta:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                f_{X,Y}(x, y) = \begin{cases} k \cdot x \cdot y &amp; \text{se } 0 \le x \le 2 \text{ e } 0 \le y \le 1 \\ 0 &amp; \text{caso contrário} \end{cases}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            <div>(1) Calcule o valor da constante $k$ para que $f_{X,Y}(x, y)$ seja uma f.d.p. legítima; (2) Deduza as funções densidade de probabilidade marginais $f_X(x)$ e $f_Y(y)$; (3) Calcule $P(X &gt; 1, Y &lt; 0{,}5)$; (4) Avalie se $X$ e $Y$ são variáveis estocasticamente independentes; (5) Determine a densidade condicionada $f_{Y|X}(y \mid 1{,}5)$ e calcule $E[Y \mid X = 1{,}5]$.</div>
+                        </li>
+                        <li>
+                            <b>Exercício Proposto 2 — Ciências da Saúde (Caso Discreto)</b>: Uma equipa de enfermagem de um centro cirúrgico registou o número de episódios de dor pós-operatória aguda $X$ ($R_X = \{0, 1, 2\}$) e o nível de dosagem do analgésico administrado $Y$ ($R_Y = \{1, 2, 3\}$, em unidades de dosagem), com distribuição conjunta:
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>$X \backslash Y$</th>
+                                        <th>$1$</th>
+                                        <th>$2$</th>
+                                        <th>$3$</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><b>$0$</b></td>
+                                        <td>$0{,}12$</td>
+                                        <td>$0{,}18$</td>
+                                        <td>$0{,}20$</td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>$1$</b></td>
+                                        <td>$0{,}10$</td>
+                                        <td>$0{,}15$</td>
+                                        <td>$0{,}05$</td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>$2$</b></td>
+                                        <td>$0{,}08$</td>
+                                        <td>$0{,}07$</td>
+                                        <td>$0{,}05$</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div>(1) Verifique se a tabela define uma distribuição de probabilidade conjunta válida; (2) Determine as distribuições marginais de $X$ e $Y$ e os respetivos valores esperados $E[X]$ e $E[Y]$; (3) Calcule a distribuição condicionada $p_{X|Y}(x \mid 3)$; (4) Calcule o número médio esperado de episódios de dor sob a dosagem máxima $E[X \mid Y = 3]$; (5) Investigue se $X$ é independente de $Y$.</div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="vetores-aleatorios-e-distribuicoes-multidimensionais" class="conteudo-seccao" data-grupo="estat-probabilidades" data-capitulo="24">
+            <h2>VETORES ALEATÓRIOS E DISTRIBUIÇÕES MULTIDIMENSIONAIS</h2>
+            <div class="texto-livreAuto">
+
+                <div class="texto-livreAuto">
+                    <h2>Introdução</h2>
+                </div>
+
+                Na análise estatística e probabilística, a transição do estudo de uma única variável aleatória $X \in \mathbb{R}$ para o estudo simultâneo de múltiplas variáveis organizadas sob a forma de um vetor aleatório $\mathbf{X} = (X_1, X_2, \dots, X_n)^T \in \mathbb{R}^n$ representa um avanço conceptual fundamental. Em situações reais das Ciências Económicas e Empresariais e das Ciências da Saúde, os fenómenos raramente são uni-variados. Por exemplo, a avaliação do risco financeiro de uma carteira exige analisar conjuntamente os rendimentos de múltiplos ativos; da mesma forma, o acompanhamento clínico de um doente requer monitorizar simultaneamente a pressão arterial, a frequência cardíaca e a concentração plasmática de um fármaco.
+
+                Esta unidade desenvolve a teoria formal dos <b>vetores aleatórios em $\mathbb{R}^n$</b>, caracterizando as suas distribuições conjuntas, marginais e condicionais, a independência estocástica entre componentes, e os parâmetros numéricos vetoriais e matriciais — designadamente o <b>vetor de médias</b>, a <b>matriz de covariância</b> e a <b>matriz de correlação</b>.
+
+                <div class="texto-livreAuto">
+                    <h2>1. Introdução aos Vetores Aleatórios</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>1.1. Conceito de Vetor Aleatório e Representação em $\mathbb{R}^n$</h4>
+                </div>
+
+                Seja $(\Omega, \mathcal{A}, P)$ um espaço de probabilidade. Um <b>vetor aleatório $n$-dimensional</b> (ou variável aleatória $n$-dimensional) é uma aplicação mensurável $\mathbf{X}: \Omega \longrightarrow \mathbb{R}^n$ que associa a cada ponto amostral $\omega \in \Omega$ um vetor de $n$ números reais:
+
+                <div class="equacao">
+                    \begin{equation}
+                    \mathbf{X}(\omega) = \begin{bmatrix} X_1(\omega) \\ X_2(\omega) \\ \vdots \\ X_n(\omega) \end{bmatrix}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                O espaço de chegada $\mathbb{R}^n$ é denominado <b>espaço de suporte</b> ou <b>contradomínio</b> do vetor aleatório, denotado por $R_{\mathbf{X}} = \mathbf{X}(\Omega) \subseteq \mathbb{R}^n$. Cada elemento individual $X_i(\omega)$ ($i = 1, 2, \dots, n$) é uma variável aleatória unidimensional no mesmo espaço $(\Omega, \mathcal{A}, P)$, e o vetor $\mathbf{X}$ engloba tanto a distribuição de cada componente como a estrutura de dependência estocástica entre elas.
+
+                <div><b>Distribuições de Probabilidade sobre $\mathbb{R}^n$</b>: A aplicação mensurável $\mathbf{X}$ induz uma medida de probabilidade $P_{\mathbf{X}}$ sobre a $\sigma$-álgebra de Borel em $\mathbb{R}^n$, denotada por $\mathcal{B}(\mathbb{R}^n)$, tal que para qualquer conjunto mensurável $B \in \mathcal{B}(\mathbb{R}^n)$:</div>
+
+                <div class="equacao">
+                    \begin{equation}
+                    P_{\mathbf{X}}(B) = P(\{\omega \in \Omega : \mathbf{X}(\omega) \in B\}) = P(\mathbf{X} \in B)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>2. Distribuições de Probabilidade Multidimensionais</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>2.1. Função de Distribuição Acumulada Conjunta (f.d.a. Conjunta)</h4>
+                </div>
+
+                A <b>função de distribuição acumulada conjunta</b> de um vetor aleatório $\mathbf{X} = (X_1, X_2, \dots, X_n)^T$ é a função $F_{\mathbf{X}}: \mathbb{R}^n \longrightarrow [0, 1]$ definida por:
+
+                <div class="equacao">
+                    \begin{equation}
+                    F_{\mathbf{X}}(x_1, x_2, \dots, x_n) = P(X_1 \le x_1,\, X_2 \le x_2,\, \dots,\, X_n \le x_n)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h5>Propriedades Fundamentais da f.d.a. Conjunta</h5>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Limites do Contradomínio</b>: $0 \le F_{\mathbf{X}}(x_1, \dots, x_n) \le 1, \quad \forall (x_1, \dots, x_n) \in \mathbb{R}^n$.</li>
+                        <li><b>Monotonicidade</b>: $F_{\mathbf{X}}$ é monótona não decrescente em cada coordenada $x_i$ mantendo as restantes fixas.</li>
+                        <li><b>Comportamento Assintótico</b>: $\lim_{x_i \to -\infty} F_{\mathbf{X}}(x_1, \dots, x_n) = 0$ (para qualquer $i = 1, \dots, n$) e $\lim_{x_1 \to +\infty,\, \dots,\, x_n \to +\infty} F_{\mathbf{X}}(x_1, \dots, x_n) = 1$.</li>
+                        <li><b>Continuidade à Direita</b>: $F_{\mathbf{X}}$ é contínua à direita relativamente a cada variável $x_i$.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>2.2. Distribuições Discretas e Absolutamente Contínuas em $\mathbb{R}^n$</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Vetores Aleatórios Discretos</b>: O contradomínio $R_{\mathbf{X}}$ é finito ou infinito numerável em $\mathbb{R}^n$. A <b>função de probabilidade conjunta (f.p. conjunta / f.m.p. conjunta)</b> é $p_{\mathbf{X}}(x_1, \dots, x_n) = P(X_1 = x_1, \dots, X_n = x_n)$, satisfazendo $p_{\mathbf{X}}(x_1, \dots, x_n) \ge 0$ e $\sum_{x_1} \sum_{x_2} \dots \sum_{x_n} p_{\mathbf{X}}(x_1, x_2, \dots, x_n) = 1$, com f.d.a. conjunta:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                F_{\mathbf{X}}(x_1, \dots, x_n) = \sum_{t_1 \le x_1} \dots \sum_{t_n \le x_n} p_{\mathbf{X}}(t_1, \dots, t_n)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Vetores Aleatórios Absolutamente Contínuos</b>: Existe uma <b>função densidade de probabilidade conjunta (f.d.p. conjunta)</b> não-negativa $f_{\mathbf{X}}: \mathbb{R}^n \longrightarrow \mathbb{R}_0^+$ tal que:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                F_{\mathbf{X}}(x_1, \dots, x_n) = \int_{-\infty}^{x_1} \dots \int_{-\infty}^{x_n} f_{\mathbf{X}}(t_1, \dots, t_n) \, dt_n \dots dt_1
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            <div>Satisfaz $\int_{-\infty}^{+\infty} \dots \int_{-\infty}^{+\infty} f_{\mathbf{X}}(x_1, \dots, x_n) \, dx_1 \dots dx_n = 1$, $P(\mathbf{X} \in B) = \int \dots \int_B f_{\mathbf{X}}(x_1, \dots, x_n) \, dx_1 \dots dx_n$ para regiões $B \subset \mathbb{R}^n$, e nos pontos de continuidade:</div>
+
+                            <div class="equacao">
+                                \begin{equation}
+                                f_{\mathbf{X}}(x_1, \dots, x_n) = \frac{\partial^n F_{\mathbf{X}}(x_1, \dots, x_n)}{\partial x_1 \partial x_2 \dots \partial x_n}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>2.3. Distribuições Marginais e Condicionais em $\mathbb{R}^n$</h4>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo de Distribuição</th>
+                            <th>Caso Discreto</th>
+                            <th>Caso Contínuo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Marginal de $X_i$</b></td>
+                            <td>$p_{X_i}(x_i) = \sum_{x_1} \dots \sum_{x_{i-1}} \sum_{x_{i+1}} \dots \sum_{x_n} p_{\mathbf{X}}(x_1, \dots, x_n)$</td>
+                            <td>$f_{X_i}(x_i) = \int_{-\infty}^{+\infty} \dots \int_{-\infty}^{+\infty} f_{\mathbf{X}}(x_1, \dots, x_n) \, dx_1 \dots dx_{i-1} dx_{i+1} \dots dx_n$</td>
+                        </tr>
+                        <tr>
+                            <td><b>Condicionada de $X_1 \mid (X_2 = x_2, \dots, X_n = x_n)$</b></td>
+                            <td>$p_{X_1 \mid X_2, \dots, X_n}(x_1 \mid x_2, \dots, x_n) = \frac{p_{\mathbf{X}}(x_1, x_2, \dots, x_n)}{p_{X_2, \dots, X_n}(x_2, \dots, x_n)}$ (denominador $&gt; 0$)</td>
+                            <td>$f_{X_1 \mid X_2, \dots, X_n}(x_1 \mid x_2, \dots, x_n) = \frac{f_{\mathbf{X}}(x_1, x_2, \dots, x_n)}{f_{X_2, \dots, X_n}(x_2, \dots, x_n)}$ (denominador $&gt; 0$)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="texto-livreAuto">
+                    <h2>3. Independência de Variáveis Aleatórias</h2>
+                </div>
+
+                Duas variáveis aleatórias $X_1$ e $X_2$ são <b>estocasticamente independentes</b> ($X_1 \perp\!\!\!\perp X_2$) se e só se $F_{X_1, X_2}(x_1, x_2) = F_{X_1}(x_1) \cdot F_{X_2}(x_2)$ para todo $(x_1, x_2) \in \mathbb{R}^2$ (equivalentemente, $p_{X_1, X_2}(x_1, x_2) = p_{X_1}(x_1) \cdot p_{X_2}(x_2)$ no caso discreto ou $f_{X_1, X_2}(x_1, x_2) = f_{X_1}(x_1) \cdot f_{X_2}(x_2)$ no caso contínuo).
+
+                <div>Para $n \ge 3$ componentes em $\mathbf{X} = (X_1, X_2, \dots, X_n)^T$, a <b>independência mútua</b> exige:</div>
+
+                <div class="equacao">
+                    \begin{equation}
+                    F_{\mathbf{X}}(x_1, x_2, \dots, x_n) = \prod_{i=1}^n F_{X_i}(x_i) \quad \text{e, no caso contínuo,} \quad f_{\mathbf{X}}(x_1, x_2, \dots, x_n) = \prod_{i=1}^n f_{X_i}(x_i)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <blockquote>
+                    <b><g>Teorema da Fatoração e Dependência de Fronteira</g></b>: As variáveis $X_1, X_2, \dots, X_n$ são mutuamente independentes se e só se $f_{\mathbf{X}}(x_1, \dots, x_n) = g_1(x_1) \cdot g_2(x_2) \dots g_n(x_n)$ com funções não-negativas $g_i(x_i)$ e o suporte $R_{\mathbf{X}}$ for um produto cartesiano $R_{\mathbf{X}} = I_1 \times I_2 \times \dots \times I_n$. Se houver <b>restrições cruzadas no suporte</b> (como $0 &lt; x_1 &lt; x_2 &lt; 1$), as variáveis são obrigatoriamente dependentes, mesmo que a expressão algébrica seja separável.
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h2>4. Características Numéricas dos Vetores Aleatórios</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>4.1. Esperança Matemática Vetorial e Transformação Linear</h4>
+                </div>
+
+                A esperança matemática de $\mathbf{X} = (X_1, X_2, \dots, X_n)^T$ é o <b>vetor das médias</b> $\boldsymbol{\mu}_{\mathbf{X}} = E[\mathbf{X}] = (E[X_1], E[X_2], \dots, E[X_n])^T \in \mathbb{R}^n$. Para uma matriz constante $\mathbf{A}$ ($m \times n$) e um vetor constante $\mathbf{b}$ ($m \times 1$), a transformação linear $\mathbf{Y} = \mathbf{A}\mathbf{X} + \mathbf{b}$ satisfaz:
+
+                <div class="equacao">
+                    \begin{equation}
+                    E[\mathbf{A}\mathbf{X} + \mathbf{b}] = \mathbf{A} E[\mathbf{X}] + \mathbf{b} = \mathbf{A}\boldsymbol{\mu}_{\mathbf{X}} + \mathbf{b}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>4.2. Covariância, Matriz de Covariância e Matriz de Correlação</h4>
+                </div>
+
+                A <b>covariância</b> entre $X_i$ e $X_j$ é $\text{Cov}(X_i, X_j) = \sigma_{ij} = E[(X_i - \mu_i)(X_j - \mu_j)] = E[X_i X_j] - E[X_i]E[X_j]$, sendo simétrica ($\sigma_{ij} = \sigma_{ji}$), com $\text{Cov}(X_i, X_i) = \text{Var}(X_i) = \sigma_i^2$, nula quando $X_i \perp\!\!\!\perp X_j$ (a recíproca não é válida em geral), e bilinear: $\text{Cov}(a X_1 + b, c X_2 + d) = a c \, \text{Cov}(X_1, X_2)$.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Matriz de Variância-Covariância ($\boldsymbol{\Sigma}_{\mathbf{X}}$)</b>: Simétrica ($\boldsymbol{\Sigma}_{\mathbf{X}}^T = \boldsymbol{\Sigma}_{\mathbf{X}}$) e <b>semi-definida positiva</b> ($\mathbf{a}^T \boldsymbol{\Sigma}_{\mathbf{X}} \mathbf{a} = \text{Var}(\mathbf{a}^T \mathbf{X}) \ge 0$ para todo $\mathbf{a} \in \mathbb{R}^n$). Sob transformação linear $\mathbf{Y} = \mathbf{A}\mathbf{X} + \mathbf{b}$ ($\mathbf{A}$ de ordem $m \times n$):
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \boldsymbol{\Sigma}_{\mathbf{X}} = E\left[(\mathbf{X} - \boldsymbol{\mu}_{\mathbf{X}})(\mathbf{X} - \boldsymbol{\mu}_{\mathbf{X}})^T\right], \qquad \boldsymbol{\Sigma}_{\mathbf{Y}} = \text{Var}(\mathbf{A}\mathbf{X} + \mathbf{b}) = \mathbf{A} \boldsymbol{\Sigma}_{\mathbf{X}} \mathbf{A}^T
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Correlação de Pearson e Matriz de Correlação ($\mathbf{R}$)</b>: O coeficiente $\rho_{ij} = \text{Corr}(X_i, X_j) = \frac{\sigma_{ij}}{\sigma_i \sigma_j} \in [-1, 1]$ forma a matriz $\mathbf{R} = \mathbf{D}^{-1} \boldsymbol{\Sigma}_{\mathbf{X}} \mathbf{D}^{-1}$, onde $\mathbf{D} = \text{diag}(\sigma_1, \sigma_2, \dots, \sigma_n)$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>5. Exemplos Resolvidos com Implementação Computacional em R</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>5.1. Exemplo Resolvido 1: Ciências Económicas e Empresariais</h4>
+                </div>
+
+                <b>Enunciado</b>: Um fundo de investimento gere uma carteira com dois ativos: um fundo de empresas de tecnologia ($X_1$, retornos trimestrais em $\{-1\%, 2\%, 5\%\}$) e um fundo de energia sustentável ($X_2$, retornos trimestrais em $\{0\%, 3\%\}$), com função de probabilidade conjunta $p_{\mathbf{X}}(x_1, x_2)$:
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>$X_1 \backslash X_2$</th>
+                            <th>$0\%$</th>
+                            <th>$3\%$</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>$-1\%$</b></td>
+                            <td>$0{,}10$</td>
+                            <td>$0{,}10$</td>
+                        </tr>
+                        <tr>
+                            <td><b>$2\%$</b></td>
+                            <td>$0{,}20$</td>
+                            <td>$0{,}30$</td>
+                        </tr>
+                        <tr>
+                            <td><b>$5\%$</b></td>
+                            <td>$0{,}10$</td>
+                            <td>$0{,}20$</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div>Determine: (1) vetor das médias $\boldsymbol{\mu}_{\mathbf{X}}$; (2) matriz de covariância $\boldsymbol{\Sigma}_{\mathbf{X}}$ e matriz de correlação $\mathbf{R}$; e (3) retorno esperado $E[W]$ e variância $\text{Var}(W)$ da carteira $W = 0{,}6 X_1 + 0{,}4 X_2$ via formulação matricial.</div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Vetor das Médias</b>: Marginais de $X_1$: $p_{X_1}(-1) = 0{,}20$, $p_{X_1}(2) = 0{,}50$, $p_{X_1}(5) = 0{,}30 \implies E[X_1] = (-1)(0{,}20) + 2(0{,}50) + 5(0{,}30) = \mathbf{2{,}30\%}$. Marginais de $X_2$: $p_{X_2}(0) = 0{,}40$, $p_{X_2}(3) = 0{,}60 \implies E[X_2] = 0(0{,}40) + 3(0{,}60) = \mathbf{1{,}80\%}$. Logo, $\boldsymbol{\mu}_{\mathbf{X}} = \begin{bmatrix} 2{,}30 \\ 1{,}80 \end{bmatrix}$.
+                        </li>
+                        <li>
+                            <b>2. Matrizes de Covariância e Correlação</b>: $E[X_1^2] = (-1)^2(0{,}20) + 2^2(0{,}50) + 5^2(0{,}30) = 9{,}70 \implies \sigma_1^2 = 9{,}70 - 2{,}30^2 = \mathbf{4{,}41}$ ($\sigma_1 = 2{,}10\%$). $E[X_2^2] = 0^2(0{,}40) + 3^2(0{,}60) = 5{,}40 \implies \sigma_2^2 = 5{,}40 - 1{,}80^2 = \mathbf{2{,}16}$ ($\sigma_2 = \sqrt{2{,}16} \approx 1{,}4697\%$). Esperança cruzada: $E[X_1 X_2] = (-1)(3)(0{,}10) + (2)(3)(0{,}30) + (5)(3)(0{,}20) = -0{,}30 + 1{,}80 + 3{,}00 = 4{,}50 \implies \sigma_{12} = 4{,}50 - (2{,}30)(1{,}80) = \mathbf{0{,}36}$. Assim:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \boldsymbol{\Sigma}_{\mathbf{X}} = \begin{bmatrix} 4{,}41 &amp; 0{,}36 \\ 0{,}36 &amp; 2{,}16 \end{bmatrix}, \qquad \rho_{12} = \frac{0{,}36}{\sqrt{4{,}41 \times 2{,}16}} \approx \mathbf{0{,}1166}, \qquad \mathbf{R} \approx \begin{bmatrix} 1{,}0000 &amp; 0{,}1166 \\ 0{,}1166 &amp; 1{,}0000 \end{bmatrix}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>3. Carteira $W = \mathbf{w}^T \mathbf{X}$ com $\mathbf{w} = [0{,}6,\; 0{,}4]^T$</b>:
+                            $E[W] = \mathbf{w}^T \boldsymbol{\mu}_{\mathbf{X}} = 0{,}6(2{,}30) + 0{,}4(1{,}80) = \mathbf{2{,}10\%}$;
+                            $\text{Var}(W) = \mathbf{w}^T \boldsymbol{\Sigma}_{\mathbf{X}} \mathbf{w} = 0{,}6^2(4{,}41) + 0{,}4^2(2{,}16) + 2(0{,}6)(0{,}4)(0{,}36) = 1{,}5876 + 0{,}3456 + 0{,}1728 = \mathbf{2{,}1060}$ ($\sigma_W = \sqrt{2{,}1060} \approx \mathbf{1{,}4512\%}$).
+                        </li>
+                    </ul>
+                </div>
+
+                <pre><code class="language-r"># ==============================================================================
+        # RESOLUÇÃO COMPUTACIONAL EM R - EXEMPLO 1 (ECONÓMICAS / DISCRETO)
+        # ==============================================================================
+
+        # 1. Definição do Suporte e da Tabela de Probabilidade Conjunta
+        x1_vals &lt;- c(-1, 2, 5)
+        x2_vals &lt;- c(0, 3)
+
+        p_conjunta &lt;- matrix(c(0.10, 0.10,
+                            0.20, 0.30,
+                            0.10, 0.20),
+                            nrow = 3, ncol = 2, byrow = TRUE)
+        rownames(p_conjunta) &lt;- paste0("X1=", x1_vals)
+        colnames(p_conjunta) &lt;- paste0("X2=", x2_vals)
+
+        cat("--- Tabela de Probabilidade Conjunta ---\n")
+        print(p_conjunta)
+
+        # 2. Distribuições Marginais e Vetor das Médias
+        p_x1 &lt;- rowSums(p_conjunta)
+        p_x2 &lt;- colSums(p_conjunta)
+
+        mu_1 &lt;- sum(x1_vals * p_x1)
+        mu_2 &lt;- sum(x2_vals * p_x2)
+        mu_vec &lt;- matrix(c(mu_1, mu_2), ncol = 1)
+        rownames(mu_vec) &lt;- c("E[X1]", "E[X2]")
+
+        cat("\n--- Vetor das Médias (mu) ---\n")
+        print(mu_vec)
+
+        # 3. Cálculo das Variâncias, Covariância e Matrizes
+        var_x1 &lt;- sum((x1_vals^2) * p_x1) - mu_1^2
+        var_x2 &lt;- sum((x2_vals^2) * p_x2) - mu_2^2
+
+        # Esperança cruzada E[X1 * X2]
+        E_x1_x2 &lt;- sum(outer(x1_vals, x2_vals, "*") * p_conjunta)
+        cov_12 &lt;- E_x1_x2 - (mu_1 * mu_2)
+
+        # Matriz de Covariância
+        Sigma &lt;- matrix(c(var_x1, cov_12,
+                        cov_12, var_x2), nrow = 2, byrow = TRUE)
+        rownames(Sigma) &lt;- colnames(Sigma) &lt;- c("X1", "X2")
+
+        # Matriz de Correlação
+        D_inv &lt;- diag(1 / sqrt(diag(Sigma)))
+        R_mat &lt;- D_inv %*% Sigma %*% D_inv
+        rownames(R_mat) &lt;- colnames(R_mat) &lt;- c("X1", "X2")
+
+        cat("\n--- Matriz de Covariância (Sigma) ---\n")
+        print(round(Sigma, 4))
+
+        cat("\n--- Matriz de Correlação (R) ---\n")
+        print(round(R_mat, 4))
+
+        # 4. Análise da Carteira W = 0.6*X1 + 0.4*X2
+        w &lt;- matrix(c(0.6, 0.4), ncol = 1)
+        E_W &lt;- as.numeric(t(w) %*% mu_vec)
+        Var_W &lt;- as.numeric(t(w) %*% Sigma %*% w)
+        sigma_W &lt;- sqrt(Var_W)
+
+        cat("\n--- Resultados da Carteira W ---\n")
+        cat("Retorno Esperado E[W] :", round(E_W, 4), "%\n")
+        cat("Variância Var(W)      :", round(Var_W, 4), "\n")
+        cat("Desvio-Padrão sigma_W :", round(sigma_W, 4), "%\n")</code></pre>
+
+                <div class="texto-livreAuto">
+                    <h4>5.2. Exemplo Resolvido 2: Ciências da Saúde</h4>
+                </div>
+
+                <b>Enunciado</b>: Num estudo farmacocinético, analisa-se o vetor aleatório contínuo $\mathbf{X} = (X_1, X_2)^T$, em que $X_1$ é a dosagem administrada de um antibiótico (em gramas, $0 \le X_1 \le 2$) e $X_2$ é o tempo de absorção completa no organismo (em horas, $0 \le X_2 \le 1$), com densidade conjunta:
+
+                <div class="equacao">
+                    \begin{equation}
+                    f_{\mathbf{X}}(x_1, x_2) = \begin{cases} k (x_1 + x_2) &amp; \text{se } 0 \le x_1 \le 2 \text{ e } 0 \le x_2 \le 1 \\ 0 &amp; \text{caso contrário} \end{cases}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div>Determine: (1) constante $k$ e vetor das médias $\boldsymbol{\mu}_{\mathbf{X}}$; (2) matriz de covariância $\boldsymbol{\Sigma}_{\mathbf{X}}$ e correlação $\rho_{12}$; e (3) esperança condicionada $E[X_2 \mid X_1 = 1{,}5]$.</div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Normalização e Vetor das Médias</b>:
+                            $\int_0^2 \int_0^1 k(x_1 + x_2)\, dx_2\, dx_1 = k \int_0^2 \left(x_1 + \frac{1}{2}\right) dx_1 = 3k = 1 \implies \mathbf{k = \frac{1}{3}}$.
+                            Marginais: $f_{X_1}(x_1) = \int_0^1 \frac{1}{3}(x_1 + x_2)\, dx_2 = \mathbf{\frac{2x_1 + 1}{6}}$ ($0 \le x_1 \le 2$) e $f_{X_2}(x_2) = \int_0^2 \frac{1}{3}(x_1 + x_2)\, dx_1 = \mathbf{\frac{2(1 + x_2)}{3}}$ ($0 \le x_2 \le 1$).
+                            Médias: $E[X_1] = \frac{1}{6}\left[\frac{2x_1^3}{3} + \frac{x_1^2}{2}\right]_0^2 = \mathbf{\frac{11}{9} \approx 1{,}2222\text{ g}}$ e $E[X_2] = \frac{2}{3}\left[\frac{x_2^2}{2} + \frac{x_2^3}{3}\right]_0^1 = \mathbf{\frac{5}{9} \approx 0{,}5556\text{ h}}$, donde $\boldsymbol{\mu}_{\mathbf{X}} = \begin{bmatrix} 11/9 \\ 5/9 \end{bmatrix} \approx \begin{bmatrix} 1{,}2222 \\ 0{,}5556 \end{bmatrix}$.
+                        </li>
+                        <li>
+                            <b>2. Covariância, Variâncias e Correlação</b>:
+                            $E[X_1^2] = \frac{1}{6}\left[\frac{x_1^4}{2} + \frac{x_1^3}{3}\right]_0^2 = \frac{16}{9} \implies \sigma_1^2 = \frac{16}{9} - \frac{121}{81} = \mathbf{\frac{23}{81} \approx 0{,}2840}$;
+                            $E[X_2^2] = \frac{2}{3}\left[\frac{x_2^3}{3} + \frac{x_2^4}{4}\right]_0^1 = \frac{7}{18} \implies \sigma_2^2 = \frac{7}{18} - \frac{25}{81} = \mathbf{\frac{13}{162} \approx 0{,}0802}$;
+                            $E[X_1 X_2] = \frac{1}{3}\int_0^2 x_1\left(\frac{x_1}{2} + \frac{1}{3}\right) dx_1 = \frac{2}{3} \implies \sigma_{12} = \frac{2}{3} - \frac{55}{81} = \mathbf{-\frac{1}{81} \approx -0{,}0123}$. Logo:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \boldsymbol{\Sigma}_{\mathbf{X}} = \begin{bmatrix} \frac{23}{81} &amp; -\frac{1}{81} \\[6pt] -\frac{1}{81} &amp; \frac{13}{162} \end{bmatrix} \approx \begin{bmatrix} 0{,}2840 &amp; -0{,}0123 \\ -0{,}0123 &amp; 0{,}0802 \end{bmatrix}, \qquad \rho_{12} = \frac{-1/81}{\sqrt{\frac{23}{81}\cdot\frac{13}{162}}} = -\frac{\sqrt{2}}{\sqrt{299}} \approx \mathbf{-0{,}0818}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>3. Esperança Condicionada $E[X_2 \mid X_1 = 1{,}5]$</b>: Como $f_{X_1}(1{,}5) = \frac{2(1{,}5)+1}{6} = \frac{2}{3}$, tem-se $f_{X_2 \mid X_1}(x_2 \mid 1{,}5) = \frac{\frac{1}{3}(1{,}5 + x_2)}{2/3} = \frac{3 + 2x_2}{4}$ ($0 \le x_2 \le 1$), e portanto:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                E[X_2 \mid X_1 = 1{,}5] = \int_0^1 x_2 \left(\frac{3 + 2x_2}{4}\right) dx_2 = \frac{1}{4}\left[\frac{3x_2^2}{2} + \frac{2x_2^3}{3}\right]_0^1 = \frac{1}{4}\left(\frac{13}{6}\right) = \mathbf{\frac{13}{24} \approx 0{,}5417\text{ horas}}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <pre><code class="language-r"># ==============================================================================
+        # RESOLUÇÃO COMPUTACIONAL EM R - EXEMPLO 2 (SAÚDE / CONTÍNUO)
+        # ==============================================================================
+
+        # 1. Definição da f.d.p. Conjunta de X = (X1, X2)^T
+        f_conjunta &lt;- function(x1, x2) {
+        ifelse(x1 &gt;= 0 &amp; x1 &lt;= 2 &amp; x2 &gt;= 0 &amp; x2 &lt;= 1, (1/3) * (x1 + x2), 0)
+        }
+
+        # Normalização via Integração Numérica Dupla
+        int_k &lt;- integrate(function(x1) {
+        sapply(x1, function(x1_i) {
+            integrate(function(x2) f_conjunta(x1_i, x2), 0, 1)$value
+        })
+        }, 0, 2)$value
+
+        cat("Integral Global da f.d.p.:", int_k, "\n")
+
+        # 2. Densidades Marginais Analíticas
+        f_x1 &lt;- function(x1) { ifelse(x1 &gt;= 0 &amp; x1 &lt;= 2, (2*x1 + 1)/6, 0) }
+        f_x2 &lt;- function(x2) { ifelse(x2 &gt;= 0 &amp; x2 &lt;= 1, (2*(1 + x2))/3, 0) }
+
+        # 3. Vetor das Médias
+        mu_1 &lt;- integrate(function(x1) x1 * f_x1(x1), 0, 2)$value
+        mu_2 &lt;- integrate(function(x2) x2 * f_x2(x2), 0, 1)$value
+        mu_vec &lt;- matrix(c(mu_1, mu_2), ncol = 1)
+        rownames(mu_vec) &lt;- c("E[X1]", "E[X2]")
+
+        cat("\n--- Vetor das Médias (Teórico: 11/9, 5/9) ---\n")
+        print(round(mu_vec, 4))
+
+        # 4. Matriz de Covariância
+        E_x1_sq &lt;- integrate(function(x1) (x1^2) * f_x1(x1), 0, 2)$value
+        var_x1 &lt;- E_x1_sq - mu_1^2
+
+        E_x2_sq &lt;- integrate(function(x2) (x2^2) * f_x2(x2), 0, 1)$value
+        var_x2 &lt;- E_x2_sq - mu_2^2
+
+        E_x1_x2 &lt;- integrate(function(x1) {
+        sapply(x1, function(x1_i) {
+            integrate(function(x2) x1_i * x2 * f_conjunta(x1_i, x2), 0, 1)$value
+        })
+        }, 0, 2)$value
+
+        cov_12 &lt;- E_x1_x2 - (mu_1 * mu_2)
+
+        Sigma &lt;- matrix(c(var_x1, cov_12,
+                        cov_12, var_x2), nrow = 2, byrow = TRUE)
+        rownames(Sigma) &lt;- colnames(Sigma) &lt;- c("X1", "X2")
+
+        rho_12 &lt;- cov_12 / sqrt(var_x1 * var_x2)
+
+        cat("\n--- Matriz de Covariância (Sigma) ---\n")
+        print(round(Sigma, 4))
+        cat("Coeficiente de Correlação (rho_12):", round(rho_12, 4), "\n")
+
+        # 5. Esperança Condicionada E[X2 | X1 = 1.5]
+        f_cond_x2_dado_x1 &lt;- function(x2) {
+        f_conjunta(1.5, x2) / f_x1(1.5)
+        }
+
+        E_x2_dado_x1 &lt;- integrate(function(x2) x2 * f_cond_x2_dado_x1(x2), 0, 1)$value
+
+        cat("\n--- Esperança Condicionada E[X2 | X1 = 1.5] ---\n")
+        cat("Valor Numérico obtido :", round(E_x2_dado_x1, 4), "horas\n")
+        cat("Valor Teórico (13/24) :", round(13/24, 4), "horas\n")</code></pre>
+
+                <div class="texto-livreAuto">
+                    <h2>6. Exercícios Propostos (Por Resolver)</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Exercício Proposto 1 — Ciências Económicas e Empresariais</b>: Uma consultora de finanças corporativas analisa três indicadores de desempenho de empresas tecnológicas reunidos no vetor aleatório $\mathbf{X} = (X_1, X_2, X_3)^T \in \mathbb{R}^3$ ($X_1$: crescimento das receitas em $\%$; $X_2$: margem EBITDA em $\%$; $X_3$: despesa em I&amp;D em $\%$), com vetor das médias e matriz de variância-covariância:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \boldsymbol{\mu}_{\mathbf{X}} = \begin{bmatrix} 12 \\ 18 \\ 8 \end{bmatrix}, \qquad \boldsymbol{\Sigma}_{\mathbf{X}} = \begin{bmatrix} 16 &amp; 6 &amp; 2 \\ 6 &amp; 25 &amp; 5 \\ 2 &amp; 5 &amp; 9 \end{bmatrix}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            <div>(1) Determine o desvio-padrão de cada componente; (2) Calcule a matriz de correlação $\mathbf{R}$ e interprete os coeficientes; (3) Para o índice $Y = 0{,}5 X_1 + 0{,}3 X_2 + 0{,}2 X_3$, calcule $E[Y]$ e $\text{Var}(Y)$ via transformações lineares matriciais; (4) Teste se $X_1$ e $X_3$ seriam independentes sob normalidade trivariada de $\mathbf{X}$.</div>
+                        </li>
+                        <li>
+                            <b>Exercício Proposto 2 — Ciências da Saúde</b>: Num estudo epidemiológico sobre reabilitação cardíaca, acompanham-se dois biomarcadores no vetor aleatório contínuo $\mathbf{X} = (X_1, X_2)^T$ ($X_1$: redução da pressão arterial sistólica em dezenas de mmHg, $0 \le X_1 \le 1$; $X_2$: incremento na capacidade aeróbica máxima em L/min, $0 \le X_2 \le 1$), com densidade conjunta:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                f_{\mathbf{X}}(x_1, x_2) = \begin{cases} c \, x_1 x_2^2 &amp; \text{se } 0 \le x_1 \le 1 \text{ e } 0 \le x_2 \le 1 \\ 0 &amp; \text{caso contrário} \end{cases}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            <div>(1) Determine a constante de normalização $c$; (2) Deduza as densidades marginais $f_{X_1}(x_1)$ e $f_{X_2}(x_2)$; (3) Calcule $\boldsymbol{\mu}_{\mathbf{X}}$ e $\boldsymbol{\Sigma}_{\mathbf{X}}$; (4) Verifique formalmente se $X_1$ e $X_2$ são estocasticamente independentes; (5) Calcule $P(X_1 &gt; 0{,}5,\, X_2 &gt; 0{,}5)$.</div>
+                        </li>
+                    </ul>
+                </div>
+
             </div>
         </section>
 
@@ -11670,10 +12828,10 @@
                 <div class="bloco-card">
                     <div class="bloco-topo">
                         <span class="bloco-icone"><i class="fas fa-share-alt"></i></span>
-                        <h3>Partilha de Conhecimento</h3>
+                        <h3>Testes & Exames</h3>
                     </div>
                     Explore artigos, fóruns de discussão e materiais complementares para colaborar e expandir seu aprendizado com a comunidade acadêmica.
-                    <a href="#producao-cientifica" class="bloco-btn">Acessar Conteúdo</a>
+                    <a href="#testes-e-exames-realizados" class="bloco-btn">Acessar Conteúdo</a>
                 </div>
             </div>
         </section>
@@ -11698,7 +12856,7 @@
         </section>
 
         <!-- SECÇÃO PRINCIPAL: PRODUÇÃO CIENTÍFICA -->
-        <section id="producao-cientifica" class="conteudo-seccao">
+        <section id="testes-e-exames-realizados" class="conteudo-seccao">
             <h2>TESTES & EXAMES REALIZADOS</h2>
             
             <div class="texto-livreAuto">
