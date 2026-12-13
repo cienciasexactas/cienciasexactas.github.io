@@ -30,7 +30,7 @@ const NOMES_CURSOS = {
   "economia-gestao": "Licenciatura em Economia / Gestão",
   "agronomia": "Licenciatura em Agronomia",
   "turismo": "Licenciatura em Turismo",
-  "geografia": "Licenciatura em Geografia",
+  "contabilidade": "Licenciatura em Contabilidade",
   "ensino-basico": "Licenciatura em Ensino Básico / Infância"
 };
 
