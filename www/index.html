@@ -4537,25 +4537,23 @@
                 </div>
 
                 <pre><code class="language-r">
-# --- Resolução Computacional em R ---
-
 # Probabilidades a priori dos canais
 p_A &lt;- c(Agencia = 0.40, Online = 0.35, Parceiros = 0.25)
-
+<br>
 # Probabilidades condicionadas de incumprimento D dado o canal
 p_D_dado_A &lt;- c(Agencia = 0.02, Online = 0.05, Parceiros = 0.08)
-
+<br>
 # 1. Aplicação do Teorema da Probabilidade Total
 p_D &lt;- sum(p_A * p_D_dado_A)
 cat("1. Probabilidade Total de Incumprimento P(D):", round(p_D, 4), "(", p_D * 100, "%)\n")
-
+<br>
 # 2. Aplicação do Teorema de Bayes para o Canal Online (A2)
 p_A2_dado_D &lt;- (p_A["Online"] * p_D_dado_A["Online"]) / p_D
-cat("2. Probabilidade P(Online | Incumprimento):", round(p_A2_dado_D, 4), "(", round(p_A2_dado_D * 100, 2), "%)\n")
-
+cat("2. Probabilidade P(Online | Incumprimento):", round(p_A2_dado_D, 4), "(", 
+    round(p_A2_dado_D * 100, 2), "%)\n")
+<br>
 # Tabela completa de probabilidades a posteriori (Bayes) para todos os canais
 p_posteriori &lt;- (p_A * p_D_dado_A) / p_D
-print("Quadro de Probabilidades a Posteriori:")
 print(round(p_posteriori, 4))
                 </code></pre>
 
@@ -4592,28 +4590,27 @@ print(round(p_posteriori, 4))
                 </div>
 
                 <pre><code class="language-r">
-# --- Resolução Computacional em R: Exemplo Saúde ---
-
 # Parâmetros clínicos
-prevalencia &lt;- 0.02        # P(D+)
-sensibilidade &lt;- 0.95      # P(T+|D+)
-especificidade &lt;- 0.90     # P(T-|D-)
-
+prevalencia &lt;- 0.02       # P(D+)
+sensibilidade &lt;- 0.95     # P(T+|D+)
+especificidade &lt;- 0.90    # P(T-|D-)
+<br>
 # Probabilidades complementares
-p_D_menos &lt;- 1 - prevalencia                # P(D-)
-p_T_mais_dado_D_menos &lt;- 1 - especificidade # Falsos Positivos P(T+|D-)
-
+`P(D-)` &lt;- 1 - prevalencia          # P(D-)
+`P(T+|D-)` &lt;- 1 - especificidade    # Falsos Positivos P(T+|D-)
+<br>
 # 1. Probabilidade Total de Teste Positivo P(T+)
-p_T_mais &lt;- (prevalencia * sensibilidade) + (p_D_menos * p_T_mais_dado_D_menos)
-cat("1. Probabilidade Total de Teste Positivo P(T+):", round(p_T_mais, 4), "(", p_T_mais * 100, "%)\n")
-
-# 2. Valor Preditivo Positivo (VPP) via Teorema de Bayes
-VPP &lt;- (prevalencia * sensibilidade) / p_T_mais
+`P(T+)` &lt;- (prevalencia * sensibilidade) + (`P(D-)` * `P(T+|D-)`)
+cat("1. Probabilidade Total de Teste Positivo P(T+):", round(`P(T+)`, 4), 
+    "(", round(`P(T+)` * 100, 2), "%)\n")
+<br>
+# 2. Valor Preditivo Positivo P(D+|T+)
+VPP &lt;- (prevalencia * sensibilidade) / `P(T+)`
 cat("2. Valor Preditivo Positivo P(D+|T+):", round(VPP, 4), "(", round(VPP * 100, 2), "%)\n")
-
-# Valor Preditivo Negativo (VPN) para comparação complementar
-p_T_menos &lt;- 1 - p_T_mais
-VPN &lt;- (p_D_menos * especificidade) / p_T_menos
+<br>
+# 3. Valor Preditivo Negativo P(D-|T-)
+`P(T-)` &lt;- 1 - `P(T+)`
+VPN &lt;- (`P(D-)` * especificidade) / `P(T-)`
 cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100, 2), "%)\n")
                 </code></pre>
 
@@ -4730,7 +4727,7 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                     </ul>
                 </div>
 
-                <div><b>Propriedade Fundamental do Caso Contínuo</b>: Para qualquer valor pontual isolado $x_0 \in \mathbb{R}$, a probabilidade pontual é rigorosamente nula:</div>
+                <b>Propriedade Fundamental do Caso Contínuo</b>: Para qualquer valor pontual isolado $x_0 \in \mathbb{R}$, a probabilidade pontual é rigorosamente nula:
 
                 <div class="equacao">
                     \begin{equation}
@@ -4786,11 +4783,18 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                     </ul>
                 </div>
 
-                <div><b>Distribuições de Probabilidade sobre a Reta Real ($\mathbb{R}$)</b>: A especificação de uma variável aleatória $X$ induz uma medida de probabilidade $P_X$ sobre a $\sigma$-álgebra de Borel de $\mathbb{R}$, definida por $P_X(B) = P(X^{-1}(B)) = P(\{\omega \in \Omega : X(\omega) \in B\})$. A f.d.a. $F_X(x)$ caracteriza univocamente esta distribuição sobre a reta real.</div>
+                <b>Distribuições de Probabilidade sobre a Reta Real ($\mathbb{R}$)</b>: A especificação de uma variável aleatória $X$ induz uma medida de probabilidade $P_X$ sobre a $\sigma$-álgebra de Borel de $\mathbb{R}$, definida por: 
 
-                <b>Propriedades Fundamentais da f.d.a.</b>
+                <div class="equacao">
+                    \begin{equation}
+                    P_X(B) = P(X^{-1}(B)) = P(\{\omega \in \Omega : X(\omega) \in B\})
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
 
-                Para qualquer variável aleatória $X$ (discreta ou contínua), a f.d.a. cumpre rigorosamente cinco propriedades teóricas:
+                A f.d.a. $F_X(x)$ caracteriza univocamente esta distribuição sobre a reta real.
+
+                <b>Propriedades Fundamentais da f.d.a.</b>: Para qualquer variável aleatória $X$ (discreta ou contínua), a f.d.a. cumpre rigorosamente cinco propriedades teóricas:
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
@@ -4801,11 +4805,6 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                         <li><b>Cálculo de Probabilidade em Intervalos</b>: Para quaisquer $a &lt; b$, tem-se $P(a &lt; X \le b) = F_X(b) - F_X(a)$.</li>
                     </ul>
                 </div>
-
-                <div class="texto-livreAuto">
-                    <h5>Expressão da f.d.a. Conforme a Natureza da Variável Aleatória</h5>
-                </div>
-
 
                 <div class="texto-livreAuto">
                     <h2>Características Numéricas das Variáveis Aleatórias</h2>
@@ -4881,7 +4880,7 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
 
                 <div class="equacao">
                     \begin{equation}
-                    Var(X) = E[X^2] - 2\mu E[X] + \mu^2 = E[X^2] - 2\mu(\mu) + \mu^2 = E[X^2] - \mu^2 = E[X^2] - (E[X])^2 \quad \blacksquare
+                    Var(X) = E[X^2] - 2\mu E[X] + \mu^2 = E[X^2] - 2\mu(\mu) + \mu^2 = E[X^2] - \mu^2 = E[X^2] - (E[X])^2
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
@@ -4961,35 +4960,40 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
 
                 <b>Enunciado</b>: O número de contratos de consultoria financeira celebrados diariamente por uma empresa de investimento é uma variável aleatória discreta $X$ com a seguinte função de probabilidade $p_X(x)$:
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>$x$ (Contratos)</th>
-                            <th>$0$</th>
-                            <th>$1$</th>
-                            <th>$2$</th>
-                            <th>$3$</th>
-                            <th>$4$</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><b>$p_X(x) = P(X = x)$</b></td>
-                            <td>$0{,}10$</td>
-                            <td>$0{,}30$</td>
-                            <td>$0{,}35$</td>
-                            <td>$0{,}15$</td>
-                            <td>$0{,}10$</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="tabela-container">
+                    <table id="tabela-1" class="tabela-frequencias">
+                        <caption><span class="rotulo-tabela"></span> - Contratos Celebrados Diáriamente</caption>
+                        <tbody>
+                            <tr>
+                                <th scope="row">$x$ (Contratos)</th>
+                                <td>0</td> <td>1</td> <td>2</td> <td>3</td> <td>4</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">$p_X(x) = P(X = x)$</th>
+                                <td>0,10</td> <td>0,30</td> <td>0,35</td> <td>0,15</td> <td>0,10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-                <div>Determine: (1) validade de $p_X(x)$ e expressão da f.d.a. $F_X(x)$; (2) $E[X]$, $Var(X)$ e $\sigma_X$; (3) momentos $\mu_1', \mu_2'$ e $\mu_3$; e (4) quartis $Q_1, Q_2$ e $Q_3$.</div>
+                Determine:
+
+                <div class="texto-livreAuto">
+                    <ol class="letras-minusculas">
+                        <li>validade de $p_X(x)$ e expressão da f.d.a. $F_X(x)$;</li>
+                        <li>$E[X]$, $Var(X)$ e $\sigma_X$;</li>
+                        <li>momentos $\mu_1', \mu_2'$ e $\mu_3$;</li>                        <li>quartis $Q_1, Q_2$ e $Q_3$.</li>
+                    </ol>
+                </div>
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
                         <li>
-                            <b>1. Validação e f.d.a.</b>: Todos os $p_X(x_i) \ge 0$ e $\sum p_X(x_i) = 0{,}10 + 0{,}30 + 0{,}35 + 0{,}15 + 0{,}10 = 1{,}00$ (f.p. válida). A f.d.a. em escada é:
+                            <b>1. Validação e f.d.a.</b>: 
+                            
+                            Todos os $p_X(x_i) \ge 0$ e $\sum p_X(x_i) = 0{,}10 + 0{,}30 + 0{,}35 + 0{,}15 + 0{,}10 = 1{,}00$ (f.p. válida). 
+                            
+                            A f.d.a. em escada é:
 
                             <div class="equacao">
                                 \begin{equation}
@@ -5000,133 +5004,172 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                         </li>
                         <li>
                             <b>2. Esperança, Variância e Desvio-Padrão</b>:
+
                             $E[X] = \mu_1' = (0 \times 0{,}10) + (1 \times 0{,}30) + (2 \times 0{,}35) + (3 \times 0{,}15) + (4 \times 0{,}10) = \mathbf{1{,}85} \text{ contratos}$;
+
                             $\mu_2' = E[X^2] = (0^2 \times 0{,}10) + (1^2 \times 0{,}30) + (2^2 \times 0{,}35) + (3^2 \times 0{,}15) + (4^2 \times 0{,}10) = \mathbf{4{,}65}$;
+
                             $Var(X) = 4{,}65 - (1{,}85)^2 = 4{,}65 - 3{,}4225 = \mathbf{1{,}2275} \text{ contratos}^2$;
+
                             $\sigma_X = \sqrt{1{,}2275} \approx \mathbf{1{,}1079} \text{ contratos}$.
                         </li>
                         <li>
-                            <b>3. Momentos</b>: $\mu_1' = 1{,}85$, $\mu_2' = 4{,}65$, $\mu_3' = (0^3 \times 0{,}10) + (1^3 \times 0{,}30) + (2^3 \times 0{,}35) + (3^3 \times 0{,}15) + (4^3 \times 0{,}10) = 13{,}55$, donde $\mu_3 = 13{,}55 - 3(4{,}65)(1{,}85) + 2(1{,}85)^3 = 13{,}55 - 25{,}8075 + 12{,}66325 = \mathbf{0{,}40575}$.
+                            <b>3. Momentos</b>:
+
+                            $\mu_1' = 1{,}85$, $\mu_2' = 4{,}65$, $\mu_3' = (0^3 \times 0{,}10) + (1^3 \times 0{,}30) + (2^3 \times 0{,}35) + (3^3 \times 0{,}15) + (4^3 \times 0{,}10) = 13{,}55$,
+
+                            donde 
+                            
+                            $\mu_3 = 13{,}55 - 3(4{,}65)(1{,}85) + 2(1{,}85)^3 = 13{,}55 - 25{,}8075 + 12{,}66325 = \mathbf{0{,}40575}$.
                         </li>
                         <li>
-                            <b>4. Quartis (via f.d.a.)</b>: $F_X(1) = 0{,}40 \ge 0{,}25 \implies Q_1 = \mathbf{1}$; $F_X(2) = 0{,}75 \ge 0{,}50 \implies Q_2 = \mathbf{2}$; $F_X(2) = 0{,}75 \ge 0{,}75 \implies Q_3 = \mathbf{2}$.
+                            <b>4. Quartis (via f.d.a.)</b>:
+                            
+                            $F_X(1) = 0{,}40 \ge 0{,}25 \implies Q_1 = \mathbf{1}$;
+                            
+                            $F_X(2) = 0{,}75 \ge 0{,}50 \implies Q_2 = \mathbf{2}$;
+                            
+                            $F_X(2) = 0{,}75 \ge 0{,}75 \implies Q_3 = \mathbf{2}$.
                         </li>
                     </ul>
                 </div>
 
-                <pre><code class="language-r"># --- Resolução Computacional em R: Exemplo Económicas (Caso Discreto) ---
-
-        # Definição do suporte e probabilidades
-        x &lt;- 0:4
-        p_x &lt;- c(0.10, 0.30, 0.35, 0.15, 0.10)
-
-        # 1. Validação e f.d.a.
-        cat("Soma das probabilidades:", sum(p_x), "\n")
-        F_x &lt;- cumsum(p_x)
-        names(F_x) &lt;- paste0("x&lt;=", x)
-        print("Função de Distribuição Acumulada nos pontos:")
-        print(F_x)
-
-        # 2. Esperança, Variância e Desvio-Padrão
-        E_X &lt;- sum(x * p_x)
-        E_X2 &lt;- sum((x^2) * p_x)
-        Var_X &lt;- E_X2 - (E_X)^2
-        sigma_X &lt;- sqrt(Var_X)
-
-        cat("\nEsperança E[X]:", E_X, "contratos\n")
-        cat("Segundo momento ordinário E[X^2]:", E_X2, "\n")
-        cat("Variância Var(X):", Var_X, "\n")
-        cat("Desvio-Padrão sigma_X:", round(sigma_X, 4), "\n")
-
-        # 3. Terceiro momento central mu_3
-        E_X3 &lt;- sum((x^3) * p_x)
-        mu_3 &lt;- sum(((x - E_X)^3) * p_x)
-        cat("Terceiro momento central mu_3:", round(mu_3, 5), "\n")
-
-        # 4. Cálculo dos Quartis
-        Q1 &lt;- x[which(F_x &gt;= 0.25)[1]]
-        Q2_Mediana &lt;- x[which(F_x &gt;= 0.50)[1]]
-        Q3 &lt;- x[which(F_x &gt;= 0.75)[1]]
-        cat("Q1:", Q1, "| Q2 (Mediana):", Q2_Mediana, "| Q3:", Q3, "\n")</code></pre>
+                <pre><code class="language-r">
+# Definição do suporte e probabilidades
+x &lt;- 0:4
+p_x &lt;- c(0.10, 0.30, 0.35, 0.15, 0.10)
+<br>
+# 1. Validação e f.d.a.
+cat("Soma das probabilidades:", sum(p_x), "\n")
+F_x &lt;- cumsum(p_x)
+names(F_x) &lt;- paste0("x&lt;=", x)
+print(F_x)
+<br>
+# 2. Esperança, Variância e Desvio-Padrão
+E_X &lt;- sum(x * p_x)
+E_X2 &lt;- sum((x^2) * p_x)
+Var_X &lt;- E_X2 - (E_X)^2
+sigma_X &lt;- sqrt(Var_X)
+cat("\nEsperança E[X]:", E_X, "contratos\n")
+cat("Segundo momento ordinário E[X^2]:", E_X2, "\n")
+cat("Variância Var(X):", Var_X, "\n")
+cat("Desvio-Padrão sigma_X:", round(sigma_X, 4), "\n")
+<br>
+# 3. Terceiro momento central mu_3
+E_X3 &lt;- sum((x^3) * p_x)
+mu_3 &lt;- sum(((x - E_X)^3) * p_x)
+cat("Terceiro momento central mu_3:", round(mu_3, 5), "\n")
+<br>
+# 4. Cálculo dos Quartis
+Q1 &lt;- x[which(F_x &gt;= 0.25)[1]]
+Q2_Mediana &lt;- x[which(F_x &gt;= 0.50)[1]]
+Q3 &lt;- x[which(F_x &gt;= 0.75)[1]]
+cat("Q1:", Q1, "| Q2 (Mediana):", Q2_Mediana, "| Q3:", Q3, "\n")
+                </code></pre>
 
                 <div class="texto-livreAuto">
                     <h4>3.2. Exemplo Resolvido 2: Ciências da Saúde (Caso Contínuo)</h4>
                 </div>
 
-                <b>Enunciado</b>: O tempo de recuperação $X$ (em dias) de pacientes submetidos a um procedimento dermatológico cirúrgico é uma variável aleatória contínua com a seguinte função densidade de probabilidade $f_X(x)$:
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: O tempo de recuperação $X$ (em dias) de pacientes submetidos a um procedimento dermatológico cirúrgico é uma variável aleatória contínua com a seguinte função densidade de probabilidade $f_X(x)$.
 
-                <div class="equacao">
-                    \begin{equation}
-                    f_X(x) = \begin{cases} \frac{3}{8} x^2 &amp; \text{se } 0 \le x \le 2 \\ 0 &amp; \text{caso contrário} \end{cases}
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
+                    <div class="equacao">
+                        \begin{equation}
+                        f_X(x) = \begin{cases} \frac{3}{8} x^2 &amp; \text{se } 0 \le x \le 2 \\ 0 &amp; \text{caso contrário} \end{cases}
+                        \end{equation}
+                        <span class="rotulo-equacao"></span>
+                    </div>
                 </div>
 
-                <div>Determine: (1) validade de $f_X(x)$ e expressão da f.d.a. $F_X(x)$; (2) $E[X]$, $Var(X)$ e $\sigma_X$; (3) momentos $\mu_1', \mu_2'$ e $\mu_3$; e (4) Mediana ($m_X$) e $1.^\text{o}$ Quartil ($Q_1$).</div>
+                Determine:
+                
+                <div class="texto-livreAuto">
+                    <ol class="letras-minusculas">
+                        <li>validade de $f_X(x)$ e expressão da f.d.a. $F_X(x)$;</li>
+                        <li>$E[X]$, $Var(X)$ e $\sigma_X$;</li>
+                        <li>momentos $\mu_1', \mu_2'$ e $\mu_3$;</li>                        <li>Mediana ($m_X$) e $1.^\text{o}$ Quartil ($Q_1$).</li>
+                    </ol>
+                </div>
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
                         <li>
-                            <b>1. Validação e f.d.a.</b>: Para $x \in [0, 2]$, $f_X(x) = \frac{3}{8} x^2 \ge 0$ e $\int_{0}^{2} \frac{3}{8} x^2 \, dx = \left[ \frac{x^3}{8} \right]_0^2 = \mathbf{1}$. Integrando em $[0, x]$ obtém-se $F_X(x) = \frac{x^3}{8}$ para $x \in [0, 2]$ ($0$ para $x &lt; 0$ e $1$ para $x &gt; 2$).
+                            <b>1. Validação e f.d.a.</b>:
+                            
+                            Para $x \in [0, 2]$, $f_X(x) = \frac{3}{8} x^2 \ge 0$ e $\int_{0}^{2} \frac{3}{8} x^2 \, dx = \left[ \frac{x^3}{8} \right]_0^2 = \mathbf{1}$. 
+                            
+                            Integrando em $[0, x]$ obtém-se 
+                            
+                            $F_X(x) = \frac{x^3}{8}$ para $x \in [0, 2]$ ($0$ para $x &lt; 0$ e $1$ para $x &gt; 2$).
                         </li>
                         <li>
                             <b>2. Esperança, Variância e Desvio-Padrão</b>:
+
                             $E[X] = \frac{3}{8} \int_{0}^{2} x^3 \, dx = \frac{3}{8} \left[ \frac{x^4}{4} \right]_0^2 = \frac{48}{32} = \mathbf{1{,}5} \text{ dias}$;
+
                             $\mu_2' = E[X^2] = \frac{3}{8} \int_{0}^{2} x^4 \, dx = \frac{3}{8} \left[ \frac{x^5}{5} \right]_0^2 = \frac{12}{5} = \mathbf{2{,}4}$;
+
                             $Var(X) = 2{,}4 - (1{,}5)^2 = \mathbf{0{,}15} \text{ dias}^2$;
+
                             $\sigma_X = \sqrt{0{,}15} \approx \mathbf{0{,}3873} \text{ dias}$.
                         </li>
                         <li>
-                            <b>3. Momentos</b>: $\mu_3' = \frac{3}{8} \int_{0}^{2} x^5 \, dx = \frac{3}{8} \left[ \frac{x^6}{6} \right]_0^2 = 4$, donde $\mu_3 = 4 - 3(2{,}4)(1{,}5) + 2(1{,}5)^3 = 4 - 10{,}8 + 6{,}75 = \mathbf{-0{,}05}$.
+                            <b>3. Momentos</b>:
+                            
+                            $\mu_3' = \frac{3}{8} \int_{0}^{2} x^5 \, dx = \frac{3}{8} \left[ \frac{x^6}{6} \right]_0^2 = 4$,
+                            
+                            donde $\mu_3 = 4 - 3(2{,}4)(1{,}5) + 2(1{,}5)^3 = 4 - 10{,}8 + 6{,}75 = \mathbf{-0{,}05}$.
                         </li>
                         <li>
                             <b>4. Quantis Analíticos</b>:
+
                             Mediana ($m_X$): $\frac{m_X^3}{8} = 0{,}50 \iff m_X^3 = 4 \iff m_X = \sqrt[3]{4} \approx \mathbf{1{,}5874} \text{ dias}$;
+
                             $1.^\text{o}$ Quartil ($Q_1$): $\frac{Q_1^3}{8} = 0{,}25 \iff Q_1^3 = 2 \iff Q_1 = \sqrt[3]{2} \approx \mathbf{1{,}2599} \text{ dias}$.
                         </li>
                     </ul>
                 </div>
 
-                <pre><code class="language-r"># --- Resolução Computacional em R: Exemplo Saúde (Caso Contínuo) ---
-
-        # Definição da f.d.p. e f.d.a.
-        f_X &lt;- function(x) { ifelse(x &gt;= 0 &amp; x &lt;= 2, (3/8) * x^2, 0) }
-        F_X &lt;- function(x) { ifelse(x &lt; 0, 0, ifelse(x &gt; 2, 1, (x^3)/8)) }
-
-        # 1. Validação por integração numérica
-        int_total &lt;- integrate(f_X, 0, 2)$value
-        cat("Integral total da f.d.p.:", int_total, "\n")
-
-        # 2. Esperança e Variância via integração numérica
-        E_X &lt;- integrate(function(x) x * f_X(x), 0, 2)$value
-        E_X2 &lt;- integrate(function(x) (x^2) * f_X(x), 0, 2)$value
-        Var_X &lt;- E_X2 - (E_X)^2
-        sigma_X &lt;- sqrt(Var_X)
-
-        cat("Esperança E[X]:", E_X, "dias\n")
-        cat("E[X^2]:", E_X2, "\n")
-        cat("Variância Var(X):", Var_X, "\n")
-        cat("Desvio-Padrão sigma_X:", round(sigma_X, 4), "\n")
-
-        # 3. Momentos
-        E_X3 &lt;- integrate(function(x) (x^3) * f_X(x), 0, 2)$value
-        mu_3 &lt;- integrate(function(x) ((x - E_X)^3) * f_X(x), 0, 2)$value
-        cat("mu_3 (terceiro momento central):", round(mu_3, 5), "\n")
-
-        # 4. Cálculo dos Quantis Analíticos / Inversão da f.d.a.
-        mediana &lt;- 4^(1/3)
-        Q1 &lt;- 2^(1/3)
-        cat("1º Quartil Q1:", round(Q1, 4), "dias\n")
-        cat("Mediana (Q2):", round(mediana, 4), "dias\n")</code></pre>
-
+                <pre><code class="language-r">
+# Definição da f.d.p. e f.d.a.
+f_X &lt;- function(x) { ifelse(x &gt;= 0 &amp; x &lt;= 2, (3/8) * x^2, 0) }
+F_X &lt;- function(x) { ifelse(x &lt; 0, 0, ifelse(x &gt; 2, 1, (x^3)/8)) }
+<br>
+# 1. Validação por integração numérica
+int_total &lt;- integrate(f_X, 0, 2)$value
+cat("Integral total da f.d.p.:", int_total, "\n")
+<br>
+# 2. Esperança e Variância via integração numérica
+E_X &lt;- integrate(function(x) x * f_X(x), 0, 2)$value
+E_X2 &lt;- integrate(function(x) (x^2) * f_X(x), 0, 2)$value
+Var_X &lt;- E_X2 - (E_X)^2
+sigma_X &lt;- sqrt(Var_X)
+cat("Esperança E[X]:", E_X, "dias\n")
+cat("E[X^2]:", E_X2, "\n")
+cat("Variância Var(X):", Var_X, "\n")
+cat("Desvio-Padrão sigma_X:", round(sigma_X, 4), "\n")
+<br>
+# 3. Momentos
+E_X3 &lt;- integrate(function(x) (x^3) * f_X(x), 0, 2)$value
+mu_3 &lt;- integrate(function(x) ((x - E_X)^3) * f_X(x), 0, 2)$value
+cat("mu_3 (terceiro momento central):", round(mu_3, 5), "\n")
+<br>
+# 4. Cálculo dos Quantis Analíticos / Inversão da f.d.a.
+mediana &lt;- 4^(1/3)
+Q1 &lt;- 2^(1/3)
+cat("1º Quartil Q1:", round(Q1, 4), "dias\n")
+cat("Mediana (Q2):", round(mediana, 4), "dias\n")
+                </code></pre>
+                
                 <div class="texto-livreAuto">
-                    <h2>4. Exercícios Propostos (Por Resolver)</h2>
+                    <h2>Exercícios Propostos (Por Resolver)</h2>
                 </div>
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
                         <li>
-                            <b>Exercício Proposto 1 — Ciências Económicas e Empresariais</b>: Uma empresa de telecomunicações analisa a quantidade diária $X$ de novos serviços contratados por pequenas e médias empresas, cuja função de distribuição acumulada $F_X(x)$ é:
+                            <b>Exercício Proposto 1</b>: Uma empresa de telecomunicações analisa a quantidade diária $X$ de novos serviços contratados por pequenas e médias empresas, cuja função de distribuição acumulada $F_X(x)$ é:
 
                             <div class="equacao">
                                 \begin{equation}
@@ -5135,10 +5178,16 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                                 <span class="rotulo-equacao"></span>
                             </div>
 
-                            <div>(1) Reconstrua a função de probabilidade $p_X(x) = P(X = x)$ para todo o suporte de $X$; (2) Calcule a esperança matemática $E[X]$ e a variância $Var(X)$; (3) Determine o valor do $1.^\text{o}$ Quartil ($Q_1$) e da Mediana ($Q_2$).</div>
+                            <div class="texto-livreAuto">
+                                <ol class="letras-minusculas">
+                                    <li>Reconstrua a função de probabilidade $p_X(x) = P(X = x)$ para todo o suporte de $X$;</li>
+                                    <li>Calcule a esperança matemática $E[X]$ e a variância $Var(X)$;</li>
+                                    <li>Determine o valor do $1.^\text{o}$ Quartil ($Q_1$) e da Mediana ($Q_2$).</li>
+                                </ol>
+                            </div>
                         </li>
                         <li>
-                            <b>Exercício Proposto 2 — Ciências da Saúde</b>: A concentração $X$ (em $\mu\text{g/mL}$) de um agente ativo na corrente sanguínea de um paciente, $t$ horas após a administração intravenosa, é modelada como uma variável aleatória contínua com f.d.p.:
+                            <b>Exercício Proposto 2</b>: A concentração $X$ (em $\mu\text{g/mL}$) de um agente ativo na corrente sanguínea de um paciente, $t$ horas após a administração intravenosa, é modelada como uma variável aleatória contínua com f.d.p.:
 
                             <div class="equacao">
                                 \begin{equation}
@@ -5147,7 +5196,14 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                                 <span class="rotulo-equacao"></span>
                             </div>
 
-                            <div>(1) Determine a constante de normalização $k$ para que $f_X(x)$ seja uma f.d.p. legítima; (2) Deduza a expressão da função de distribuição acumulada $F_X(x)$; (3) Calcule a concentração média esperada $E[X]$ e o respetivo desvio-padrão $\sigma_X$; (4) Determine analiticamente a Mediana da concentração do agente ativo.</div>
+                            <div class="texto-livreAuto">
+                                <ol class="letras-minusculas">
+                                    <li>Determine a constante de normalização $k$ para que $f_X(x)$ seja uma f.d.p. legítima; </li>
+                                    <li>Deduza a expressão da função de distribuição acumulada $F_X(x)$;</li>
+                                    <li>Calcule a concentração média esperada $E[X]$ e o respetivo desvio-padrão $\sigma_X$;</li>
+                                    <li>Determine analiticamente a Mediana da concentração do agente ativo.</li>
+                                </ol>
+                            </div>
                         </li>
                     </ul>
                 </div>
@@ -5872,19 +5928,19 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                     </thead>
                     <tbody>
                         <tr>
-                            <td><b>$0$</b></td>
-                            <td>$0{,}10$</td>
-                            <td>$0{,}05$</td>
+                            <td><b>0</b></td>
+                            <td>0,10</td>
+                            <td>0,05</td>
                         </tr>
                         <tr>
-                            <td><b>$1$</b></td>
-                            <td>$0{,}20$</td>
-                            <td>$0{,}25$</td>
+                            <td><b>1</b></td>
+                            <td>0,20</td>
+                            <td>0,25</td>
                         </tr>
                         <tr>
-                            <td><b>$2$</b></td>
-                            <td>$0{,}15$</td>
-                            <td>$0{,}25$</td>
+                            <td><b>2</b></td>
+                            <td>0,15</td>
+                            <td>0,25</td>
                         </tr>
                     </tbody>
                 </table>
@@ -9334,19 +9390,25 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
 
                 <blockquote>
                 <b><g>Caso de Função de Ligação Não Canónica</g></b>: Caso se utilize uma função de ligação não canónica, a derivada da função de log-verosimilhança em relação a $\boldsymbol{\beta}$ assume a forma estendida $\frac{\partial \mathcal{L}}{\partial \boldsymbol{\beta}} = \sum_{j=1}^{n} \frac{\partial \mathcal{L}_j}{\partial \theta_{j}} \frac{\partial \theta_{j}}{\partial \eta_{j}} \frac{\partial \eta_{j}}{\partial \boldsymbol{\beta}} = \sum_{j=1}^{n} \left[ \frac{y_{j} - \mu_{j}}{a(\phi)} \left( \frac{\partial \theta_{j}}{\partial \eta_{j}} \right) \mathbf{x}_{j} \right]$, conduzindo em forma matricial ao sistema de equações de escore:
+
                 <div class="equacao" id="equacao-58">
                     \begin{equation}
                     \mathbf{X}'\boldsymbol{\Delta}(\mathbf{y} - \boldsymbol{\mu}) = \mathbf{0}
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
-                <div>onde $\boldsymbol{\Delta} = \text{diag}\left\{ \frac{\partial \theta_{j}}{\partial \eta_{j}} \right\}$ é uma matriz diagonal contendo as derivadas das transformações. Consequentemente, a matriz de variância-covariância assintótica do estimador $\mathbf{b}$ passa a ser dada por:</div>
+
+                onde $\boldsymbol{\Delta} = \text{diag}\left\{ \frac{\partial \theta_{j}}{\partial \eta_{j}} \right\}$ é uma matriz diagonal contendo as derivadas das transformações. Consequentemente, a matriz de variância-covariância assintótica do estimador $\mathbf{b}$ passa a ser dada por:
+
+                <br>
+
                 <div class="equacao" id="equacao-58">
                     \begin{equation}
                     \text{Var}(\mathbf{b}) = \mathbf{I}^{-1}(\mathbf{b}) = [\mathbf{X}' \boldsymbol{\Delta} \mathbf{V} \boldsymbol{\Delta} \mathbf{X}]^{-1} \cdot [a(\phi)]^2
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
+
                 </blockquote>
             </div>
 
@@ -9375,83 +9437,6 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                 </div>
             </div>
         </section>
-
-        
-        <!-- MODELOS DE REGRESSÃO (MENU PRINCIPAL) -->
-        <section id="modelos-de-regressao" class="conteudo-seccao" data-grupo="estat2">
-            <h2>MODELOS LINEARES GENERALIZADOS</h2>
-            <div class="texto-livreAuto">
-                 
-                Os Modelos Lineares Generalizados (MLG) surgem de forma consolidada, do ponto de vista teórico, a partir dos trabalhos de Nelder e Wedderburn (1972, apud Fávero & Belfiore, 2017), fornecendo uma abordagem unificada para a modelagem de diversos tipos de variáveis resposta.
-                 
-                Os referidos autores acrescentam ainda que os Modelos Lineares Generalizados "representam um grupo de modelos de regressão lineares e exponenciais não lineares, nos quais a variável dependente possui, por exemplo, distribuição Normal, Bernoulli, Binomial, Poisson ou Poisson-Gama" (Fávero & Belfiore, 2017).
-                 
-                Segundo Myers, Montgomery, Vining e Robinson (2012), todo modelo linear generalizado é composto por três elementos fundamentais:
-                
-                <div class="texto-livreAuto">
-                    <ol class="romano-minusculo">
-                        <li>
-                            <b>Componente Aleatório</b>: a distribuição da variável de resposta (às vezes denominada estrutura de erro);
-                        </li>
-                        <li>
-                            <b>Componente Sistemático</b>: um preditor linear que envolve as variáveis explicativas ou covariáveis;
-                        </li>
-                        <li>
-                            <b>Função de Ligação</b>: uma função que conecta o preditor linear à média esperada da variável resposta.
-                        </li>                        
-                    </ol>
-                </div>
-                
-                Assim, um Modelo Linear Generalizado pode ser formulado como (Fávero & Belfiore, 2017):
-                 
-                <div class="equacao" id="equacao-7">
-                    \begin{equation}
-                    \eta_{j} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
-                </div>
-                
-                em que $\eta_j$ representa a função de ligação canônica, $\beta_{0}$ é o termo constante (intercepto), $\beta_{i}$ ($i = 1, 2, 3, \dots, p$) são os coeficientes associados a cada variável explicativa e correspondem aos parâmetros a serem estimados. As variáveis $X_{ij}$ representam as variáveis explicativas (métricas ou dummies) e o subscrito $j$ indica cada uma das observações da amostra ($j = 1, 2, 3, \dots, n$, sendo $n$ o tamanho da amostra).
-                 
-                São considerados casos particulares dos Modelos Lineares Generalizados — definidos em função das características da variável dependente, da sua distribuição de probabilidade e da respectiva função de ligação canônica — os seguintes modelos:   i) Modelo de Regressão Linear Simples/Múltipla   $$\hat{Y}_{j} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\hat{Y}_{j}$ representa o valor esperado da variável dependente $Y$, de natureza quantitativa e com distribuição Normal.   ii) Modelo de Regressão com Transformação de Box-Cox   $$\frac{Y_{j}^{\lambda} - 1}{\lambda} = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\lambda$ é o parâmetro da transformação de Box-Cox que maximiza a aderência à normalidade da distribuição da nova variável gerada a partir da variável $Y$ original.   iii) Modelo de Regressão Logística Binária   $$\ln\left(\frac{p_{j}}{1 - p_{j}}\right) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $p_{j}$ é a probabilidade de ocorrência do evento de interesse definido por $Y = 1$, considerando que a variável dependente $Y$ é do tipo dummy (binária).   iv) Modelo de Regressão Logística Multinomial   $$\ln\left(\frac{p_{j_m}}{1 - p_{j_m}}\right) = \beta_{0m} + \beta_{1m}X_{1j} + \beta_{2m}X_{2j} + \beta_{3m}X_{3j} + \dots + \beta_{pm}X_{pj}$$em que $p_{j_m}$ ($m = 1, 2, 3, \dots, M - 1$) representa a probabilidade de ocorrência de cada uma das $M$ categorias da variável dependente $Y$.   v) Modelo de Regressão de Poisson para Dados de Contagem   $$\ln(\lambda_{j}) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\lambda_j$ é o valor esperado da quantidade de ocorrências do fenômeno representado pela variável dependente $Y$, a qual apresenta dados de contagem com distribuição de Poisson.   vi) Modelo de Regressão Binomial Negativo para Dados de Contagem   $$\ln(\mu_{j}) = \beta_{0} + \beta_{1}X_{1j} + \beta_{2}X_{2j} + \beta_{3}X_{3j} + \dots + \beta_{p}X_{pj}$$em que $\mu_j$ é o valor esperado da quantidade de ocorrências do fenômeno representado pela variável dependente $Y$, apresentando dados de contagem com distribuição Poisson-Gama (Binomial Negativa).   2.3.1 Estimação de Parâmetros nos MLG   De acordo com Myers et al. (2012), a classe dos Modelos Lineares Generalizados permite ajustar modelos de regressão para dados cuja variável resposta segue qualquer distribuição pertencente à família exponencial, a qual abrange, entre outras, as distribuições Normal, Binomial, Poisson, Geométrica, Binomial Negativa, Exponencial, Gama e Normal Inversa.   A família exponencial constitui uma classe geral de distribuições que engloba diversas distribuições conhecidas como casos especiais. Sua função de densidade de probabilidade (ou função de probabilidade) para uma resposta observada $y$ pode ser expressa na seguinte forma geral:   $$f(y; \theta, \phi) = \exp\left( \frac{y\theta - b(\theta)}{a(\phi)} + c(y, \phi) \right)$$em que $a(\cdot)$, $b(\cdot)$ e $c(\cdot)$ são funções específicas associadas à distribuição. O parâmetro $\theta$ representa o parâmetro de localização (ou parâmetro natural/canônico) da distribuição. A função $a(\phi)$ assume, em geral, a forma $a(\phi) = \frac{\phi}{\omega}$, onde $\omega$ é um peso ou constante conhecida.   A estimação dos parâmetros em modelos lineares generalizados é usualmente realizada através do Método da Máxima Verossimilhança. Contudo, como o sistema envolve equações não lineares, recorre-se a métodos numéricos iterativos — como o método de Newton-Raphson ou o algoritmo do Escore de Fisher — para a obtenção das soluções numéricas (Agresti, 2012).   Assim, segundo Myers et al. (2012), as estimativas dos parâmetros correspondem aos valores de $\beta$ que maximizam a função de log-verossimilhança ($\mathcal{L}$), dada por:   $$\mathcal{L} = \ln L(\beta; y) = \sum_{j=1}^{n} \left[ \frac{y_j \theta_j - b(\theta_j)}{a(\phi)} + c(y_j, \phi) \right]$$Considerando que o preditor linear é dado por $\eta_{j} = g(\mu_{j}) = x_{j}'\beta$, a derivada da função de log-verossimilhança em relação ao vetor de parâmetros $\beta$ obtém-se através da regra da cadeia:   $$\frac{\partial \mathcal{L}}{\partial \beta} = \sum_{j=1}^{n} \frac{\partial \mathcal{L}_j}{\partial \theta_{j}} \frac{\partial \theta_{j}}{\partial \beta} = \sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} \left( y_{j} - \frac{\partial b(\theta_j)}{\partial \theta_{j}} \right) x_{j} \right] = \sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} (y_{j} - \mu_{j}) x_{j} \right]$$Portanto, as estimativas de máxima verossimilhança dos parâmetros são obtidas igualando as equações de escore a zero:   $$\sum_{j=1}^{n} \left[ \frac{1}{a(\phi)} (y_{j} - \mu_{j}) x_{j} \right] = 0$$Nos casos em que $a(\phi)$ é uma constante comum a todas as observações, o sistema simplifica-se para:   $$\sum_{j=1}^{n} \left[ (y_{j} - \mu_{j}) x_{j} \right] = 0$$Em representação matricial, expressa-se como:   $$X'(y - \mu) = 0$$Myers et al. (2012) acrescentam ainda que, desde que as suposições do modelo (incluindo a escolha adequada da função de ligação) sejam satisfeitas, a solução $b$ do sistema matricial anterior é assintoticamente não viesada, ou seja, o seu valor esperado é:   $$E(b) = \beta$$A matriz de variância-covariância assintótica do estimador $b$ é dada por:   $$\text{Var}(b) = I^{-1}(b) = [X'VX]^{-1} \cdot [a(\phi)]^2$$em que $V = \text{diag}\{\sigma_{j}^{2}\}$, sendo que a variância $\sigma_{j}^{2}$ é uma função da média $\mu_j$ e depende da distribuição de probabilidade considerada.   Caso se utilize uma função de ligação não canônica, a derivada da função de log-verossimilhança em relação a $\beta$ assume a seguinte forma estendida:   $$\frac{\partial \mathcal{L}}{\partial \beta} = \sum_{j=1}^{n} \frac{\partial \mathcal{L}_j}{\partial \theta_{j}} \frac{\partial \theta_{j}}{\partial \eta_{j}} \frac{\partial \eta_{j}}{\partial \beta} = \sum_{j=1}^{n} \left[ \frac{y_{j} - \mu_{j}}{a(\phi)} \left( \frac{\partial \theta_{j}}{\partial \eta_{j}} \right) x_{j} \right]$$Na forma matricial, o sistema de equações de escore é representado por:   $$X'\Delta(y - \mu) = 0$$onde $\Delta = \text{diag}\left\{ \frac{\partial \theta_{j}}{\partial \eta_{j}} \right\}$ é uma matriz diagonal contendo as derivadas das transformações.   Consequentemente, a matriz de variância-covariância assintótica do estimador $b$ passa a ser dada por:   $$\text{Var}(b) = I^{-1}(b) = [X' \Delta V \Delta X]^{-1} \cdot [a(\phi)]^2$$
-
-            </div>
-
-            <div class="bloco-container">
-
-                <!-- BLOCO 1 -->
-                <div class="bloco-card">
-                    <div class="bloco-topo">
-                        <span class="bloco-icone"><i class="fas fa-users-slash"></i></span>
-                        <h3>Teoria de Amostragem</h3>
-                    </div>
-                    Domine as técnicas de seleção de amostras representativas. Explore métodos probabilísticos e não-probabilísticos para garantir a validade dos dados.
-                    <a href="#inferencia-teoria-de-amostragem" class="bloco-btn">Ver Amostragem</a>
-                </div>
-
-                <!-- BLOCO 2 -->
-                <div class="bloco-card">
-                    <div class="bloco-topo">
-                        <span class="bloco-icone"><i class="fas fa-crosshairs"></i></span>
-                        <h3>Teoria de Estimação</h3>
-                    </div>
-                    Estime parâmetros populacionais desconhecidos através de estimadores pontuais e intervalos de confiança com margens de erro controladas.
-                    <a href="#inferencia-teoria-de-estimacao" class="bloco-btn">Ver Estimação</a>
-                </div>
-
-                <!-- BLOCO 3 -->
-                <div class="bloco-card">
-                    <div class="bloco-topo">
-                        <span class="bloco-icone"><i class="fas fa-balance-scale"></i></span>
-                        <h3>Teoria de Decisão</h3>
-                    </div>
-                    Aplique modelos matemáticos e estatísticos para escolher a melhor estratégia diante de cenários de risco, incerteza e cenários competitivos.
-                    <a href="#inferencia-teoria-de-decisao" class="bloco-btn">Teste de Hipóteses</a>
-                </div>
-            </div>
-
-        </section>
-
 
         <!-- MODELOS DE REGRESSÃO LINEAR SIMPLES (MENU PRINCIPAL) -->
         <section id="regressão-linear-simples" class="conteudo-seccao" data-grupo="estat-econometria" data-capitulo="7">
