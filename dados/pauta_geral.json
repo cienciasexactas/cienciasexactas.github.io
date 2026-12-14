@@ -11142,7 +11142,7 @@
       "presenca": 0,
       "trabInd": null,
       "trabGrp": null,
-      "teste1": "",
+      "teste1": "0.25",
       "teste2": "",
       "exame": "",
       "notaProf": "",
@@ -11188,7 +11188,7 @@
       "presenca": 0,
       "trabInd": null,
       "trabGrp": null,
-      "teste1": "",
+      "teste1": "0.25",
       "teste2": "",
       "exame": "",
       "notaProf": "",
@@ -11234,7 +11234,7 @@
       "presenca": 0,
       "trabInd": null,
       "trabGrp": null,
-      "teste1": "",
+      "teste1": "0.25",
       "teste2": "",
       "exame": "",
       "notaProf": "",
@@ -11277,10 +11277,10 @@
       "estatuto": "Repetente",
       "curso": "gestao-iscgvsm",
       "ano": "2026-2027",
-      "presenca": "",
-      "trabInd": "",
-      "trabGrp": "",
-      "teste1": "",
+      "presenca": 0,
+      "trabInd": null,
+      "trabGrp": null,
+      "teste1": "0.25",
       "teste2": "",
       "exame": "",
       "notaProf": "",
@@ -11313,7 +11313,7 @@
         "grp_Trabalho II": ""
       },
       "dataCriacao": 1797206400000,
-      "situacao": "Pendente"
+      "situacao": "Exame (0)"
     }
   ],
   "planilhasColunasPorCadeira": {
