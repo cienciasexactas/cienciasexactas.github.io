@@ -4713,7 +4713,7 @@
         "indiv_Trabalho I": "10",
         "indiv_Trabalho II": "12"
       },
-      "situacao": "Exame (5)",
+      "situacao": "Exame (9)",
       "_valorNota": 5
     },
     {
@@ -4798,12 +4798,12 @@
         "indiv_Trabalho I": "10",
         "indiv_Trabalho II": "0"
       },
-      "situacao": "Exame (5)"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD004",
       "senha": "G1E3",
-      "nome": "Atunizia Lima",
+      "nome": "Atunizia Quaresma Pires Lima",
       "cadeira": "Cálculo Econométrico",
       "estatuto": "Novo",
       "curso": "gestao-iscgvsm",
@@ -4840,7 +4840,7 @@
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "7"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD005",
@@ -4924,7 +4924,7 @@
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD007",
@@ -5008,7 +5008,7 @@
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0"
       },
-      "situacao": "Exame (1)"
+      "situacao": "Exame (3)"
     },
     {
       "id": "GES2SAUD009",
@@ -5092,7 +5092,7 @@
         "indiv_Trabalho I": "10",
         "indiv_Trabalho II": "16"
       },
-      "situacao": "Exame (6)"
+      "situacao": "Exame (7)"
     },
     {
       "id": "GES2SAUD011",
@@ -5134,7 +5134,7 @@
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD012",
@@ -5218,7 +5218,7 @@
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0"
       },
-      "situacao": "Exame (1)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "GES2SAUD014",
@@ -5302,7 +5302,7 @@
         "indiv_Trabalho I": "10",
         "indiv_Trabalho II": "7"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD016",
@@ -5344,7 +5344,7 @@
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (6)"
     },
     {
       "id": "GES2SAUD017",
@@ -5428,7 +5428,7 @@
         "indiv_Trabalho I": "10",
         "indiv_Trabalho II": "7"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD019",
@@ -5470,7 +5470,7 @@
         "indiv_Trabalho I": "10",
         "indiv_Trabalho II": "14"
       },
-      "situacao": "Exame (5)",
+      "situacao": "Exame (8)",
       "_valorNota": 5
     },
     {
@@ -5555,7 +5555,7 @@
         "indiv_Trabalho I": "0",
         "indiv_Trabalho II": "0"
       },
-      "situacao": "Exame (4)"
+      "situacao": "Exame (5)"
     },
     {
       "id": "GES2SAUD022",
