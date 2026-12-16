@@ -5904,7 +5904,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 18.89,
-      "trabInd": 7.5,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -5931,9 +5931,10 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "7.5"
+        "indiv_Trabalho I": "7.5",
+        "indiv_Trabalho I (11&16/12/2026)": "7.5"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "ECON2002",
@@ -5944,7 +5945,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 10,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -5971,9 +5972,10 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "10"
+        "indiv_Trabalho I": "10",
+        "indiv_Trabalho I (11&16/12/2026)": "10"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "ECON2003",
@@ -5984,7 +5986,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 17.78,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6011,7 +6013,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -6024,7 +6027,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 13.33,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6051,7 +6054,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (1)"
     },
@@ -6064,7 +6068,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 12.22,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6091,7 +6095,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (1)"
     },
@@ -6104,7 +6109,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 7.5,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6131,9 +6136,10 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "7.5"
+        "indiv_Trabalho I": "7.5",
+        "indiv_Trabalho I (11&16/12/2026)": "7.5"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "ECON2007",
@@ -6144,7 +6150,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 17.78,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6171,7 +6177,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -6184,7 +6191,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 10,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6211,9 +6218,10 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "10"
+        "indiv_Trabalho I": "10",
+        "indiv_Trabalho I (11&16/12/2026)": "10"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "ECON2009",
@@ -6224,7 +6232,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 16.67,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6251,7 +6259,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -6264,7 +6273,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 17.78,
-      "trabInd": 7.5,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6291,9 +6300,10 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "7.5"
+        "indiv_Trabalho I": "7.5",
+        "indiv_Trabalho I (11&16/12/2026)": "7.5"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "ECON2011",
@@ -6304,7 +6314,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 12.22,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6331,7 +6341,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (1)"
     },
@@ -6344,7 +6355,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 10,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6371,9 +6382,10 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "10"
+        "indiv_Trabalho I": "10",
+        "indiv_Trabalho I (11&16/12/2026)": "10"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "ECON2013",
@@ -6384,7 +6396,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 14.44,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6411,7 +6423,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (1)",
       "_valorNota": 2,
@@ -6426,7 +6439,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 15.56,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6453,7 +6466,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (2)",
       "_valorNota": 2,
@@ -6468,7 +6482,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 17.78,
-      "trabInd": 7.5,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6495,9 +6509,10 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "7.5"
+        "indiv_Trabalho I": "7.5",
+        "indiv_Trabalho I (11&16/12/2026)": "7.5"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "ECON2016",
@@ -6508,7 +6523,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 18.89,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6535,7 +6550,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -6548,7 +6564,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 12.22,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6575,7 +6591,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (1)"
     },
@@ -6588,7 +6605,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 17.78,
-      "trabInd": 7.5,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6615,9 +6632,10 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "7.5"
+        "indiv_Trabalho I": "7.5",
+        "indiv_Trabalho I (11&16/12/2026)": "10"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "ECON2019",
@@ -6628,7 +6646,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 20,
-      "trabInd": 10,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6655,9 +6673,10 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "10"
+        "indiv_Trabalho I": "10",
+        "indiv_Trabalho I (11&16/12/2026)": "10"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "ECON2020",
@@ -6668,7 +6687,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 15.56,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6695,7 +6714,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -6708,7 +6728,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 17.78,
-      "trabInd": 7.5,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6735,9 +6755,10 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "7.5"
+        "indiv_Trabalho I": "7.5",
+        "indiv_Trabalho I (11&16/12/2026)": "7.5"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "ECON2022",
@@ -6748,7 +6769,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 14.44,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6775,7 +6796,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (1)"
     },
@@ -6788,7 +6810,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 12.22,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6815,7 +6837,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (1)"
     },
@@ -6828,7 +6851,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 17.78,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6855,7 +6878,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -6868,7 +6892,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 18.89,
-      "trabInd": 7.5,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6895,9 +6919,10 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "7.5"
+        "indiv_Trabalho I": "7.5",
+        "indiv_Trabalho I (11&16/12/2026)": "7.5"
       },
-      "situacao": "Exame (3)"
+      "situacao": "Exame (2)"
     },
     {
       "id": "ECON2026",
@@ -6908,7 +6933,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 17.78,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -6935,7 +6960,8 @@
         "pres_15/01/2027": "P",
         "pres_20/01/2027": "P",
         "pres_22/01/2027": "P",
-        "indiv_Trabalho I": "0"
+        "indiv_Trabalho I": "0",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "situacao": "Exame (2)"
     },
@@ -10879,7 +10905,7 @@
       "curso": "economia",
       "ano": "2026-2027",
       "presenca": 2,
-      "trabInd": 0,
+      "trabInd": null,
       "trabGrp": null,
       "teste1": "",
       "teste2": "",
@@ -10909,7 +10935,8 @@
         "indiv_Trabalho III": "",
         "indiv_Trabalho IV": "",
         "grp_Trabalho I": "",
-        "grp_Trabalho II": ""
+        "grp_Trabalho II": "",
+        "indiv_Trabalho I (11&16/12/2026)": "0"
       },
       "dataCriacao": 1795737600000,
       "situacao": "Exame (0)"
