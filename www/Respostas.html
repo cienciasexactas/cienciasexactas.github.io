@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="FotoPerfil.jpg">
+    <title>Prof. Wadiley | Ciências Exactas</title>
+
+    <!-- WEB APP MANIFEST -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- FONT AWESOME PARA ÍCONES DAS REDES SOCIAIS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- LIGAÇÃO AO FICHEIRO CSS EXTERNO -->
+    <link rel="stylesheet" href="trabalhos.css">
+    <link rel="stylesheet" href="pauta.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- Chart.js para os gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- 1. Primeiro carregas as configurações e datas -->
+    <script src="config.js"></script>
+
+    <script src="pauta.js"></script> <!-- Coloca aqui -->
+    <script src="trabalhos.js"></script>
+
+    <!-- 2. Depois carregas a lógica principal do teu site -->
+    <script src="script.js"></script>
+
+    <!-- 3. Por fim, carregas o MathJax para formatar as fórmulas matemáticas -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- PRISM.JS PARA DESTACAR SINTAXE DE CÓDIGO -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-r.min.js"></script>
+
+    <!-- EMAILJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <!-- REGISTO DO SERVICE WORKER -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker registado com sucesso!'))
+                    .catch(err => console.log('Erro ao registar Service Worker:', err));
+            });
+        }
+    </script>
+
+    <!-- ESTILO PARA OS SUBMENUS EM CASCATA -->
+    <style>
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown .dropdown-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: 0;
+            min-width: 180px;
+        }
+
+        .dropdown:hover>.dropdown-content {
+            display: block;
+        }
+
+        .nav-links>.dropdown>.dropdown-content {
+            left: 0;
+            top: 100%;
+        }
+
+        /* Controlo de visibilidade das secções */
+        .conteudo-seccao {
+            display: none;
+        }
+
+        .conteudo-seccao.ativo {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR FIXA / RESPONSIVA -->
+    <nav class="navbar">
+        <!-- 1. CABEÇALHO DA NAVBAR (Perfil + Botão Hambúrguer para Mobile) -->
+        <div class="nav-header">
+            <!-- Perfil / Logo -->
+            <a href="#" class="nav-profile">
+                <div class="nav-photo">
+                    <img src="FotoPerfil.jpg" alt="Perfil">
+                </div>
+            </a>
+
+            <!-- Área da Pesquisa (Mobile) -->
+            <div class="search-container" id="searchContainer">
+                <button type="button" class="search-icon-btn" id="searchOpenBtn" aria-label="Abrir Pesquisa">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+
+                <div class="search-input-wrapper" id="searchInputWrapper">
+                    <input type="text" id="searchInput" placeholder="Pesquisar..." autocomplete="off">
+                    <button type="button" class="search-close-btn" id="searchCloseBtn"
+                        aria-label="Fechar Pesquisa">&times;</button>
+                </div>
+            </div>
+
+            <!-- 3. Selector de Idioma Mobile (NOVO) -->
+            <div class="lang-selector-mobile notranslate">
+                <select id="select-idioma-mobile"></select>
+            </div>
+
+            <!-- Botão Hambúrguer -->
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- 2. CONJUNTO DE LINKS (Com id="navLinks" adicionado para o JavaScript) -->
+        <div class="nav-links" id="navLinks">
+
+            <!-- MENU: ESTATÍSTICA DESCRITIVA (Com Submenus em Cascata) -->
+            <div class="dropdown">
+                <a href="#estatistica-descritiva">Estatística I</a>
+                <div class="dropdown-content">
+                    <!-- Submenu 1: Exploração de Dados Univariados -->
+                    <div class="dropdown">
+                        <a href="#exploracao-de-dados-univariados">Exploração de Dados Univariados</a>
+                        <div class="dropdown-content">
+                            <a href="#distribuicao-de-frequencias">Distribuição de Frequências</a>
+                            <a href="#representacao-grafica">Representação Gráfica</a>
+                        </div>
+                    </div>
+                    <!-- Submenu 2: Medidas Resumo -->
+                    <div class="dropdown">
+                        <a href="#estatistica-medidas-resumo">Medidas Resumo</a>
+                        <div class="dropdown-content">
+                            <a href="#medidas-de-posicao">Medidas de Posição</a>
+                            <a href="#medidas-de-dispersao">Medidas de Dispersão</a>
+                            <a href="#medidas-de-forma">Medidas de Forma</a>
+                        </div>
+                    </div>
+                    <!-- Submenu 3: Exploração de Dados Bi-Variádos -->
+                    <div class="dropdown">
+                        <a href="#exploracao-de-dados-bivariados">Exploração de Dados Bivariados</a>
+                        <div class="dropdown-content">
+                            <a href="#medidas-de-associacao">Associação entre Variáveis</a>
+                            <a href="#medidas-de-correlacao">Correlação entre Variáveis</a>
+                        </div>
+                    </div>
+                    <!-- Submenu 4: Número Índice -->
+                    <div class="dropdown">
+                        <a href="#numeros-indices">Números Índices</a>
+                        <div class="dropdown-content">
+                            <a href="#medidas-de-concentracao">Medidas de Concentração</a>
+                            <a href="#medidas-de-desigualdade">Medidas de Desigualdade</a>
+                            <a href="#medidas-de-pobreza">Medidas de Pobreza</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÁREA DIREITA (Desktop): Lupa + Selector de Idioma -->
+        <div class="nav-actions-desktop">
+            <div class="search-desktop-wrapper" id="searchDesktopWrapper">
+                <button type="button" class="search-desktop-btn" id="searchDesktopBtn" aria-label="Pesquisar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <div class="search-desktop-input-container">
+                    <input type="text" id="searchInputDesktop" placeholder="Pesquisar..." autocomplete="on" />
+                    <button type="button" class="search-desktop-close" id="searchDesktopClose">&times;</button>
+                </div>
+            </div>
+
+            <div class="lang-selector-desktop notranslate">
+                <select id="langSelect"></select>
+            </div>
+
+        </div>
+    </nav>    
+
+    <div class="container">
+
+        <!-- Secção de Notícias (Grelha Dinâmica Visível por Defeito) -->
+        
+
+        <!-- ESTATÍSTICA DESCRITIVA (MENU PRINCIPAL) -->
+        <section id="estatistica-descritiva" class="conteudo-seccao" data-grupo="estat1" data-capitulo="2">
+            <h2>ESTATÍSTICA DESCRITIVA</h2>
+            <div class="texto-livreAuto">
+                                <div class="texto-livreAuto">
+                    <h2>Parte II: Resoluções Pedagógicas</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 1 — Cacau e Copra (STP)</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Totais e agregados</b>:
+                            $V_0 = 2{,}5(400) + 1{,}5(200) = 1300$; $V_t = 3{,}0(350) + 2{,}0(300) = 1650 \implies I_V = \frac{1650}{1300} \approx 1{,}2692$.
+                            $\sum P_t Q_0 = 3{,}0(400) + 2{,}0(200) = 1600 \implies I_L(P) = \frac{1600}{1300} \approx 1{,}2308$.
+                            $\sum P_0 Q_t = 2{,}5(350) + 1{,}5(300) = 1325$; $\sum P_t Q_t = 1650 \implies I_P(P) = \frac{1650}{1325} \approx 1{,}2453$.
+                        </li>
+                        <li>
+                            <b>1. Fisher e Marshall-Edgeworth</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                I_F(P) = \sqrt{1{,}2308 \times 1{,}2453} \approx 1{,}2380 \quad, \qquad I_E = \frac{3{,}0(750) + 2{,}0(500)}{2{,}5(750) + 1{,}5(500)} = \frac{3250}{2625} \approx 1{,}2381
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>2. Divisia discreto</b>: Pesos médios $w_{\text{cacau},0} = \frac{1000}{1300} \approx 0{,}7692$, $w_{\text{cacau},t} = \frac{1050}{1650} \approx 0{,}6364 \implies \bar{w}_{\text{cacau}} \approx 0{,}7028$; e $w_{\text{copra},0} \approx 0{,}2308$, $w_{\text{copra},t} \approx 0{,}3636 \implies \bar{w}_{\text{copra}} \approx 0{,}2972$.
+
+                            <div class="equacao">
+                                \begin{equation}
+                                I_D = \left(\frac{3{,}0}{2{,}5}\right)^{0{,}7028}\left(\frac{2{,}0}{1{,}5}\right)^{0{,}2972} \approx 1{,}1373 \times 1{,}0893 \approx 1{,}2389
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>3. Reversibilidade dos fatores e crítica</b>: $I_L(Q) = \frac{1325}{1300} \approx 1{,}0192$ e $I_P(Q) = \frac{1650}{1600} = 1{,}03125 \implies I_F(Q) = \sqrt{1{,}0192 \times 1{,}03125} \approx 1{,}0252$. Verifica-se $I_F(P) \times I_F(Q) \approx 1{,}2380 \times 1{,}0252 \approx 1{,}2692 = I_V$.
+                        </li>
+                    </ul>
+                </div>
+
+                <blockquote>
+                    <b><g>Nota de Hoffmann</g></b>: Apesar da consistência formal, o Índice Ideal de Fisher não corresponde ao custo direto de um único cabaz físico concreto.
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 2 — Receitas Turísticas em Príncipe</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Deflação e variação real</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \text{Real}_{2024} = \frac{1\,200\,000}{150} \times 100 = 800\,000 \quad, \qquad \text{Real}_{2025} = \frac{1\,680\,000}{175} \times 100 = 960\,000
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Variação percentual real: $\Delta\% = \frac{960\,000 - 800\,000}{800\,000} \times 100 = +20\%$.
+                        </li>
+                        <li><b>2. Mudança de base ($2024 = 100$)</b>: Fator $= \frac{150}{100} = 1{,}5$. Novo deflator: $2024 = 100{,}0$; $2025 = \frac{175}{1{,}5} \approx 116{,}67$.</li>
+                        <li><b>3. Exatidão teórica</b>: Segundo Spiegel, a deflação só é matematicamente exata quando o deflator satisfaz o teste de reversibilidade dos fatores (destacando-se o Índice Ideal de Fisher no plano teórico).</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 3 — Encadeamento em Mé-Zochi</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>1. Fator $k$</b>: $k = \frac{\text{Nova}_{2022}}{\text{Antiga}_{2022}} = \frac{100}{125} = 0{,}80$ (inverso: $1{,}25$ para levar a série nova ao patamar $125$).</li>
+                        <li><b>2. Série encadeada na base 2018</b>: $2024 \to 112 \times 1{,}25 = 140{,}0$; $2026 \to 120 \times 1{,}25 = 150{,}0$.</li>
+                        <li><b>3. Variação 2024–2026 e teste circular</b>: $\Delta\% = \frac{120 - 112}{112} \times 100 \approx +7{,}14\%$. Índices com ponderações variáveis não cumprem o teste circular ($I_{a/b} \times I_{b/c} = I_{a/c}$), pelo que encadeamentos sucessivos exigem cautela na leitura.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 4 — Campanha de Saúde Pública em STP</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Marshall-Edgeworth ($I_E$)</b>: Com $Q_{\text{rádio}} = 220$ e $Q_{\text{digital}} = 220$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                I_E = \frac{60(220) + 45(220)}{50(220) + 30(220)} = \frac{23\,100}{17\,600} = 1{,}3125 \quad (131{,}25)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li><b>2. Variação face à base</b>: $\frac{131{,}25 - 100}{100} \times 100 = +31{,}25\%$.</li>
+                        <li><b>3. Cautela metodológica</b>: Mudanças rápidas no consumo de mídia (como a migração para o digital) tornam necessária a revisão periódica dos pesos, tal como ocorre nos orçamentos familiares.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Prof. Wadiley Nascimento. || "Sem dados, você é apenas mais uma pessoa com uma opinião.” — W. Edwards Deming.</p>
+    </footer>
+
+    <div class="rodape-impressao">
+        <span>Prof. Wadiley Nascimento || Mestre em Estatística (Estatística Computacional) || (+239) 980 10 45</span>
+    </div>
+
+    <!-- Contentor invisível mas funcional para a API do Google Translate -->
+    <div id="google_translate_element" style="position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0;"></div>
+
+    <!-- Script da API do Google Translate -->
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
