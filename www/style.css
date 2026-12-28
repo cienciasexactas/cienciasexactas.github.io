@@ -1219,6 +1219,49 @@ mjx-container[jax="CHTML"][display="true"]>mjx-math,
     width: 100%;
 }
 
+.texto-livreAuto .bloco-exemplo .equacao p {
+    margin-bottom: 133px !important;
+    margin-top: 133px !important;
+}
+
+.texto-livreAuto .bloco-exemplo .equacao {
+    position: relative;
+    clear: both;
+    display: block;
+    margin-bottom: 0.25rem;
+    overflow-x: auto;
+}
+
+/* Caixas internas: uma única fonte de verdade */
+.texto-livreAuto .bloco-exemplo .texto-livreAuto {
+    display: block;
+    margin-top: 0.65rem;
+    margin-bottom: 0.85rem;
+}
+
+.texto-livreAuto .bloco-exemplo .equacao + p,
+.texto-livreAuto .bloco-exemplo .equacao + .texto-livreAuto {
+    margin-top: 1.85rem;
+}
+
+/* Listas dentro das caixas */
+.texto-livreAuto .bloco-exemplo .texto-livreAuto :is(ul, ol) {
+    margin-top: 0.25rem;
+    margin-bottom: -1.85rem;
+    padding-top: 0;
+    padding-left: 1.5rem;
+}
+
+/* Preserva o respiro curto após a equação (Exemplo 16.2) */
+.texto-livreAuto .bloco-exemplo .equacao + .texto-livreAuto :is(ul, ol) {
+    margin-top: 0;
+}
+
+/* Espaço entre itens */
+.texto-livreAuto .bloco-exemplo :is(ul, ol) > li + li {
+    margin-top: 0.4rem;
+}
+
 /* 2. ESPAÇAMENTO EXTERNO: ACIMA (Topo)
    ---------------------------------------------------------------------------- */
 /* Zera a margem inferior do elemento (parágrafo, tabela ou figura) que vem LOGO ANTES */

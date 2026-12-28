@@ -14,20 +14,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
     <!-- LIGAÇÃO AO FICHEIRO CSS EXTERNO -->
-    <link rel="stylesheet" href="trabalhos.css">
-    <link rel="stylesheet" href="pauta.css">
     <link rel="stylesheet" href="style.css">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <!-- Chart.js para os gráficos -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- 1. Primeiro carregas as configurações e datas -->
-    <script src="config.js"></script>
-
-    <script src="pauta.js"></script> <!-- Coloca aqui -->
-    <script src="trabalhos.js"></script>
 
     <!-- 2. Depois carregas a lógica principal do teu site -->
     <script src="script.js"></script>
@@ -40,52 +32,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-r.min.js"></script>
 
-    <!-- EMAILJS -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-
-    <!-- REGISTO DO SERVICE WORKER -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('Service Worker registado com sucesso!'))
-                    .catch(err => console.log('Erro ao registar Service Worker:', err));
-            });
-        }
-    </script>
-
-    <!-- ESTILO PARA OS SUBMENUS EM CASCATA -->
-    <style>
-        .dropdown {
-            position: relative;
-        }
-
-        .dropdown .dropdown-content {
-            display: none;
-            position: absolute;
-            left: 100%;
-            top: 0;
-            min-width: 180px;
-        }
-
-        .dropdown:hover>.dropdown-content {
-            display: block;
-        }
-
-        .nav-links>.dropdown>.dropdown-content {
-            left: 0;
-            top: 100%;
-        }
-
-        /* Controlo de visibilidade das secções */
-        .conteudo-seccao {
-            display: none;
-        }
-
-        .conteudo-seccao.ativo {
-            display: block;
-        }
-    </style>
 </head>
 
 <body>
@@ -133,45 +79,20 @@
         <div class="nav-links" id="navLinks">
 
             <!-- MENU: ESTATÍSTICA DESCRITIVA (Com Submenus em Cascata) -->
-            <div class="dropdown">
-                <a href="#estatistica-descritiva">Estatística I</a>
-                <div class="dropdown-content">
-                    <!-- Submenu 1: Exploração de Dados Univariados -->
-                    <div class="dropdown">
-                        <a href="#exploracao-de-dados-univariados">Exploração de Dados Univariados</a>
-                        <div class="dropdown-content">
-                            <a href="#distribuicao-de-frequencias">Distribuição de Frequências</a>
-                            <a href="#representacao-grafica">Representação Gráfica</a>
-                        </div>
-                    </div>
-                    <!-- Submenu 2: Medidas Resumo -->
-                    <div class="dropdown">
-                        <a href="#estatistica-medidas-resumo">Medidas Resumo</a>
-                        <div class="dropdown-content">
-                            <a href="#medidas-de-posicao">Medidas de Posição</a>
-                            <a href="#medidas-de-dispersao">Medidas de Dispersão</a>
-                            <a href="#medidas-de-forma">Medidas de Forma</a>
-                        </div>
-                    </div>
-                    <!-- Submenu 3: Exploração de Dados Bi-Variádos -->
-                    <div class="dropdown">
-                        <a href="#exploracao-de-dados-bivariados">Exploração de Dados Bivariados</a>
-                        <div class="dropdown-content">
-                            <a href="#medidas-de-associacao">Associação entre Variáveis</a>
-                            <a href="#medidas-de-correlacao">Correlação entre Variáveis</a>
-                        </div>
-                    </div>
-                    <!-- Submenu 4: Número Índice -->
-                    <div class="dropdown">
-                        <a href="#numeros-indices">Números Índices</a>
-                        <div class="dropdown-content">
-                            <a href="#medidas-de-concentracao">Medidas de Concentração</a>
-                            <a href="#medidas-de-desigualdade">Medidas de Desigualdade</a>
-                            <a href="#medidas-de-pobreza">Medidas de Pobreza</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <a href="#exercícios-de-estatistica-descritiva">ESTATÍSTICA I</a>
+
+            <!-- MENU: ESTATÍSTICA DESCRITIVA (Com Submenus em Cascata) -->
+            <a href="#exercícios-de-probabilidade">PROBABILIDADE</a>
+
+            <!-- MENU: ESTATÍSTICA DESCRITIVA (Com Submenus em Cascata) -->
+            <a href="#exercícios-de-estatistica-inferencial">ESTATÍSTICA II</a>
+
+            <!-- MENU: ESTATÍSTICA DESCRITIVA (Com Submenus em Cascata) -->
+            <a href="#exercícios-de-modelos-de-regressão">MODELOS DE REGRESSÃO</a>
+
+            <!-- MENU: ESTATÍSTICA DESCRITIVA (Com Submenus em Cascata) -->
+            <a href="#exercícios-de-analise-de-variancia">ANOVA</a>
+
         </div>
 
         <!-- ÁREA DIREITA (Desktop): Lupa + Selector de Idioma -->
@@ -203,11 +124,12 @@
         
 
         <!-- ESTATÍSTICA DESCRITIVA (MENU PRINCIPAL) -->
-        <section id="estatistica-descritiva" class="conteudo-seccao" data-grupo="estat1" data-capitulo="2">
+        <section id="exercícios-de-estatistica-descritiva" class="conteudo-seccao" data-grupo="estat1" data-capitulo="2">
             <h2>ESTATÍSTICA DESCRITIVA</h2>
             <div class="texto-livreAuto">
-                                <div class="texto-livreAuto">
-                    <h2>Parte II: Resoluções Pedagógicas</h2>
+
+                <div class="texto-livreAuto">
+                    <h2>NÚMEROS ÍNDICES</h2>
                 </div>
 
                 <div class="texto-livreAuto">
@@ -307,6 +229,428 @@
                         <li><b>3. Cautela metodológica</b>: Mudanças rápidas no consumo de mídia (como a migração para o digital) tornam necessária a revisão periódica dos pesos, tal como ocorre nos orçamentos familiares.</li>
                     </ul>
                 </div>
+
+                <div class="texto-livreAuto">
+                    <h2>MEDIDAS DE CONCENTRAÇÃO</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 1 — Telecomunicações em STP</h4>
+                </div>
+
+                Dimensão total: $\sum X_i = 70 + 10 + 10 + 10 = 100$.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Quotas e $CR_k$</b>:
+                            $y_1 = 0{,}70$; $y_2 = 0{,}10$; $y_3 = 0{,}10$; $y_4 = 0{,}10$.
+                            $CR_2 = y_1 + y_2 = 0{,}70 + 0{,}10 = 0{,}80$ ($80\%$);
+                            $CR_4 = 0{,}70 + 0{,}10 + 0{,}10 + 0{,}10 = 1{,}00$ ($100\%$).
+                        </li>
+                        <li>
+                            <b>2. Hirschman-Herfindahl ($H$) e Rosenbluth ($B$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                H = (0{,}70)^2 + (0{,}10)^2 + (0{,}10)^2 + (0{,}10)^2 = 0{,}49 + 0{,}01 + 0{,}01 + 0{,}01 = 0{,}52
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Soma ponderada pelos postos: $\sum i \cdot y_i = 1(0{,}70) + 2(0{,}10) + 3(0{,}10) + 4(0{,}10) = 0{,}70 + 0{,}20 + 0{,}30 + 0{,}40 = 1{,}60$.
+
+                            <div class="equacao">
+                                \begin{equation}
+                                B = \frac{1}{2(1{,}60) - 1} = \frac{1}{3{,}20 - 1} = \frac{1}{2{,}20} \approx 0{,}4545
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>3. Limitação do $CR_k$ vs. $H$ e $B$</b>:
+                            No cenário simétrico ($y_i = 0{,}25$ para as $4$ empresas), $CR_4$ continua a ser $1{,}00$, pois ignora a repartição interna entre as $k$ maiores. Já $H$ cairia para $4 \times (0{,}25)^2 = 0{,}25$ e $\sum i \cdot y_i = 2{,}50 \implies B = \frac{1}{2(2{,}50)-1} = 0{,}25$. Tanto $H$ como $B$ distinguem claramente a dominância de um único operador.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 2 — Exportadores Agrícolas em Água Grande</h4>
+                </div>
+
+                Dimensão total: $\sum X_i = 500 + 250 + 150 + 60 + 40 = 1000\text{ t}$.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Quotas e $CR_2$</b>:
+                            $y_1 = 0{,}50$; $y_2 = 0{,}25$; $y_3 = 0{,}15$; $y_4 = 0{,}06$; $y_5 = 0{,}04$.
+                            $CR_2 = 0{,}50 + 0{,}25 = 0{,}75$ ($75\%$ do volume exportado).
+                        </li>
+                        <li>
+                            <b>2. Entropia da Informação ($E$)</b>: Com $E = -\sum y_i \ln y_i$:
+                            $-0{,}50 \ln(0{,}50) \approx 0{,}3466$;
+                            $-0{,}25 \ln(0{,}25) \approx 0{,}3466$;
+                            $-0{,}15 \ln(0{,}15) \approx 0{,}2846$;
+                            $-0{,}06 \ln(0{,}06) \approx 0{,}1688$;
+                            $-0{,}04 \ln(0{,}04) \approx 0{,}1288$.
+
+                            <div class="equacao">
+                                \begin{equation}
+                                E \approx 1{,}2754 \quad, \qquad E_{\max} = \ln(5) \approx 1{,}6094
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>3. Interpretação</b>: Como $E$ é uma medida direta de desconcentração, o valor $1{,}2754$ face ao máximo de $1{,}6094$ mostra que o setor ainda apresenta uma concentração moderada/alta (dado que apenas duas empresas dominam $75\%$ das exportações), embora não esteja em monopólio ($E = 0$).
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 3 — Cooperativas em Mé-Zóchi (Desigualdade vs. Concentração)</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Desigualdade ($G$)</b>: Em ambos os casos, todas as unidades têm exatamente a mesma quota ($y_i = 1/n$). Logo, a desigualdade é nula ($G = 0$) tanto na Associação Alpha como na Associação Beta.
+                        </li>
+                        <li>
+                            <b>2. Índice de Hirschman-Herfindahl ($H$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \text{Associação Alpha } (n=2): \quad H = (0{,}50)^2 + (0{,}50)^2 = 0{,}25 + 0{,}25 = 0{,}50
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \text{Associação Beta } (n=200): \quad H = 200 \times (0{,}005)^2 = 200 \times 0{,}000025 = 0{,}005
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <blockquote>
+                    <b><g>Distinção Conceitual</g></b>: A desigualdade avalia apenas a assimetria relativa entre os agentes, ignorando o número total ($n$). Já a concentração industrial é uma função decrescente de $n$: mesmo sem desigualdade, um duopólio (Alpha) é fortemente concentrado ($H = 0{,}50$), enquanto um mercado pulverizado com $200$ pequenos produtores (Beta) tem concentração quase nula ($H = 0{,}005$).
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 4 — Rádios em São Tomé e Príncipe</h4>
+                </div>
+
+                Dimensão total: $\sum X_i = 48 + 24 + 16 + 12 = 100$ mil ouvintes.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Quotas, $CR_2$ e Rosenbluth ($B$)</b>:
+                            $y_1 = 0{,}48$; $y_2 = 0{,}24$; $y_3 = 0{,}16$; $y_4 = 0{,}12$.
+                            $CR_2 = 0{,}48 + 0{,}24 = 0{,}72$ ($72\%$ da audiência).
+                            $\sum i \cdot y_i = 1(0{,}48) + 2(0{,}24) + 3(0{,}16) + 4(0{,}12) = 0{,}48 + 0{,}48 + 0{,}48 + 0{,}48 = 1{,}92$.
+
+                            <div class="equacao">
+                                \begin{equation}
+                                B = \frac{1}{2(1{,}92) - 1} = \frac{1}{3{,}84 - 1} = \frac{1}{2{,}84} \approx 0{,}3521
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>2. Entropia ($E$)</b>:
+                            $-0{,}48 \ln(0{,}48) \approx 0{,}3523$;
+                            $-0{,}24 \ln(0{,}24) \approx 0{,}3425$;
+                            $-0{,}16 \ln(0{,}16) \approx 0{,}2932$;
+                            $-0{,}12 \ln(0{,}12) \approx 0{,}2544$.
+
+                            <div class="equacao">
+                                \begin{equation}
+                                E \approx 1{,}2424 \quad, \qquad E_{\max} = \ln(4) \approx 1{,}3863
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>3. Leitura para Comunicação</b>: A proximidade relativa de $E$ ($1{,}2424$) ao teto máximo ($1{,}3863$) indica alguma diversidade entre as $4$ estações, mas o $CR_2$ de $72\%$ e o peso da rádio nacional ($48\%$) alertam que a maioria da população ainda se informa através de apenas dois canais.
+                        </li>
+                    </ul>
+                </div>
+                <div class="texto-livreAuto">
+                    <h2>MEDIDAS DE DESIGUALDADE</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 1 — Pescadores em Água Grande (STP)</h4>
+                </div>
+
+                Soma total e média: $\sum X_i = 10 + 20 + 30 + 40 = 100 \implies \mu = \frac{100}{4} = 25$.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Pontos da Curva de Lorenz ($p_i, q_i$)</b>:
+                            $i = 1$: $p_1 = 0{,}25$, $q_1 = \frac{10}{100} = 0{,}10$;
+                            $i = 2$: $p_2 = 0{,}50$, $q_2 = \frac{30}{100} = 0{,}30$;
+                            $i = 3$: $p_3 = 0{,}75$, $q_3 = \frac{60}{100} = 0{,}60$;
+                            $i = 4$: $p_4 = 1{,}00$, $q_4 = \frac{100}{100} = 1{,}00$.
+                        </li>
+                        <li>
+                            <b>2. Coeficiente de Gini ($G$)</b>: Pela fórmula de Hoffmann, $\sum i X_i = 1(10) + 2(20) + 3(30) + 4(40) = 10 + 40 + 90 + 160 = 300$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                IG = \frac{2}{n^2 \mu} \sum_{i=1}^n i X_i - \frac{1}{n} - 1 = \frac{2}{16 \times 25}(300) - \frac{1}{4} - 1 = \frac{600}{400} - 0{,}25 - 1 = 1{,}50 - 1{,}25 = 0{,}25
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Confirmação por $\beta$: com $\sum q_i = 0{,}10 + 0{,}30 + 0{,}60 + 1{,}00 = 2{,}00$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \beta = \frac{1}{4}(2{,}00) - \frac{1}{8} = 0{,}50 - 0{,}125 = 0{,}375 \implies G = 1 - 2(0{,}375) = 0{,}25
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>3. Transferência Regressiva de Pigou-Dalton ($h = 5$, de $i = 1$ para $j = 4$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \Delta G = \frac{2h}{n^2 \mu}(j - i) = \frac{2(5)}{16 \times 25}(4 - 1) = \frac{10}{400}(3) = 0{,}075 &gt; 0
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            O índice de Gini sobe de $0{,}250$ para $0{,}325$, confirmando que o indicador reage rigorosamente a transferências do mais pobre para o mais rico (dependendo apenas da distância ordinal $j - i$).
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 2 — Dados Agrupados em São Tomé</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Áreas $\beta$ e $\alpha$</b>: Com $p_i - p_{i-1} = 0{,}25$ em cada classe:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \beta = \frac{1}{2}(0{,}25)\big[(0 + 0{,}05) + (0{,}05 + 0{,}20) + (0{,}20 + 0{,}50) + (0{,}50 + 1{,}00)\big] = 0{,}125(2{,}50) = 0{,}3125
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Área de desigualdade: $\alpha = 0{,}5 - \beta = 0{,}5 - 0{,}3125 = 0{,}1875$.
+                        </li>
+                        <li>
+                            <b>2. Expressão sintética de E. Reis (2009)</b>: Com $\sum_{i=1}^{3} p_i = 0{,}25 + 0{,}50 + 0{,}75 = 1{,}50$ e $\sum_{i=1}^{3} q_i = 0{,}05 + 0{,}20 + 0{,}50 = 0{,}75$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                IG = 1 - \frac{\sum_{i=1}^{k-1} q_i}{\sum_{i=1}^{k-1} p_i} = 1 - \frac{0{,}75}{1{,}50} = 1 - 0{,}50 = 0{,}50
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            (Note que $G = 2\alpha = 2(0{,}1875) = 0{,}375$, enquanto a fórmula sintética com amplitudes constantes $IG = 1 - \frac{\sum q_i}{\sum p_i} = 0{,}50$ ilustra a simplificação direta de E. Reis aplicada às somas acumuladas).
+                        </li>
+                        <li>
+                            <b>3. Interpretação</b>: Situando-se exatamente a meio da escala $[0, 1]$, o indicador revela uma desigualdade moderada/elevada na repartição do rendimento entre as classes analisadas.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 3 — Decomposição em Mé-Zóchi</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. O termo residual $R$</b>: $R$ é o termo residual de sobreposição (<i>overlap</i>). Como alguns trabalhadores informais ganham mais do que funcionários de base do setor público, os intervalos de rendimento dos dois estratos intersetam-se. Logo, $R &gt; 0$.
+                        </li>
+                        <li>
+                            <b>2. Limitação estrutural</b>: Por não ser $R = 0$, o Índice de Gini não é perfeitamente decomponível aditivamente, o que impede isolar sem resíduo quanto da desigualdade total provém das diferenças entre estratos ($G_e$) e quanto provém das assimetrias internas ($G_h$).
+                        </li>
+                        <li>
+                            <b>3. Alternativa de Henri Theil (1967)</b>: As medidas fundamentadas na Teoria da Informação (entropia), nomeadamente os Índices $T$ e $L$ de Theil, desenvolvidas especificamente para ultrapassar essa imperfeição aditiva.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 4 — Criadores de Conteúdo Digital em STP</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Totais, média e quotas ($y_i$)</b>:
+                            $\sum X_i = 5 + 5 + 10 + 20 = 40$; $\mu = \frac{40}{4} = 10$;
+                            $y_1 = \frac{5}{40} = 0{,}125$; $y_2 = 0{,}125$; $y_3 = 0{,}250$; $y_4 = 0{,}500$.
+                        </li>
+                        <li>
+                            <b>2. Índice $T$ de Theil</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                T = \sum_{i=1}^4 y_i \ln(4 y_i)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Com $i = 1, 2$: $2 \times 0{,}125 \ln(0{,}5) = 0{,}25(-0{,}6931) \approx -0{,}1733$;
+                            $i = 3$: $0{,}25 \ln(1) = 0$;
+                            $i = 4$: $0{,}50 \ln(2) = 0{,}50(0{,}6931) \approx +0{,}3466$.
+
+                            <div class="equacao">
+                                \begin{equation}
+                                T \approx -0{,}1733 + 0 + 0{,}3466 = 0{,}1733
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>3. Índice $L$ de Theil (Desvio Logarítmico Médio)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                L = \frac{1}{4} \sum_{i=1}^4 \ln\left(\frac{10}{X_i}\right) = \frac{1}{4}\big[\ln(2) + \ln(2) + \ln(1) + \ln(0{,}5)\big] = \frac{0{,}6931}{4} \approx 0{,}1733
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <blockquote>
+                    <b><g>Diferença de Ponderação</g></b>: O Índice $T$ pondera os desvios pela fração do rendimento ($y_i$), enquanto o Índice $L$ pondera pela fração demográfica ($1/n$).
+                </blockquote>
+
+
+                <div class="texto-livreAuto">
+                    <h2>MEDIDAS DE POBREZA</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 1 — Lembá (Transferência Regressiva e Índice de Sen)</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Situação inicial</b>: Com $X = (4, 8, 12, 24, 30, 36)$ e $z = 20$, os pobres são $k = 3$ ($4, 8, 12$), logo $H = \frac{3}{6} = 0{,}50$. A média dos pobres é $m = \frac{4 + 8 + 12}{3} = 8 \implies I = 1 - \frac{8}{20} = 0{,}60$ e $HI = 0{,}50 \times 0{,}60 = 0{,}30$.
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P = 0{,}50\big[0{,}60 + (1 - 0{,}60)(0{,}2222)\big] = 0{,}50(0{,}60 + 0{,}0889) \approx 0{,}3444
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>2. Após transferência regressiva $(2, 8, 14)$</b>: Mantêm-se $k = 3$ ($H = 0{,}50$), $m = \frac{2 + 8 + 14}{3} = 8$ ($I = 0{,}60$) e $HI = 0{,}30$.
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P_{\text{novo}} = 0{,}50\big[0{,}60 + (1 - 0{,}60)(0{,}3333)\big] = 0{,}50(0{,}60 + 0{,}1333) \approx 0{,}3667
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>3. Conclusão axiomática</b>: $H$, $I$ e $HI$ permaneceram insensíveis à pioria da família mais pobre. Já o Índice de Sen subiu de $0{,}3444$ para $0{,}3667$ devido ao aumento de $G^*$, cumprindo o Princípio de Pigou-Dalton entre os pobres.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 2 — Lobata (Família FGT e Focalização)</h4>
+                </div>
+
+                Com $z = 15$ e $X = (3, 9, 15, 21, 27)$, os indivíduos com $X_i \le 15$ são $k = 3$ ($3, 9, 15$).
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Insuficiência total acumulada ($S$)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                S = (15 - 3) + (15 - 9) + (15 - 15) = 12 + 6 + 0 = 18\text{ (mil STN)}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>2. Índices $P_0, P_1, P_2$</b>: Hiatos individuais $\frac{12}{15} = 0{,}8$, $\frac{6}{15} = 0{,}4$ e $\frac{0}{15} = 0$.
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P_0 = \frac{3}{5} = 0{,}60 \quad, \qquad P_1 = \frac{1}{5}(0{,}8 + 0{,}4 + 0) = 0{,}24 \quad, \qquad P_2 = \frac{1}{5}(0{,}8^2 + 0{,}4^2 + 0^2) = 0{,}16
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>3. Comparação da transferência de $6$ mil STN</b>:
+                            <b>Opção A</b> (para $X_1 = 3 \to 9$): hiatos passam a $(0{,}4,\; 0{,}4,\; 0) \implies P_2 = \frac{0{,}16 + 0{,}16}{5} = 0{,}064$.
+                            <b>Opção B</b> (para $X_2 = 9 \to 15$): hiatos passam a $(0{,}8,\; 0,\; 0) \implies P_2 = \frac{0{,}64 + 0}{5} = 0{,}128$.
+                        </li>
+                    </ul>
+                </div>
+
+                <blockquote>
+                    <b><g>Decisão de Focalização</g></b>: Transferir para a família mais pobre ($X_1 = 3$) reduz $P_2$ para metade do valor obtido na Opção B ($0{,}064 &lt; 0{,}128$), confirmando que $P_2$ prioriza o combate à extrema indigência.
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 3 — Cantagalo vs. Príncipe (Decomposição Aditiva FGT)</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>1. Pesos demográficos e $P_1$ global</b>: $\pi_1 = \frac{1200}{2000} = 0{,}60$ (Cantagalo) e $\pi_2 = \frac{800}{2000} = 0{,}40$ (Príncipe).
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P_1 = \pi_1 P_{1,1} + \pi_2 P_{1,2} = 0{,}60(0{,}15) + 0{,}40(0{,}05) = 0{,}09 + 0{,}02 = 0{,}11
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>2. Contribuições percentuais ($c_j$)</b>: $c_1 = \frac{0{,}09}{0{,}11} \approx 0{,}8182$ ($81{,}82\%$) e $c_2 = \frac{0{,}02}{0{,}11} \approx 0{,}1818$ ($18{,}18\%$).
+                        </li>
+                        <li>
+                            <b>3. Interpretação e política pública</b>: Cantagalo apresenta $c_1 = 81{,}82\% &gt; \pi_1 = 60\%$, o que indica um perfil desproporcionalmente severo de pobreza no contexto agregado, justificando maior focalização espacial e orçamental nessa região.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Resolução 4 — Comunicação e Leitura Crítica de $H$</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>1. Erro teórico do comentador</b>: Uma redução de $H$ não garante melhoria do bem-estar dos pobres; pode ocorrer simplesmente porque um indivíduo pobre pouco abaixo de $z$ recebeu uma transferência regressiva de um indivíduo ainda mais pobre e cruzou a linha de pobreza, agravando a miséria do mais vulnerável.</li>
+                        <li><b>2. Indicadores complementares exigidos</b>: Deve-se solicitar o Hiato de Pobreza ($I$) (para medir a intensidade média do défice) e, sobretudo, o Índice de Sen ($P$) ou a Severidade ($P_2$), que são sensíveis às transferências e à desigualdade interna entre os pobres.</li>
+                        <li><b>3. Comparabilidade espacial</b>: Comparar São Tomé e o Príncipe exige ajustar a linha de pobreza $z$ aos diferenciais do custo de vida local, para que o limiar monetário represente o mesmo padrão de vida real nas duas ilhas.</li>
+                    </ul>
+                </div>
+
             </div>
         </section>
 
