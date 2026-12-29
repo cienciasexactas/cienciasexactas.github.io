@@ -4854,7 +4854,7 @@
 
                 <div class="tabela-container">
                     <table id="tabela-1" class="tabela-frequencias">
-                        <caption><span class="rotulo-tabela"></span> - Tipo Sanguíneo dos doadores</caption>
+                        <caption><span class="rotulo-tabela"></span> - Critérios e Classificação das Variáveis Aleatórias</caption>
                         <thead>
                             <tr>
                                 <th>Critério</th>
@@ -5785,7 +5785,7 @@
                 Ao longo das secções seguintes, cada modelo é formalizado com a respetiva f.d.p., propriedades geométricas e momentos principais, destacando-se as relações de padronização, independência e convergência assintótica que sustentam a análise inferencial.
 
                 <div class="texto-livreAuto">
-                    <h2>A Distribuição Normal (Gaussiana) e Derivações</h2>
+                    <h2>Distribuição Normal (Gaussiana)</h2>
                 </div>
 
                 <div class="texto-livreAuto">
@@ -5854,11 +5854,7 @@
                 Como $\Phi(z)$ não possui uma primitiva analítica em termos de funções elementares, os seus valores são obtidos por integração numérica e disponibilizados em tabelas estatísticas estandardizadas. Devido à simetria da curva em redor de zero, cumpre-se a relação fundamental $\Phi(-z) = 1 - \Phi(z)$.
 
                 <div class="texto-livreAuto">
-                    <h2>O Modelo Exponencial e Tempo de Vida</h2>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <h4>Distribuição Exponencial</h4>
+                    <h2>Distribuição Exponencial</h2>
                 </div>
 
                 A distribuição exponencial é amplamente empregue no estudo do tempo de vida útil de componentes, tempo de espera em filas de atendimento e ocorrência de falhas em sistemas. Uma variável aleatória $X \ge 0$ segue uma distribuição exponencial com parâmetro de taxa $\lambda > 0$, denotada por $X \sim \text{Exp}(\lambda)$, se a sua f.d.p. for dada por:
@@ -5902,112 +5898,268 @@
                 </blockquote>
 
                 <div class="texto-livreAuto">
-                    <h2>Distribuições Amostrais e Associadas à Normal</h2>
+                    <h2>Distribuição Qui-Quadrado ($\chi^2$)</h2>
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Distribuição Qui-Quadrado ($\chi^2$)</h4>
+                    <h4>Distribuição Qui-Quadrado Geral</h4>
                 </div>
+                
+                A distribuição qui-quadrado (denotada por $\chi^2$) desempenha um papel fulcral na inferência estatística, nomeadamente em testes de ajustamento, testes de independência em tabelas de contingência e na construção de intervalos de confiança para a variância populacional.
 
-                A distribuição qui-quadrado (denotada por $\chi^2_\nu$) desempenha um papel fulcral na inferência estatística, nomeadamente em testes de ajustamento, testes de independência em tabelas de contingência e na construção de intervalos de confiança para a variância populacional.
+                A forma geral da distribuição qui-quadrado surge na inferência sobre a variância populacional $\sigma^2$ a partir de uma amostra aleatória de dimensão $n$ extraída de uma população normal. Se $S'^2 = \frac{1}{n-1}\sum_{i=1}^{n} (X_i - \bar{X})^2$ for a variância amostral corrigida de $X_i \sim \mathcal{N}(\mu, \sigma^2)$, a estatística amostral geral $W$:
 
-                Se $Z_1, Z_2, \dots, Z_\nu$ forem $\nu$ variáveis aleatórias independentes e idênticas, cada uma seguindo uma distribuição normal padronizada $N(0, 1)$, a soma dos seus quadrados define uma variável com distribuição qui-quadrado com $\nu$ graus de liberdade:
-
-                <div class="equacao" id="equacao-58">
+                <div class="equacao">
                     \begin{equation}
-                    X = \sum_{i=1}^{\nu} Z_i^2 \sim \chi^2_\nu
+                    W = \frac{(n-1)S'^2}{\sigma^2} = \sum_{i=1}^n \left( \frac{X_i - \bar{X}}{\sigma} \right)^2 \sim \chi^2(\nu)
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
 
-                A distribuição qui-quadrado é parametrizada unicamente pelo número de graus de liberdade $\nu \in \mathbb{N}$ (correspondendo a um caso particular da distribuição Gama em que $\alpha = \nu/2$ e $\lambda = 1/2$). A curva da distribuição é estritamente assimétrica positiva com suporte nos reais não-negativos ($x \ge 0$), e os seus momentos de primeira e segunda ordem são dados por:
+                segue uma distribuição qui-quadrado com $\nu = n - 1$ graus de liberdade. A sua f.d.p. contínua geral expressa-se por:
 
-                <div class="equacao" id="equacao-58">
+                <div class="equacao">
                     \begin{equation}
-                    E(X) = \nu \quad \text{e} \quad \text{Var}(X) = 2\nu
+                    f(w) = \frac{1}{2^{\frac{\nu}{2}} \Gamma\left(\frac{\nu}{2}\right)} w^{\frac{\nu}{2} - 1} e^{-\frac{w}{2}}, \quad w &gt; 0
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
 
-                À medida que o número de graus de liberdade $\nu$ aumenta ($\nu \to \infty$), a distribuição qui-quadrado aproxima-se assintoticamente de uma distribuição normal.
-
-                <div class="texto-livreAuto">
-                    <h4>Distribuição $t$ de Student</h4>
-                </div>
-
-                A distribuição $t$ de Student, deduzida por William Sealy Gosset, é indispensável para a inferência sobre médias de populações normais quando a variância populacional $\sigma^2$ é desconhecida e estimada pela variância amostral $S^2$.
-
-                Seja $Z$ uma variável com distribuição normal padronizada $N(0, 1)$ e seja $X$ uma variável com distribuição qui-quadrado com $\nu$ graus de liberdade ($\chi^2_\nu$), de tal forma que $Z$ e $X$ sejam estocasticamente independentes. A variável aleatória $T$ definida por:
-
-                <div class="equacao" id="equacao-58">
-                    \begin{equation}
-                    T = \frac{Z}{\sqrt{X / \nu}} \sim t_\nu
-                    \end{equation}
-                    <span class="rotulo-equacao"></span>
-                </div>
-
-                segue uma distribuição $t$ de Student com $\nu$ graus de liberdade, apresentando as seguintes propriedades estruturais:
+                em que $\Gamma(\alpha) = \int_{0}^{+\infty} t^{\alpha-1} e^{-t}\, dt$ representa a Função Gama de Euler.
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
-                        <li>
-                            <b>Simetria</b>: É simétrica em redor da média zero ($E(T) = 0$).
-                        </li>
-                        <li>
-                            <b>Caudas Mais Pesadas</b>: Embora apresente o mesmo formato em sino característico da normal padronizada, a distribuição $t$ possui caudas mais pesadas (maior variabilidade nas extremidades), refletindo a incerteza adicional decorrente da estimação da variância populacional.
-                        </li>
-                        <li>
-                            <b>Variância</b>: A variância da distribuição $t$ é dada por $\text{Var}(T) = \frac{\nu}{\nu - 2}$, definida para $\nu > 2$ (sendo sempre estritamente superior a $1$).
-                        </li>
-                        <li>
-                            <b>Convergência para a Normal</b>: Quando o número de graus de liberdade tende para o infinito ($\nu \to \infty$), a distribuição $t$ de Student converge assintoticamente para a distribuição normal padronizada $N(0, 1)$.
-                        </li>
+                        <li><b>Assimetria Positiva</b>: Curva estritamente não-simétrica, definida apenas para $w &gt; 0$, com cauda longa à direita.</li>
+                        <li><b>Dependência dos Graus de Liberdade</b>: A forma depende exclusivamente de $\nu \in \mathbb{N}^+$. Para $\nu = 1$ e $\nu = 2$ é estritamente decrescente; para $\nu &gt; 2$ apresenta moda única em $w = \nu - 2$.</li>
+                        <li><b>Momentos Populacionais</b>: $E(W) = \nu$ e $\text{Var}(W) = 2\nu$.</li>
+                        <li><b>Propriedade Aditiva</b>: Se $W_1 \sim \chi^2(\nu_1)$ e $W_2 \sim \chi^2(\nu_2)$ são independentes, então $W_1 + W_2 \sim \chi^2(\nu_1 + \nu_2)$.</li>
                     </ul>
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Distribuição $F$ de Snedecor (Fisher-Snedecor)</h4>
+                    <h4>Distribuição Qui-Quadrado Padronizada (Reduzida)</h4>
+                </div>
+
+                Se  $Z_1, Z_2, \dots, Z_\nu$ forem $\nu$ variáveis aleatórias independentes e idênticas, cada uma seguindo uma distribuição normal padronizada $N(0, 1)$, a soma dos seus quadrados define uma variável com distribuição qui-quadrado com $\nu$ graus de liberdade:
+ 
+                <div class="equacao">
+                    \begin{equation}
+                    Y = \sum_{i=1}^{\nu} Z_i^2 = \sum_{i=1}^{\nu} \left( \frac{X_i - \mu}{\sigma} \right)^2 \sim \chi^2(\nu)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                A f.d.p. reduzida mantém a forma $f(y) = \frac{1}{2^{\nu/2}\Gamma(\nu/2)} y^{\nu/2 - 1} e^{-y/2}$ ($y &gt; 0$), e a f.d.a. é dada por:
+
+                <div class="equacao">
+                    \begin{equation}
+                    F(y) = P(Y \le y) = \frac{1}{2^{\frac{\nu}{2}} \Gamma\left(\frac{\nu}{2}\right)} \int_{0}^{y} t^{\frac{\nu}{2} - 1} e^{-\frac{t}{2}}\, dt
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Sem primitiva elementar fechada; os quantis críticos $\chi^2_{\alpha, \nu}$ são obtidos por tabelas ou rotinas numéricas.
+                
+                À medida que o número de graus de liberdade $\nu$ aumenta ($\nu \to \infty$), a distribuição qui-quadrado aproxima-se assintoticamente de uma distribuição normal.
+
+                <div class="equacao">
+                    \begin{equation}
+                    \frac{Y - \nu}{\sqrt{2\nu}} \xrightarrow{d} \mathcal{N}(0, 1)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Distribuição $t$ de Student</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Distribuição $t$ de Student Geral</h4>
+                </div>
+
+                A distribuição $t$ de Student, deduzida por William Sealy Gosset, é indispensável para a inferência sobre médias de populações normais quando a variância populacional $\sigma^2$ é desconhecida e estimada por $S'^2$:
+
+                <div class="equacao">
+                    \begin{equation}
+                    T_{\text{amostral}} = \frac{\bar{X} - \mu}{\frac{S'}{\sqrt{n}}} \sim t(\nu), \quad \nu = n - 1
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                A f.d.p. geral sobre $\mathbb{R}$ é:
+
+                <div class="equacao">
+                    \begin{equation}
+                    f(t) = \frac{\Gamma\left(\frac{\nu+1}{2}\right)}{\sqrt{\nu \pi}\, \Gamma\left(\frac{\nu}{2}\right)} \left( 1 + \frac{t^2}{\nu} \right)^{-\frac{\nu+1}{2}}, \quad -\infty &lt; t &lt; +\infty
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Simetria</b>: Simétrica em $t = 0$; para $\nu &gt; 1$, $E(T) = M_e (\tilde{T}) = M_o = 0$.</li>
+                        <li><b>Caudas Mais Pesadas (Leptocurtose)</b>: Embora apresente o mesmo formato em sino característico da normal padronizada, a distribuição $t$ possui caudas mais pesadas (maior variabilidade nas extremidades), refletindo a incerteza adicional decorrente da estimação da variância populacional.</li>
+                        <li><b>Variância</b>: A variância da distribuição $t$ é dada por $\text{Var}(T) = \frac{\nu}{\nu - 2}$, definida para $\nu > 2$ (sendo sempre estritamente superior a $1$).</li>
+                        <li><b>Convergência para a Normal</b>: Quando o número de graus de liberdade tende para o infinito ($\nu \to \infty$), a distribuição $t$ de Student converge assintoticamente para a distribuição normal padronizada $N(0, 1)$.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Distribuição $t$ de Student Padronizada (Reduzida)</h4>
+                </div>
+
+                Seja $Z$ uma variável com distribuição normal padronizada ($Z \sim \mathcal{N}(0, 1)$) e seja $Y$ uma variável com distribuição qui-quadrado com $\nu$ graus de liberdade ($Y \sim \chi^2(\nu)), de tal forma que $Z$ e $Y$ sejam estocasticamente independentes ($Z \perp\!\!\!\perp Y$). A variável aleatória $T$ definida por:
+
+                <div class="equacao">
+                    \begin{equation}
+                    T = \frac{Z}{\sqrt{\frac{Y}{\nu}}} \sim t(\nu)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                A f.d.p. reduzida mantém a expressão analítica anterior, e a f.d.a. é:
+
+                <div class="equacao">
+                    \begin{equation}
+                    F(t) = P(T \le t) = \frac{\Gamma\left(\frac{\nu+1}{2}\right)}{\sqrt{\nu \pi}\, \Gamma\left(\frac{\nu}{2}\right)} \int_{-\infty}^{t} \left( 1 + \frac{x^2}{\nu} \right)^{-\frac{\nu+1}{2}}\, dx
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Convergência Limite à Normal Padronizada</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \lim_{\nu \to \infty} f(t) = \frac{1}{\sqrt{2\pi}} e^{-\frac{t^2}{2}}
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li><b>Relação de Simetria Tabelada</b>: $P(T \le -t) = 1 - P(T \le t)$.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>Distribuição $F$ de Snedecor</h2>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Distribuição $F$ de Snedecor Geral</h4>
                 </div>
 
                 A distribuição $F$ de Snedecor (ou de Fisher-Snedecor) é a distribuição de referência para a comparação de variâncias populacionais e para a Análise de Variância (ANOVA).
+                
+                Utilizada na comparação das variâncias de duas populações normais independentes com variâncias $\sigma_1^2$ e $\sigma_2^2$ e estimadores corrigidos $S_1'^2$, $S_2'^2$:
 
-                Sejam $Y_1$ e $Y_2$ duas variáveis aleatórias independentes com distribuições qui-quadrado possuindo $\nu_1$ e $\nu_2$ graus de liberdade, respetivamente ($Y_1 \sim \chi^2_{\nu_1}$ e $Y_2 \sim \chi^2_{\nu_2}$). A razão entre as duas variáveis divididas pelos respetivos graus de liberdade define uma variável com distribuição $F$:
-
-                <div class="equacao" id="equacao-58">
+                <div class="equacao">
                     \begin{equation}
-                    X = \frac{Y_1 / \nu_1}{Y_2 / \nu_2} \sim F_{\nu_1, \nu_2}
+                    F_{\text{geral}} = \frac{\frac{S_1'^2}{\sigma_1^2}}{\frac{S_2'^2}{\sigma_2^2}} \sim F(n_1 - 1,\, n_2 - 1)
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
 
-                onde $\nu_1$ representa os graus de liberdade do numerador e $\nu_2$ os graus de liberdade do denominador. A distribuição $F$ caracteriza-se pelas seguintes propriedades analíticas:
+                Com $\nu_1 = n_1 - 1$ e $\nu_2 = n_2 - 1$, a f.d.p. geral sobre $x &gt; 0$ é:
+
+                <div class="equacao">
+                    \begin{equation}
+                    f(x) = \frac{\Gamma\left(\frac{\nu_1 + \nu_2}{2}\right)}{\Gamma\left(\frac{\nu_1}{2}\right) \Gamma\left(\frac{\nu_2}{2}\right)} \left( \frac{\nu_1}{\nu_2} \right)^{\frac{\nu_1}{2}} \frac{x^{\frac{\nu_1}{2} - 1}}{\left( 1 + \frac{\nu_1}{\nu_2} x \right)^{\frac{\nu_1 + \nu_2}{2}}}, \quad x &gt; 0
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Assimetria e Suporte</b>: Definida para $x &gt; 0$, assimétrica positiva com cauda alongada à direita.</li>
+                        <li><b>Valor Esperado</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                E(X) = \frac{\nu_2}{\nu_2 - 2} \qquad \text{para } \nu_2 &gt; 2
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li><b>Efeito da Dimensão Amostral</b>: Quando $\nu_1, \nu_2 \to \infty$, a assimetria reduz-se e a curva aproxima-se da simetria.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Distribuição $F$ de Snedecor Padronizada (Reduzida)</h4>
+                </div>
+
+                Sob $H_0: \sigma_1^2 = \sigma_2^2$, sejam $Y_1$ e $Y_2$ duas variáveis aleatórias independentes com distribuições qui-quadrado possuindo $\nu_1$ e $\nu_2$ graus de liberdade, respetivamente ($Y_1 \sim \chi^2_{\nu_1}$ e $Y_2 \sim \chi^2_{\nu_2}$). A razão entre as duas variáveis divididas pelos respetivos graus de liberdade define uma variável com distribuição $F$:
+
+                <div class="equacao">
+                    \begin{equation}
+                    F = \frac{\frac{Y_1}{\nu_1}}{\frac{Y_2}{\nu_2}} = \frac{S_1'^2}{S_2'^2} \sim F(\nu_1, \nu_2)
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                A f.d.p. reduzida em $f_{\text{calc}} &gt; 0$ mantém a parametrização anterior, com f.d.a. $F(f_{\text{calc}}) = P(F \le f_{\text{calc}}) = \int_{0}^{f_{\text{calc}}} f(t)\, dt$.
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
                         <li>
-                            <b>Assimetria e Suporte</b>: É assimétrica positiva e definida estritamente em $x > 0$.
-                        </li>
-                        <li>
-                            <b>Valor Esperado</b>: O valor esperado da distribuição depende apenas dos graus de liberdade do denominador $\nu_2$:
+                            <b>Propriedade Recíproca Fundamental</b>: Se $F \sim F(\nu_1, \nu_2)$, então $\frac{1}{F} \sim F(\nu_2, \nu_1)$, o que permite calcular quantis inferiores via:
 
-                            <div class="equacao" id="equacao-58">
+                            <div class="equacao">
                                 \begin{equation}
-                                E(X) = \frac{\nu_2}{\nu_2 - 2}, \quad \text{para } \nu_2 > 2
+                                F_{1-\alpha,\, \nu_1,\, \nu_2} = \frac{1}{F_{\alpha,\, \nu_2,\, \nu_1}}
                                 \end{equation}
                                 <span class="rotulo-equacao"></span>
                             </div>
                         </li>
-                        <li>
-                            <b>Relação com a Distribuição $t$ de Student</b>: Se uma variável $T$ seguir uma distribuição $t$ de Student com $\nu$ graus de liberdade ($T \sim t_\nu$), o quadrado dessa variável segue rigorosamente uma distribuição $F$ com $1$ grau de liberdade no numerador e $\nu$ graus de liberdade no denominador:
-
-                            <div class="equacao" id="equacao-58">
-                                \begin{equation}
-                                T^2 \sim F_{1, \nu}
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
+                        <li><b>Relação Direta com a $t$ de Student</b>: Se uma variável $T$ seguir uma distribuição $t$ de Student com $\nu$ graus de liberdade ($T \sim t_\nu$), o quadrado dessa variável segue rigorosamente uma distribuição $F$ com $1$ grau de liberdade no numerador e $\nu$ graus de liberdade no denominador, então $T^2 \sim F(1, \nu)$.
+                        <div class="equacao">
+                            \begin{equation}
+                            T^2 \sim F_{1, \nu}
+                            \end{equation}
+                            <span class="rotulo-equacao"></span>
+                        </div>
                         </li>
                     </ul>
+                </div>
+
+                <div class="tabela-container">
+                    <table id="tabela-1" class="tabela-frequencias">
+                        <caption><span class="rotulo-tabela"></span> - Quadro Comparativo</caption>
+                        <thead>
+                            <tr>
+                                <th>Distribuição</th>
+                                <th>Suporte</th>
+                                <th>Parâmetros / G.L.</th>
+                                <th>Valor Esperado</th>
+                                <th>Relação Assintótica / Identidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Qui-Quadrado ($\chi^2$)</th>
+                                <td>$(0, +\infty)$</td>
+                                <td>$\nu = n - 1$</td>
+                                <td>$E(Y) = \nu$</td>
+                                <td>$\frac{Y-\nu}{\sqrt{2\nu}} \xrightarrow{d} \mathcal{N}(0,1)$</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">$t$ de Student</th>
+                                <td>$(-\infty, +\infty)$</td>
+                                <td>$\nu = n - 1$</td>
+                                <td>$E(T) = 0$ ($\nu &gt; 1$)</td>
+                                <td>$t(\nu) \xrightarrow{d} \mathcal{N}(0,1)$; $T^2 \sim F(1, \nu)$</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">$F$ de Snedecor</th>
+                                <td>$(0, +\infty)$</td>
+                                <td>$(\nu_1, \nu_2)$</td>
+                                <td>$E(F) = \frac{\nu_2}{\nu_2 - 2}$ ($\nu_2 &gt; 2$)</td>
+                                <td>$\frac{1}{F} \sim F(\nu_2, \nu_1)$</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
 
                 <div class="texto-livreAuto">
@@ -6016,7 +6168,7 @@
 
                 Na Teoria das Probabilidades e na Inferência Estatística, o estudo de variáveis aleatórias discretas (como as distribuições Binomial e de Poisson) enfrenta limitações computacionais e analíticas quando o número de ensaios $n$ ou o parâmetro de intensidade $\lambda$ assume valores elevados. Nesses cenários, o cálculo direto de probabilidades acumuladas envolve o somatório de centenas ou milhares de termos combinatórios e potências elevadas, tornando os cálculos manuais inviáveis e os cálculos computacionais suscetíveis a erros de precisão ou ordenamento numérico.
 
-                Para ultrapassar esta complexidade, recorre-se a teoremas de aproximação assintótica contínua, nos quais uma variável aleatória discreta é aproximada por uma variável aleatória contínua — em particular, a <b>Distribuição Normal</b> $\mathcal{N}(\mu, \sigma^2)$. A transição de um suporte discreto para a reta real contínua requer o recurso a ferramentas teóricas fundamentais, como o <b>Teorema de De Moivre-Laplace</b> (uma forma estocástica primordial do Teorema do Limite Central) e a <b>Correção de Continuidade de Yates</b>.
+                Para ultrapassar esta complexidade, recorre-se a teoremas de aproximação assintótica contínua, nos quais uma variável aleatória discreta é aproximada por uma variável aleatória contínua - em particular, a <b>Distribuição Normal</b> $\mathcal{N}(\mu, \sigma^2)$. A transição de um suporte discreto para a reta real contínua requer o recurso a ferramentas teóricas fundamentais, como o <b>Teorema de De Moivre-Laplace</b> (uma forma estocástica primordial do Teorema do Limite Central) e a <b>Correção de Continuidade de Yates</b>.
 
                 A substituição de um modelo discreto por um modelo contínuo normal baseia-se nas seguintes razões chave:
 
@@ -6060,35 +6212,11 @@
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Aproximação da Distribuição de Poisson pela Distribuição Normal</h4>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li><b>Modelo Discreto Exato</b>: $Y \sim Poisson(\lambda)$, com $E[Y] = \lambda$ e $Var(Y) = \lambda$.</li>
-                        <li><b>Modelo Contínuo Aproximado</b>: $\tilde{Y} \sim \mathcal{N}(\mu = \lambda,\, \sigma^2 = \lambda)$.</li>
-                        <li>
-                            <b>Variável Normal Padronizada</b>:
-
-                            <div class="equacao">
-                                \begin{equation}
-                                Z = \frac{Y - \lambda}{\sqrt{\lambda}} \xrightarrow{d} \mathcal{N}(0, 1) \quad \text{quando } \lambda \to \infty
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>Condição Prática de Validade</b>: A aproximação normal à distribuição de Poisson é satisfatória sempre que o parâmetro de intensidade for elevado: $\lambda &gt; 20$.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <h2>4. Teoremas, Lemas e Correção de Continuidade</h2>
+                    <h4>Teorema de De Moivre-Laplace</h4>
                 </div>
 
                 <blockquote>
-                    <b><g>Teorema 1: Teorema de De Moivre-Laplace</g></b>: Seja $X_n$ uma sequência de variáveis aleatórias discretas com distribuição Binomial $Bin(n, p)$, onde $p \in (0, 1)$ é constante. Então, para quaisquer constantes reais $a &lt; b$:
+                    Seja $X_n$ uma sequência de variáveis aleatórias discretas com distribuição Binomial $Bin(n, p)$, onde $p \in (0, 1)$ é constante. Então, para quaisquer constantes reais $a &lt; b$:
 
                     <div class="equacao">
                         \begin{equation}
@@ -6117,11 +6245,17 @@
                             </div>
                         </li>
                         <li>
-                            <b>Desigualdades Estritas / Não-Estritas à Esquerda e à Direita</b>:
-                            $P(X \le x) \approx P(\tilde{X} \le x + 0{,}5) = \Phi\left( \frac{x + 0{,}5 - \mu}{\sigma} \right)$;
-                            $P(X &lt; x) = P(X \le x - 1) \approx P(\tilde{X} \le x - 0{,}5) = \Phi\left( \frac{x - 0{,}5 - \mu}{\sigma} \right)$;
-                            $P(X \ge x) \approx P(\tilde{X} \ge x - 0{,}5) = 1 - \Phi\left( \frac{x - 0{,}5 - \mu}{\sigma} \right)$;
-                            $P(X &gt; x) = P(X \ge x + 1) \approx P(\tilde{X} \ge x + 0{,}5) = 1 - \Phi\left( \frac{x + 0{,}5 - \mu}{\sigma} \right)$.
+                            <b>Desigualdades à Esquerda e à Direita</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P(X \le x) \approx P(\tilde{X} \le x + 0{,}5) = \Phi\left( \frac{x + 0{,}5 - \mu}{\sigma} \right) \\
+                                P(X &lt; x) = P(X \le x - 1) \approx P(\tilde{X} \le x - 0{,}5) = \Phi\left( \frac{x - 0{,}5 - \mu}{\sigma} \right) \\
+                                P(X \ge x) \approx P(\tilde{X} \ge x - 0{,}5) = 1 - \Phi\left( \frac{x - 0{,}5 - \mu}{\sigma} \right) \\
+                                P(X &gt; x) = P(X \ge x + 1) \approx P(\tilde{X} \ge x + 0{,}5) = 1 - \Phi\left( \frac{x + 0{,}5 - \mu}{\sigma} \right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
                         </li>
                         <li>
                             <b>Intervalo Fechado</b>:
@@ -6137,71 +6271,27 @@
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h2>5. Demonstração Matemática Rigorosa</h2>
+                    <h4>Aproximação da Distribuição de Poisson pela Distribuição Normal</h4>
                 </div>
-
-                <b>Objetivo</b>: Demonstrar que a variável aleatória padronizada $Z_n = \frac{X_n - n p}{\sqrt{n p q}}$ (onde $q = 1-p$) converge em distribuição para $Z \sim \mathcal{N}(0, 1)$, provando que a sua Função Geradora de Momentos (FGM) $M_{Z_n}(t)$ converge para $M_Z(t) = e^{\frac{t^2}{2}}$ quando $n \to \infty$.
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
+                        <li><b>Modelo Discreto Exato</b>: $Y \sim Poisson(\lambda)$, com $E[Y] = \lambda$ e $Var(Y) = \lambda$.</li>
+                        <li><b>Modelo Contínuo Aproximado</b>: $\tilde{Y} \sim \mathcal{N}(\mu = \lambda,\, \sigma^2 = \lambda)$.</li>
                         <li>
-                            <b>Passo 1 — Decomposição em soma de Bernoullis i.i.d.</b>: Seja $X_n = \sum_{i=1}^n Y_i$, em que $Y_1, Y_2, \dots, Y_n$ são variáveis independentes de Bernoulli com $P(Y_i = 1) = p$ e $P(Y_i = 0) = q$:
+                            <b>Variável Normal Padronizada</b>:
 
                             <div class="equacao">
                                 \begin{equation}
-                                Z_n = \frac{\sum_{i=1}^n (Y_i - p)}{\sqrt{n p q}} = \sum_{i=1}^n \left( \frac{Y_i - p}{\sqrt{n p q}} \right) = \sum_{i=1}^n W_i
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-
-                            onde $W_i = \frac{Y_i - p}{\sqrt{n p q}}$ são variáveis <i>i.i.d.</i>
-                        </li>
-                        <li>
-                            <b>Passo 2 — FGM da variável individual $W_i$</b>: Dado que $Y_i$ toma os valores $1$ (com prob. $p$) e $0$ (com prob. $q$), $E\left[ e^{\frac{t Y_i}{\sqrt{n p q}}} \right] = q \cdot e^0 + p \cdot e^{\frac{t}{\sqrt{n p q}}} = q + p\, e^{\frac{t}{\sqrt{n p q}}}$, logo:
-
-                            <div class="equacao">
-                                \begin{equation}
-                                M_{W_i}(t) = E\left[ e^{t W_i} \right] = e^{-\frac{t p}{\sqrt{n p q}}} \left( q + p \, e^{\frac{t}{\sqrt{n p q}}} \right)
+                                Z = \frac{Y - \lambda}{\sqrt{\lambda}} \xrightarrow{d} \mathcal{N}(0, 1) \quad \text{quando } \lambda \to \infty
                                 \end{equation}
                                 <span class="rotulo-equacao"></span>
                             </div>
                         </li>
                         <li>
-                            <b>Passo 3 — Expansão em Série de Taylor do logaritmo natural</b>: Usando $e^u = 1 + u + \frac{u^2}{2!} + \frac{u^3}{3!} + \mathcal{O}(u^3)$ com $u = \frac{t}{\sqrt{n p q}}$, temos $q + p\, e^u = 1 + p u + \frac{p u^2}{2} + \mathcal{O}(u^3)$. Aplicando $\ln(1 + v) = v - \frac{v^2}{2} + \mathcal{O}(v^3)$:
-
-                            <div class="equacao">
-                                \begin{equation}
-                                \ln \left( 1 + p u + \frac{p u^2}{2} + \mathcal{O}(u^3) \right) = p u + \frac{p u^2}{2} - \frac{p^2 u^2}{2} + \mathcal{O}(u^3)
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-
-                            Substituindo $u = \frac{t}{\sqrt{n p q}}$:
-
-                            <div class="equacao">
-                                \begin{equation}
-                                \ln M_{W_i}(t) = -\frac{t p}{\sqrt{n p q}} + \left[ \frac{t p}{\sqrt{n p q}} + \frac{t^2 p (1-p)}{2 n p q} + \mathcal{O}\left(\frac{1}{n^{3/2}}\right) \right] = \frac{t^2}{2n} + \mathcal{O}\left(\frac{1}{n^{3/2}}\right)
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>Passo 4 — FGM da soma $Z_n$ e limite assintótico</b>: Pela independência estocástica das variáveis $W_i$, $M_{Z_n}(t) = \prod_{i=1}^n M_{W_i}(t) = [M_{W_i}(t)]^n$, logo:
-
-                            <div class="equacao">
-                                \begin{equation}
-                                \ln M_{Z_n}(t) = n \cdot \ln M_{W_i}(t) = n \left[ \frac{t^2}{2n} + \mathcal{O}\left(\frac{1}{n^{3/2}}\right) \right] = \frac{t^2}{2} + \mathcal{O}\left(\frac{1}{n^{1/2}}\right)
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-
-                            Aplicando o limite quando $n \to \infty$: $\lim_{n \to \infty} \ln M_{Z_n}(t) = \frac{t^2}{2} \implies \lim_{n \to \infty} M_{Z_n}(t) = e^{\frac{t^2}{2}}$. Como $e^{\frac{t^2}{2}}$ é a FGM da Normal Padrão $\mathcal{N}(0, 1)$, pelo Teorema de Continuidade de Lévy conclui-se que $Z_n \xrightarrow{d} \mathcal{N}(0, 1)$ $\blacksquare$.
+                            <b>Condição Prática de Validade</b>: A aproximação normal à distribuição de Poisson é satisfatória sempre que o parâmetro de intensidade for elevado: $\lambda &gt; 20$.
                         </li>
                     </ul>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <h2>6. Exemplos Resolvidos com Resolução Computacional em R</h2>
                 </div>
 
                 <div id="exemplo-30" class="bloco-exemplo">
