@@ -4545,9 +4545,7 @@
                     <h4>Acontecimentos (Eventos)</h4>
                 </div>
 
-                Um <b>acontecimento</b> (ou evento) $A$ relativo a um espaço amostral $\Omega$ é qualquer subconjunto do próprio espaço amostral ($A \subseteq \Omega$), realizando-se sempre que o resultado efetivo da experiência for um elemento $\omega \in A$.
-
-                <b>Tipos de Acontecimentos</b>
+                Um <b>acontecimento</b> (ou evento) $A$ relativo a um espaço amostral $\Omega$ é qualquer subconjunto do próprio espaço amostral ($A \subseteq \Omega$), realizando-se sempre que o resultado efetivo da experiência for um elemento $\omega \in A$. Os acontecimentos podem ser classificados em:
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
@@ -4577,7 +4575,7 @@
                     <ul class="quadrado">
                         <li><b>Acontecimentos Mutuamente Exclusivos (Incompatíveis)</b>: Dois acontecimentos $A$ e $B$ são mutuamente exclusivos se a sua interseção for o acontecimento impossível ($A \cap B = \emptyset$), não podendo ocorrer em simultâneo numa mesma realização.</li>
                         <li><b>Inclusão de Acontecimentos ($A \subseteq B$)</b>: A ocorrência de $A$ implica necessariamente a ocorrência de $B$.</li>
-                        <li><b>Partição do Espaço Amostral</b>: Uma coleção de acontecimentos $\{A_1, A_2, \dots, A_n\}$ constitui uma partição de $\Omega$ se cumprir três condições: (1) $A_i \neq \emptyset,\, \forall i$; (2) $A_i \cap A_j = \emptyset,\, \forall i \neq j$ (mutuamente exclusivos); e (3) $\bigcup_{i=1}^n A_i = \Omega$ (exaustivos).
+                        <li><b>Partição do Espaço Amostral</b>: Uma coleção de acontecimentos $\{A_1, A_2, \dots, A_n\}$ constitui uma partição de $\Omega$ se cumprir três condições:
 
                         <div class="texto-livreAuto">
                             <ol class="romano-minusculo">
@@ -4597,13 +4595,9 @@
                 A <b>probabilidade</b> é uma função real $P$ definida sobre uma classe de acontecimentos $\mathcal{A}$ que atribui a cada acontecimento $A \in \mathcal{A}$ uma medida quantitativa compreendida no intervalo $[0, 1]$, refletindo o seu grau de verosimilhança ou probabilidade de ocorrência.
 
                 <div class="texto-livreAuto">
-                    <h4>Abordagens Clássica (Laplace) e Frequencista</h4>
-                </div>
-
-                <div class="texto-livreAuto">
                     <ul class="quadrado">
                         <li>
-                            <b>Teoria Clássica da Probabilidade (Lei de Laplace)</b>: Aplica-se exclusivamente a espaços amostrais finitos e constituídos por pontos amostrais equiprováveis (igualmente verossímeis):
+                            <azul><b>Teoria Clássica da Probabilidade (Lei de Laplace)</b></azul>: Aplica-se exclusivamente a espaços amostrais finitos e constituídos por pontos amostrais equiprováveis (igualmente verossímeis):
 
                             <div class="equacao">
                                 \begin{equation}
@@ -4612,7 +4606,7 @@
                                 <span class="rotulo-equacao"></span>
                             </div>
 
-                            <div><b>Limitações</b>: Falha quando o espaço amostral é infinito ou quando os resultados elementares não apresentam simetria física que garanta a equiprobabilidade.</div>
+                            <div><g><b>Limitações</b></g>: Falha quando o espaço amostral é infinito ou quando os resultados elementares não apresentam simetria física que garanta a equiprobabilidade.</div>
                         </li>
                         <li>
                             <b>Abordagem Frequencista da Probabilidade</b>: Baseada no comportamento assintótico das frequências relativas acumuladas $f_A = \frac{n_A}{n}$ em $n$ ensaios repetidos:
@@ -4624,7 +4618,7 @@
                                 <span class="rotulo-equacao"></span>
                             </div>
 
-                            <div><b>Limitações</b>: Pressupõe a capacidade de repetir a experiência sob condições rigorosamente idênticas infinitas vezes e não é aplicável a acontecimentos únicos ou não repetíveis.</div>
+                            <div><g><b>Limitações</b></g>: Pressupõe a capacidade de repetir a experiência sob condições rigorosamente idênticas infinitas vezes e não é aplicável a acontecimentos únicos ou não repetíveis.</div>
                         </li>
                     </ul>
                 </div>
@@ -4653,7 +4647,7 @@
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Teorema - Propriedades Fundamentais Derivadas</h4>
+                    <h4>Teorema & Propriedades Fundamentais</h4>
                 </div>
 
                 <div class="texto-livreAuto">
@@ -4724,7 +4718,7 @@
 
                 <div class="equacao">
                     \begin{equation}
-                    P(B) = P\left( \bigcup_{i=1}^n (B \cap A_i) \right) = \sum_{i=1}^n P(B \cap A_i) = \sum_{i=1}^n P(A_i) \cdot P(B|A_i) \quad \blacksquare
+                    P(B) = P\left( \bigcup_{i=1}^n (B \cap A_i) \right) = \sum_{i=1}^n P(B \cap A_i) = \sum_{i=1}^n P(A_i) \cdot P(B|A_i)
                     \end{equation}
                     <span class="rotulo-equacao"></span>
                 </div>
@@ -4788,148 +4782,51 @@
                     </ul>
                 </div>
 
-                <div class="texto-livreAuto">
-                    <h4>Exemplo Resolvido 1: Ciências Económicas e Empresariais</h4>
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Uma instituição financeira processa candidaturas a crédito através de três canais automatizados: Canal Agência ($A_1$), Canal Online ($A_2$) e Canal Parceiros ($A_3$). Do total de propostas recebidas, $40\%$ provêm da Agência, $35\%$ do Online e $25\%$ dos Parceiros. Sabe-se historicamente que a taxa de incumprimento ($D$) no primeiro ano é de $2\%$ para propostas da Agência, $5\%$ para propostas Online e $8\%$ para propostas de Parceiros. Determine:
+                    
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>a probabilidade global de incumprimento $P(D)$;</li>
+                            <li>a probabilidade $P(A_2|D)$ de uma proposta em incumprimento ter sido submetida via Canal Online.</li>
+                        </ol>
+                    </div>
                 </div>
 
-                <b>Enunciado</b>: Uma instituição financeira processa candidaturas a crédito através de três canais automatizados: Canal Agência ($A_1$), Canal Online ($A_2$) e Canal Parceiros ($A_3$). Do total de propostas recebidas, $40\%$ provêm da Agência, $35\%$ do Online e $25\%$ dos Parceiros. Sabe-se historicamente que a taxa de incumprimento ($D$) no primeiro ano é de $2\%$ para propostas da Agência, $5\%$ para propostas Online e $8\%$ para propostas de Parceiros. Determine: (1) a probabilidade global de incumprimento $P(D)$; e (2) a probabilidade $P(A_2|D)$ de uma proposta em incumprimento ter sido submetida via Canal Online.
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Um teste imunológico para rastreio de um patógeno apresenta uma sensibilidade de $95\%$ (probabilidade de dar positivo em indivíduos doentes) e uma especificidade de $90\%$ (probabilidade de dar negativo em indivíduos saudáveis). Numa determinada população em risco, a prevalência da infeção é de $2\%$. Calcule:
 
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li><b>Dados de Entrada</b>: Partição do canal $P(A_1) = 0{,}40$, $P(A_2) = 0{,}35$, $P(A_3) = 0{,}25$; incumprimento condicionado $P(D|A_1) = 0{,}02$, $P(D|A_2) = 0{,}05$, $P(D|A_3) = 0{,}08$.</li>
-                        <li>
-                            <b>1. Probabilidade Total de Incumprimento</b>:
-
-                            <div class="equacao">
-                                \begin{equation}
-                                P(D) = (0{,}40 \times 0{,}02) + (0{,}35 \times 0{,}05) + (0{,}25 \times 0{,}08) = 0{,}008 + 0{,}0175 + 0{,}020 = \mathbf{0{,}0455} \quad (4{,}55\%)
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>2. Probabilidade a Posteriori (Teorema de Bayes)</b>:
-
-                            <div class="equacao">
-                                \begin{equation}
-                                P(A_2|D) = \frac{P(A_2) \cdot P(D|A_2)}{P(D)} = \frac{0{,}35 \times 0{,}05}{0{,}0455} = \frac{0{,}0175}{0{,}0455} \approx \mathbf{0{,}3846} \quad (38{,}46\%)
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                    </ul>
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>a probabilidade de um indivíduo aleatório testar positivo $P(T^+)$</li>
+                            <li>o Valor Preditivo Positivo (VPP) do teste, $P(D^+|T^+)$</li>
+                        </ol>
+                    </div>
                 </div>
 
-                <pre><code class="language-r">
-# Probabilidades a priori dos canais
-p_A &lt;- c(Agencia = 0.40, Online = 0.35, Parceiros = 0.25)
-<br>
-# Probabilidades condicionadas de incumprimento D dado o canal
-p_D_dado_A &lt;- c(Agencia = 0.02, Online = 0.05, Parceiros = 0.08)
-<br>
-# 1. Aplicação do Teorema da Probabilidade Total
-p_D &lt;- sum(p_A * p_D_dado_A)
-cat("1. Probabilidade Total de Incumprimento P(D):", round(p_D, 4), "(", p_D * 100, "%)\n")
-<br>
-# 2. Aplicação do Teorema de Bayes para o Canal Online (A2)
-p_A2_dado_D &lt;- (p_A["Online"] * p_D_dado_A["Online"]) / p_D
-cat("2. Probabilidade P(Online | Incumprimento):", round(p_A2_dado_D, 4), "(", 
-    round(p_A2_dado_D * 100, 2), "%)\n")
-<br>
-# Tabela completa de probabilidades a posteriori (Bayes) para todos os canais
-p_posteriori &lt;- (p_A * p_D_dado_A) / p_D
-print(round(p_posteriori, 4))
-                </code></pre>
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Uma cadeia internacional de <i>e-commerce</i> analisa as transações fraudulentas nas suas compras online. Do total de transações efetuadas, $70\%$ são realizadas através de dispositivos móveis ($M$) e $30\%$ através de computadores de secretária ($C$). A probabilidade de uma transação ser assinalada como fraudulenta ($F$) é de $1{,}5\%$ quando efetuada por dispositivo móvel e de $0{,}5\%$ quando efetuada por computador de secretária.
 
-                <div class="texto-livreAuto">
-                    <h4>Exemplo Resolvido 2: Ciências da Saúde</h4>
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Formule o espaço amostral e defina os acontecimentos envolvidos na verificação do canal e da segurança da transação;</li>
+                            <li>Calcule a probabilidade de uma transação genérica escolhida ao acaso ser fraudulenta $P(F)$;</li>
+                            <li>Admitindo que o sistema de segurança detetou uma transação fraudulenta, determine a probabilidade de esta ter sido efetuada através de um dispositivo móvel $P(M|F)$.</li>
+                        </ol>
+                    </div>
                 </div>
-
-                <b>Enunciado</b>: Um teste imunológico para rastreio de um patógeno apresenta uma sensibilidade de $95\%$ (probabilidade de dar positivo em indivíduos doentes) e uma especificidade de $90\%$ (probabilidade de dar negativo em indivíduos saudáveis). Numa determinada população em risco, a prevalência da infeção é de $2\%$. Calcule: (1) a probabilidade de um indivíduo aleatório testar positivo $P(T^+)$; e (2) o Valor Preditivo Positivo (VPP) do teste, $P(D^+|T^+)$.
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li><b>Dados de Entrada</b>: Estado do indivíduo: Doente ($D^+$) com $P(D^+) = 0{,}02$; Saudável ($D^-$) com $P(D^-) = 1 - 0{,}02 = 0{,}98$. Desempenho do teste: Sensibilidade $P(T^+|D^+) = 0{,}95$; Especificidade $P(T^-|D^-) = 0{,}90 \implies P(T^+|D^-) = 1 - 0{,}90 = 0{,}10$.</li>
-                        <li>
-                            <b>1. Probabilidade Total de Teste Positivo</b>:
-
-                            <div class="equacao">
-                                \begin{equation}
-                                P(T^+) = (0{,}02 \times 0{,}95) + (0{,}98 \times 0{,}10) = 0{,}019 + 0{,}098 = \mathbf{0{,}117} \quad (11{,}7\%)
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>2. Valor Preditivo Positivo (Teorema de Bayes)</b>:
-
-                            <div class="equacao">
-                                \begin{equation}
-                                P(D^+|T^+) = \frac{P(D^+) \cdot P(T^+|D^+)}{P(T^+)} = \frac{0{,}02 \times 0{,}95}{0{,}117} = \frac{0{,}019}{0{,}117} \approx \mathbf{0{,}1624} \quad (16{,}24\%)
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-
-                <pre><code class="language-r">
-# Parâmetros clínicos
-prevalencia &lt;- 0.02       # P(D+)
-sensibilidade &lt;- 0.95     # P(T+|D+)
-especificidade &lt;- 0.90    # P(T-|D-)
-<br>
-# Probabilidades complementares
-`P(D-)` &lt;- 1 - prevalencia          # P(D-)
-`P(T+|D-)` &lt;- 1 - especificidade    # Falsos Positivos P(T+|D-)
-<br>
-# 1. Probabilidade Total de Teste Positivo P(T+)
-`P(T+)` &lt;- (prevalencia * sensibilidade) + (`P(D-)` * `P(T+|D-)`)
-cat("1. Probabilidade Total de Teste Positivo P(T+):", round(`P(T+)`, 4), 
-    "(", round(`P(T+)` * 100, 2), "%)\n")
-<br>
-# 2. Valor Preditivo Positivo P(D+|T+)
-VPP &lt;- (prevalencia * sensibilidade) / `P(T+)`
-cat("2. Valor Preditivo Positivo P(D+|T+):", round(VPP, 4), "(", round(VPP * 100, 2), "%)\n")
-<br>
-# 3. Valor Preditivo Negativo P(D-|T-)
-`P(T-)` &lt;- 1 - `P(T+)`
-VPN &lt;- (`P(D-)` * especificidade) / `P(T-)`
-cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100, 2), "%)\n")
-                </code></pre>
-
-                <div class="texto-livreAuto">
-                    <h2>Exercícios Propostos (Por Resolver)</h2>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>Exercício Proposto 1 — Ciências Económicas e Empresariais</b>: Uma cadeia internacional de <i>e-commerce</i> analisa as transações fraudulentas nas suas compras online. Do total de transações efetuadas, $70\%$ são realizadas através de dispositivos móveis ($M$) e $30\%$ através de computadores de secretária ($C$). A probabilidade de uma transação ser assinalada como fraudulenta ($F$) é de $1{,}5\%$ quando efetuada por dispositivo móvel e de $0{,}5\%$ quando efetuada por computador de secretária.
-
-                            <div class="texto-livreAuto">
-                                <ol class="letras-minusculas">
-                                    <li>Formule o espaço amostral e defina os acontecimentos envolvidos na verificação do canal e da segurança da transação;</li>
-                                    <li>Calcule a probabilidade de uma transação genérica escolhida ao acaso ser fraudulenta $P(F)$;</li>
-                                    <li>Admitindo que o sistema de segurança detetou uma transação fraudulenta, determine a probabilidade de esta ter sido efetuada através de um dispositivo móvel $P(M|F)$.</li>
-                                </ol>
-                            </div>
                             
-                        </li>
-                        <li>
-                            <b>Exercício Proposto 2 — Ciências da Saúde</b>: Num estudo epidemiológico sobre a transmissão de um vírus respiratório em ambiente hospitalar, avalia-se o risco de contágio de profissionais de saúde em três alas distintas: Unidade de Cuidados Intensivos ($A_1$), Urgência ($A_2$) e Enfermaria Geral ($A_3$). $20\%$ dos profissionais trabalham na UCI, $30\%$ na Urgência e $50\%$ na Enfermaria Geral. Durante um surto, a probabilidade de infeção ($I$) observada foi de $10\%$ na UCI, $15\%$ na Urgência e $4\%$ na Enfermaria Geral.
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Num estudo epidemiológico sobre a transmissão de um vírus respiratório em ambiente hospitalar, avalia-se o risco de contágio de profissionais de saúde em três alas distintas: Unidade de Cuidados Intensivos ($A_1$), Urgência ($A_2$) e Enfermaria Geral ($A_3$). $20\%$ dos profissionais trabalham na UCI, $30\%$ na Urgência e $50\%$ na Enfermaria Geral. Durante um surto, a probabilidade de infeção ($I$) observada foi de $10\%$ na UCI, $15\%$ na Urgência e $4\%$ na Enfermaria Geral.
 
-                            <div class="texto-livreAuto">
-                                <ol class="letras-minusculas">
-                                    <li>Verifique se a distribuição dos profissionais pelas três alas constitui uma partição do espaço amostral dos trabalhadores;</li>
-                                    <li>Determine a probabilidade global de um profissional de saúde hospitalar contrair a infeção durante o surto $P(I)$;</li>
-                                    <li>Se um profissional de saúde selecionado aleatoriamente testou positivo para o vírus, qual é a probabilidade de que ele trabalhe na Urgência $P(A_2|I)$?</li>
-                                </ol>
-                            </div>
-                        </li>
-                    </ul>
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Verifique se a distribuição dos profissionais pelas três alas constitui uma partição do espaço amostral dos trabalhadores;</li>
+                            <li>Determine a probabilidade global de um profissional de saúde hospitalar contrair a infeção durante o surto $P(I)$;</li>
+                            <li>Se um profissional de saúde selecionado aleatoriamente testou positivo para o vírus, qual é a probabilidade de que ele trabalhe na Urgência $P(A_2|I)$?</li>
+                        </ol>
+                    </div>
                 </div>
-
             </div>
         </section>
 
@@ -4951,7 +4848,7 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                     </div>
                 </blockquote>
 
-                O conjunto de todos os valores assumidos por $X$ designa-se por <b>contradomínio</b>, <b>imagem</b> ou <b>suporte</b> da variável aleatória, denotado por $R_X = X(\Omega) \subseteq \mathbb{R}$.
+                O conjunto de todos os valores assumidos por $X$ designa-se por <b>contradomínio</b> ou <b>imagem</b> da variável aleatória, denotado por $R_X = X(\Omega) \subseteq \mathbb{R}$.
 
                 As variáveis aleatórias classificam-se fundamentalmente segundo a natureza do seu suporte $R_X$.
 
@@ -4986,7 +4883,7 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h2>Variáveis Aleatórias Discretas</h2>
+                    <h4>Variáveis Aleatórias Discretas</h4>
                 </div>
 
                 Diz-se que $X$ é uma <b>variável aleatória discreta</b> se o seu suporte $R_X = \{x_1, x_2, \dots\}$ for um conjunto finito ou infinito numerável. A <b>Função de Probabilidade (f.p.)</b> ou <b>Função Massa de Probabilidade (f.m.p.)</b> é a função $p_X(x) = P(X = x)$ que atribui a cada valor $x_i \in R_X$ a respetiva probabilidade pontual, satisfazendo as propriedades:
@@ -4999,7 +4896,7 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h2>Variáveis Aleatórias Contínuas</h2>
+                    <h4>Variáveis Aleatórias Contínuas</h4>
                 </div>
 
                 Diz-se que $X$ é uma <b>variável aleatória contínua</b> se o seu suporte $R_X$ constituir um intervalo ou uma união de intervalos no conjunto dos números reais $\mathbb{R}$ (infinito não numerável). A <b>Função Densidade de Probabilidade (f.d.p.)</b> é uma função não-negativa $f_X(x)$ que descreve a distribuição relativa da probabilidade ao longo do suporte, satisfazendo:
@@ -5045,7 +4942,7 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
                         <li>
-                            <b>No Caso Discreto</b>: $F_X(x)$ é uma função em escada (com descontinuidades de salto em cada $x_i$, onde a amplitude do salto é igual a $P(X = x_i)$):
+                            <azul><b>No Caso Discreto</b></azul>: $F_X(x)$ é uma função em escada (com descontinuidades de salto em cada $x_i$, onde a amplitude do salto é igual a $P(X = x_i)$):
 
                             <div class="equacao">
                                 \begin{equation}
@@ -5055,7 +4952,7 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                             </div>
                         </li>
                         <li>
-                            <b>No Caso Contínuo</b>: $F_X(x)$ é uma função absolutamente contínua dada por $F_X(x) = \int_{-\infty}^{x} f_X(t) \, dt$. Pelo Teorema Fundamental do Cálculo, nos pontos de continuidade de $f_X(x)$, a f.d.p. é a derivada da f.d.a.:
+                            <azul><b>No Caso Contínuo</b></azul>: $F_X(x)$ é uma função absolutamente contínua dada por $F_X(x) = \int_{-\infty}^{x} f_X(t) \, dt$. Pelo Teorema Fundamental do Cálculo, nos pontos de continuidade de $f_X(x)$, a f.d.p. é a derivada da f.d.a.:
 
                             <div class="equacao">
                                 \begin{equation}
@@ -5076,9 +4973,9 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                     <span class="rotulo-equacao"></span>
                 </div>
 
-                A f.d.a. $F_X(x)$ caracteriza univocamente esta distribuição sobre a reta real.
+                A $F_X(x)$ caracteriza univocamente esta distribuição sobre a reta real.
 
-                <b>Propriedades Fundamentais da f.d.a.</b>: Para qualquer variável aleatória $X$ (discreta ou contínua), a f.d.a. cumpre rigorosamente cinco propriedades teóricas:
+                <ver><b>Propriedades Fundamentais da $F_X(x)$</b></ver>: Para qualquer variável aleatória $X$ (discreta ou contínua), a f.d.a. cumpre rigorosamente cinco propriedades teóricas:
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
@@ -5086,7 +4983,15 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                         <li><b>Monotonicidade Não-Decrescente</b>: Se $x_1 &lt; x_2$, então $F_X(x_1) \le F_X(x_2)$.</li>
                         <li><b>Comportamento Assintótico nos Limites</b>: $\lim_{x \to -\infty} F_X(x) = F_X(-\infty) = 0$ e $\lim_{x \to +\infty} F_X(x) = F_X(+\infty) = 1$.</li>
                         <li><b>Continuidade à Direita</b>: $\lim_{h \to 0^+} F_X(x + h) = F_X(x)$.</li>
-                        <li><b>Cálculo de Probabilidade em Intervalos</b>: Para quaisquer $a &lt; b$, tem-se $P(a &lt; X \le b) = F_X(b) - F_X(a)$.</li>
+                        <li><b>Cálculo de Probabilidade em Intervalos</b>: Para quaisquer $a &lt; b$, tem-se
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P(a &lt; X \le b) = F_X(b) - F_X(a)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
                     </ul>
                 </div>
 
@@ -5097,7 +5002,7 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                 As características numéricas (ou parâmetros distributivos) sintetizam a informação de uma variável aleatória em valores escalares que descrevem a sua localização, dispersão, assimetria e achatamento.
 
                 <div class="texto-livreAuto">
-                    <h4>Esperança Matemática ou Valor Esperado ($E[X]$ ou $\mu_X$)</h4>
+                    <h4><ver>Esperança Matemática ou Valor Esperado ($E[X]$ ou $\mu_X$)</ver></h4>
                 </div>
 
                 A <b>esperança matemática</b> representa a média ponderada de todos os valores possíveis de $X$, atuando como o centro de gravidade da distribuição de probabilidade:
@@ -5144,7 +5049,7 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Variância ($Var(X)$ ou $\sigma_X^2$)</h4>
+                    <h4><ver>Variância ($Var(X)$ ou $\sigma_X^2$)</ver></h4>
                 </div>
 
                 A <b>variância</b> mede o grau de concentração ou dispersão da massa de probabilidade em redor do valor esperado, sendo definida por $Var(X) = E\left[(X - E[X])^2\right]$. O <b>desvio-padrão</b> $\sigma_X = \sqrt{Var(X)}$ é a raiz quadrada positiva da variância, expresso nas mesmas unidades físicas que $X$.
@@ -5171,8 +5076,24 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
 
                 <div class="texto-livreAuto">
                     <ul class="quadrado">
-                        <li><b>Expressão Discreta</b>: $Var(X) = \sum_i x_i^2 P(X = x_i) - \mu^2$.</li>
-                        <li><b>Expressão Contínua</b>: $Var(X) = \int_{-\infty}^{+\infty} x^2 f_X(x) \, dx - \mu^2$.</li>
+                        <li><b>Expressão Discreta</b>:
+                            
+                            <div class="equacao">
+                                \begin{equation}
+                                Var(X) = \sum_i x_i^2 P(X = x_i) - \mu^2
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>                            
+                        </li>
+                        <li><b>Expressão Contínua</b>:
+                            
+                            <div class="equacao">
+                                \begin{equation}
+                                Var(X) = \int_{-\infty}^{+\infty} x^2 f_X(x) \, dx - \mu^2
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
                     </ul>
                 </div>
 
@@ -5238,26 +5159,24 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                     </ul>
                 </div>
 
-                <div class="texto-livreAuto">
-                    <h4>Exemplo Resolvido 1: Ciências Económicas e Empresariais (Caso Discreto)</h4>
-                </div>
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: O número de contratos de consultoria financeira celebrados diariamente por uma empresa de investimento é uma variável aleatória discreta $X$ com a seguinte função de probabilidade $p_X(x)$:
 
-                <b>Enunciado</b>: O número de contratos de consultoria financeira celebrados diariamente por uma empresa de investimento é uma variável aleatória discreta $X$ com a seguinte função de probabilidade $p_X(x)$:
-
-                <div class="tabela-container">
-                    <table id="tabela-1" class="tabela-frequencias">
-                        <caption><span class="rotulo-tabela"></span> - Contratos Celebrados Diáriamente</caption>
-                        <tbody>
-                            <tr>
-                                <th scope="row">$x$ (Contratos)</th>
-                                <td>0</td> <td>1</td> <td>2</td> <td>3</td> <td>4</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">$p_X(x) = P(X = x)$</th>
-                                <td>0,10</td> <td>0,30</td> <td>0,35</td> <td>0,15</td> <td>0,10</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="tabela-container">
+                        <table id="tabela-1" class="tabela-frequencias">
+                            <caption><span class="rotulo-tabela"></span> - Contratos Celebrados Diáriamente</caption>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">$x$ (Contratos)</th>
+                                    <td>0</td> <td>1</td> <td>2</td> <td>3</td> <td>4</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">$p_X(x) = P(X = x)$</th>
+                                    <td>0,10</td> <td>0,30</td> <td>0,35</td> <td>0,15</td> <td>0,10</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 Determine:
@@ -5266,93 +5185,9 @@ cat("3. Valor Preditivo Negativo P(D-|T-):", round(VPN, 4), "(", round(VPN * 100
                     <ol class="letras-minusculas">
                         <li>validade de $p_X(x)$ e expressão da f.d.a. $F_X(x)$;</li>
                         <li>$E[X]$, $Var(X)$ e $\sigma_X$;</li>
-                        <li>momentos $\mu_1', \mu_2'$ e $\mu_3$;</li>                        <li>quartis $Q_1, Q_2$ e $Q_3$.</li>
+                        <li>momentos $\mu_1', \mu_2'$ e $\mu_3$;</li>
+                        <li>quartis $Q_1, Q_2$ e $Q_3$.</li>
                     </ol>
-                </div>
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>1. Validação e f.d.a.</b>: 
-                            
-                            Todos os $p_X(x_i) \ge 0$ e $\sum p_X(x_i) = 0{,}10 + 0{,}30 + 0{,}35 + 0{,}15 + 0{,}10 = 1{,}00$ (f.p. válida). 
-                            
-                            A f.d.a. em escada é:
-
-                            <div class="equacao">
-                                \begin{equation}
-                                F_X(x) = \begin{cases} 0 &amp; \text{se } x &lt; 0 \\ 0{,}10 &amp; \text{se } 0 \le x &lt; 1 \\ 0{,}40 &amp; \text{se } 1 \le x &lt; 2 \\ 0{,}75 &amp; \text{se } 2 \le x &lt; 3 \\ 0{,}90 &amp; \text{se } 3 \le x &lt; 4 \\ 1{,}00 &amp; \text{se } x \ge 4 \end{cases}
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <b>2. Esperança, Variância e Desvio-Padrão</b>:
-
-                            $E[X] = \mu_1' = (0 \times 0{,}10) + (1 \times 0{,}30) + (2 \times 0{,}35) + (3 \times 0{,}15) + (4 \times 0{,}10) = \mathbf{1{,}85} \text{ contratos}$;
-
-                            $\mu_2' = E[X^2] = (0^2 \times 0{,}10) + (1^2 \times 0{,}30) + (2^2 \times 0{,}35) + (3^2 \times 0{,}15) + (4^2 \times 0{,}10) = \mathbf{4{,}65}$;
-
-                            $Var(X) = 4{,}65 - (1{,}85)^2 = 4{,}65 - 3{,}4225 = \mathbf{1{,}2275} \text{ contratos}^2$;
-
-                            $\sigma_X = \sqrt{1{,}2275} \approx \mathbf{1{,}1079} \text{ contratos}$.
-                        </li>
-                        <li>
-                            <b>3. Momentos</b>:
-
-                            $\mu_1' = 1{,}85$, $\mu_2' = 4{,}65$, $\mu_3' = (0^3 \times 0{,}10) + (1^3 \times 0{,}30) + (2^3 \times 0{,}35) + (3^3 \times 0{,}15) + (4^3 \times 0{,}10) = 13{,}55$,
-
-                            donde 
-                            
-                            $\mu_3 = 13{,}55 - 3(4{,}65)(1{,}85) + 2(1{,}85)^3 = 13{,}55 - 25{,}8075 + 12{,}66325 = \mathbf{0{,}40575}$.
-                        </li>
-                        <li>
-                            <b>4. Quartis (via f.d.a.)</b>:
-                            
-                            $F_X(1) = 0{,}40 \ge 0{,}25 \implies Q_1 = \mathbf{1}$;
-                            
-                            $F_X(2) = 0{,}75 \ge 0{,}50 \implies Q_2 = \mathbf{2}$;
-                            
-                            $F_X(2) = 0{,}75 \ge 0{,}75 \implies Q_3 = \mathbf{2}$.
-                        </li>
-                    </ul>
-                </div>
-
-                <pre><code class="language-r">
-# Definição do suporte e probabilidades
-x &lt;- 0:4
-p_x &lt;- c(0.10, 0.30, 0.35, 0.15, 0.10)
-<br>
-# 1. Validação e f.d.a.
-cat("Soma das probabilidades:", sum(p_x), "\n")
-F_x &lt;- cumsum(p_x)
-names(F_x) &lt;- paste0("x&lt;=", x)
-print(F_x)
-<br>
-# 2. Esperança, Variância e Desvio-Padrão
-E_X &lt;- sum(x * p_x)
-E_X2 &lt;- sum((x^2) * p_x)
-Var_X &lt;- E_X2 - (E_X)^2
-sigma_X &lt;- sqrt(Var_X)
-cat("\nEsperança E[X]:", E_X, "contratos\n")
-cat("Segundo momento ordinário E[X^2]:", E_X2, "\n")
-cat("Variância Var(X):", Var_X, "\n")
-cat("Desvio-Padrão sigma_X:", round(sigma_X, 4), "\n")
-<br>
-# 3. Terceiro momento central mu_3
-E_X3 &lt;- sum((x^3) * p_x)
-mu_3 &lt;- sum(((x - E_X)^3) * p_x)
-cat("Terceiro momento central mu_3:", round(mu_3, 5), "\n")
-<br>
-# 4. Cálculo dos Quartis
-Q1 &lt;- x[which(F_x &gt;= 0.25)[1]]
-Q2_Mediana &lt;- x[which(F_x &gt;= 0.50)[1]]
-Q3 &lt;- x[which(F_x &gt;= 0.75)[1]]
-cat("Q1:", Q1, "| Q2 (Mediana):", Q2_Mediana, "| Q3:", Q3, "\n")
-                </code></pre>
-
-                <div class="texto-livreAuto">
-                    <h4>3.2. Exemplo Resolvido 2: Ciências da Saúde (Caso Contínuo)</h4>
                 </div>
 
                 <div id="exemplo-30" class="bloco-exemplo">
@@ -5375,123 +5210,46 @@ cat("Q1:", Q1, "| Q2 (Mediana):", Q2_Mediana, "| Q3:", Q3, "\n")
                         <li>momentos $\mu_1', \mu_2'$ e $\mu_3$;</li>                        <li>Mediana ($m_X$) e $1.^\text{o}$ Quartil ($Q_1$).</li>
                     </ol>
                 </div>
-
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>1. Validação e f.d.a.</b>:
-                            
-                            Para $x \in [0, 2]$, $f_X(x) = \frac{3}{8} x^2 \ge 0$ e $\int_{0}^{2} \frac{3}{8} x^2 \, dx = \left[ \frac{x^3}{8} \right]_0^2 = \mathbf{1}$. 
-                            
-                            Integrando em $[0, x]$ obtém-se 
-                            
-                            $F_X(x) = \frac{x^3}{8}$ para $x \in [0, 2]$ ($0$ para $x &lt; 0$ e $1$ para $x &gt; 2$).
-                        </li>
-                        <li>
-                            <b>2. Esperança, Variância e Desvio-Padrão</b>:
-
-                            $E[X] = \frac{3}{8} \int_{0}^{2} x^3 \, dx = \frac{3}{8} \left[ \frac{x^4}{4} \right]_0^2 = \frac{48}{32} = \mathbf{1{,}5} \text{ dias}$;
-
-                            $\mu_2' = E[X^2] = \frac{3}{8} \int_{0}^{2} x^4 \, dx = \frac{3}{8} \left[ \frac{x^5}{5} \right]_0^2 = \frac{12}{5} = \mathbf{2{,}4}$;
-
-                            $Var(X) = 2{,}4 - (1{,}5)^2 = \mathbf{0{,}15} \text{ dias}^2$;
-
-                            $\sigma_X = \sqrt{0{,}15} \approx \mathbf{0{,}3873} \text{ dias}$.
-                        </li>
-                        <li>
-                            <b>3. Momentos</b>:
-                            
-                            $\mu_3' = \frac{3}{8} \int_{0}^{2} x^5 \, dx = \frac{3}{8} \left[ \frac{x^6}{6} \right]_0^2 = 4$,
-                            
-                            donde $\mu_3 = 4 - 3(2{,}4)(1{,}5) + 2(1{,}5)^3 = 4 - 10{,}8 + 6{,}75 = \mathbf{-0{,}05}$.
-                        </li>
-                        <li>
-                            <b>4. Quantis Analíticos</b>:
-
-                            Mediana ($m_X$): $\frac{m_X^3}{8} = 0{,}50 \iff m_X^3 = 4 \iff m_X = \sqrt[3]{4} \approx \mathbf{1{,}5874} \text{ dias}$;
-
-                            $1.^\text{o}$ Quartil ($Q_1$): $\frac{Q_1^3}{8} = 0{,}25 \iff Q_1^3 = 2 \iff Q_1 = \sqrt[3]{2} \approx \mathbf{1{,}2599} \text{ dias}$.
-                        </li>
-                    </ul>
                 </div>
 
-                <pre><code class="language-r">
-# Definição da f.d.p. e f.d.a.
-f_X &lt;- function(x) { ifelse(x &gt;= 0 &amp; x &lt;= 2, (3/8) * x^2, 0) }
-F_X &lt;- function(x) { ifelse(x &lt; 0, 0, ifelse(x &gt; 2, 1, (x^3)/8)) }
-<br>
-# 1. Validação por integração numérica
-int_total &lt;- integrate(f_X, 0, 2)$value
-cat("Integral total da f.d.p.:", int_total, "\n")
-<br>
-# 2. Esperança e Variância via integração numérica
-E_X &lt;- integrate(function(x) x * f_X(x), 0, 2)$value
-E_X2 &lt;- integrate(function(x) (x^2) * f_X(x), 0, 2)$value
-Var_X &lt;- E_X2 - (E_X)^2
-sigma_X &lt;- sqrt(Var_X)
-cat("Esperança E[X]:", E_X, "dias\n")
-cat("E[X^2]:", E_X2, "\n")
-cat("Variância Var(X):", Var_X, "\n")
-cat("Desvio-Padrão sigma_X:", round(sigma_X, 4), "\n")
-<br>
-# 3. Momentos
-E_X3 &lt;- integrate(function(x) (x^3) * f_X(x), 0, 2)$value
-mu_3 &lt;- integrate(function(x) ((x - E_X)^3) * f_X(x), 0, 2)$value
-cat("mu_3 (terceiro momento central):", round(mu_3, 5), "\n")
-<br>
-# 4. Cálculo dos Quantis Analíticos / Inversão da f.d.a.
-mediana &lt;- 4^(1/3)
-Q1 &lt;- 2^(1/3)
-cat("1º Quartil Q1:", round(Q1, 4), "dias\n")
-cat("Mediana (Q2):", round(mediana, 4), "dias\n")
-                </code></pre>
-                
-                <div class="texto-livreAuto">
-                    <h2>Exercícios Propostos (Por Resolver)</h2>
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Uma empresa de telecomunicações analisa a quantidade diária $X$ de novos serviços contratados por pequenas e médias empresas, cuja função de distribuição acumulada $F_X(x)$ é:
+
+                    <div class="equacao">
+                        \begin{equation}
+                        F_X(x) = \begin{cases} 0 &amp; \text{se } x &lt; 0 \\ 0{,}15 &amp; \text{se } 0 \le x &lt; 1 \\ 0{,}45 &amp; \text{se } 1 \le x &lt; 2 \\ 0{,}80 &amp; \text{se } 2 \le x &lt; 3 \\ 1{,}00 &amp; \text{se } x \ge 3 \end{cases}
+                        \end{equation}
+                        <span class="rotulo-equacao"></span>
+                    </div>
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Reconstrua a função de probabilidade $p_X(x) = P(X = x)$ para todo o suporte de $X$;</li>
+                            <li>Calcule a esperança matemática $E[X]$ e a variância $Var(X)$;</li>
+                            <li>Determine o valor do $1.^\text{o}$ Quartil ($Q_1$) e da Mediana ($Q_2$).</li>
+                        </ol>
+                    </div>
                 </div>
 
-                <div class="texto-livreAuto">
-                    <ul class="quadrado">
-                        <li>
-                            <b>Exercício Proposto 1</b>: Uma empresa de telecomunicações analisa a quantidade diária $X$ de novos serviços contratados por pequenas e médias empresas, cuja função de distribuição acumulada $F_X(x)$ é:
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: A concentração $X$ (em $\mu\text{g/mL}$) de um agente ativo na corrente sanguínea de um paciente, $t$ horas após a administração intravenosa, é modelada como uma variável aleatória contínua com f.d.p.:
 
-                            <div class="equacao">
-                                \begin{equation}
-                                F_X(x) = \begin{cases} 0 &amp; \text{se } x &lt; 0 \\ 0{,}15 &amp; \text{se } 0 \le x &lt; 1 \\ 0{,}45 &amp; \text{se } 1 \le x &lt; 2 \\ 0{,}80 &amp; \text{se } 2 \le x &lt; 3 \\ 1{,}00 &amp; \text{se } x \ge 3 \end{cases}
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
+                    <div class="equacao">
+                        \begin{equation}
+                        f_X(x) = \begin{cases} k(2 - x) &amp; \text{se } 0 \le x \le 2 \\ 0 &amp; \text{caso contrário} \end{cases}
+                        \end{equation}
+                        <span class="rotulo-equacao"></span>
+                    </div>
 
-                            <div class="texto-livreAuto">
-                                <ol class="letras-minusculas">
-                                    <li>Reconstrua a função de probabilidade $p_X(x) = P(X = x)$ para todo o suporte de $X$;</li>
-                                    <li>Calcule a esperança matemática $E[X]$ e a variância $Var(X)$;</li>
-                                    <li>Determine o valor do $1.^\text{o}$ Quartil ($Q_1$) e da Mediana ($Q_2$).</li>
-                                </ol>
-                            </div>
-                        </li>
-                        <li>
-                            <b>Exercício Proposto 2</b>: A concentração $X$ (em $\mu\text{g/mL}$) de um agente ativo na corrente sanguínea de um paciente, $t$ horas após a administração intravenosa, é modelada como uma variável aleatória contínua com f.d.p.:
-
-                            <div class="equacao">
-                                \begin{equation}
-                                f_X(x) = \begin{cases} k(2 - x) &amp; \text{se } 0 \le x \le 2 \\ 0 &amp; \text{caso contrário} \end{cases}
-                                \end{equation}
-                                <span class="rotulo-equacao"></span>
-                            </div>
-
-                            <div class="texto-livreAuto">
-                                <ol class="letras-minusculas">
-                                    <li>Determine a constante de normalização $k$ para que $f_X(x)$ seja uma f.d.p. legítima; </li>
-                                    <li>Deduza a expressão da função de distribuição acumulada $F_X(x)$;</li>
-                                    <li>Calcule a concentração média esperada $E[X]$ e o respetivo desvio-padrão $\sigma_X$;</li>
-                                    <li>Determine analiticamente a Mediana da concentração do agente ativo.</li>
-                                </ol>
-                            </div>
-                        </li>
-                    </ul>
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Determine a constante de normalização $k$ para que $f_X(x)$ seja uma f.d.p. legítima; </li>
+                            <li>Deduza a expressão da função de distribuição acumulada $F_X(x)$;</li>
+                            <li>Calcule a concentração média esperada $E[X]$ e o respetivo desvio-padrão $\sigma_X$;</li>
+                            <li>Determine analiticamente a Mediana da concentração do agente ativo.</li>
+                        </ol>
+                    </div>
                 </div>
-
             </div>
         </section>
 
@@ -5500,8 +5258,14 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
             <h2>DISTRIBUIÇÕES DISCRETAS DE PROBABILIDADES</h2>
             <div class="texto-livreAuto">
 
+                As <b>distribuições discretas de probabilidades</b> fornecem o enquadramento matemático para modelar variáveis aleatórias que assumem valores isolados ou contáveis - como contagens de eventos, sucessos em ensaios ou resultados de sorteios. Em vez de repartir a massa probabilística por um intervalo contínuo, cada valor possível recebe uma probabilidade própria, descrita pela respetiva função de massa de probabilidade (f.m.p.).
+                
+                Neste capítulo, reunimos os modelos clássicos mais utilizados na análise estatística e nas ciências aplicadas, organizados por tipo de fenómeno: da equiprobabilidade elementar (<b>Uniforme Discreta</b>) e das decisões binárias (<b>Bernoulli</b> e <b>Binomial</b>) aos tempos de espera e contagens acumuladas (<b>Geométrica</b> e <b>Binomial Negativa</b>), passando pela amostragem sem reposição (<b>Hipergeométrica</b>) e pelos eventos raros em exposições contínuas (<b>Poisson</b>).
+                
+                Ao longo das secções seguintes, cada distribuição é apresentada com a sua f.m.p., momentos principais (valor esperado e variância), condições de validade e relações de aproximação que orientam a escolha do modelo adequado em cada problema.
+
                 <div class="texto-livreAuto">
-                    <h4>Distribuição Uniforme Discreta</h4>
+                    <h2>Distribuição Uniforme Discreta</h2>
                 </div>
 
                 A distribuição uniforme discreta constitui o modelo probabilístico mais elementar, aplicando-se a situações em que uma variável aleatória assume um número finito $n$ de valores distintos $\{x_1, x_2, \dots, x_n\}$, associando a cada um deles exatamente a mesma probabilidade de ocorrência. A sua f.m.p. é enunciada por:
@@ -5513,7 +5277,7 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
                     <span class="rotulo-equacao"></span>
                 </div>
 
-                O valor esperado e a variância teórica de uma variável com distribuição uniforme discreta são determinados por:
+                O <azul><b>valor esperado</b></azul> e a <azul><b>variância teórica</b></azul> de uma variável com distribuição uniforme discreta são determinados por:
 
                 <div class="equacao" id="equacao-58">
                     \begin{equation}
@@ -5529,10 +5293,12 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
                     <span class="rotulo-equacao"></span>
                 </div>
 
-                O exemplo clássico do lançamento de um dado perfeito de seis faces ilustra esta distribuição, atribuindo a probabilidade de $1/6$ a cada face, o que resulta num valor esperado $E(X) = 3,5$ e numa variância $\text{Var}(X) \approx 2,917$.
+                <blockquote>
+                    Exemplo clássico do lançamento de um dado perfeito de seis faces ilustra esta distribuição, atribuindo a probabilidade de $1/6$ a cada face, o que resulta num valor esperado $E(X) = 3,5$ e numa variância $\text{Var}(X) \approx 2,917$.
+                </blockquote>
 
                 <div class="texto-livreAuto">
-                    <h4>Ensaio de Bernoulli e Distribuição de Bernoulli</h4>
+                    <h2>Distribuição de Bernoulli</h2>
                 </div>
 
                 Um ensaio de Bernoulli (ou prova de Bernoulli) consiste num experimento aleatório que admite unicamente dois resultados possíveis, convencionalmente categorizados como sucesso (representado pelo dígito $1$) e fracasso (representado pelo dígito $0$). A probabilidade de ocorrência de sucesso é denotada por $p$ ($0 \le p \le 1$) e a probabilidade de fracasso por $q = 1 - p$.
@@ -5546,7 +5312,7 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
                     <span class="rotulo-equacao"></span>
                 </div>
 
-                Os respetivos momentos de primeira e segunda ordem central são expressos por:
+                Os respetivos <azul><b>momentos de primeira e segunda ordem central</b></azul> são expressos por:
 
                 <div class="equacao" id="equacao-58">
                     \begin{equation}
@@ -5556,7 +5322,7 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Distribuição Binomial</h4>
+                    <h2>Distribuição Binomial</h2>
                 </div>
 
                 A distribuição binomial modela a variável aleatória $X$ correspondente ao número total de sucessos $k$ observados ao longo de $n$ repetições independentes e idênticas de um experimento de Bernoulli, mantendo-se a probabilidade de sucesso $p$ estritamente constante em todas as tentativas.
@@ -5584,7 +5350,7 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Distribuição Geométrica</h4>
+                    <h2>Distribuição Geométrica</h2>
                 </div>
 
                 A distribuição geométrica aplica-se à contagem do número de ensaios de Bernoulli independentes necessários até à realização do primeiro sucesso. Na parametrização em que a variável $X$ quantifica o número total de provas executadas até obter o primeiro sucesso (com contradomínio $X \in \{1, 2, 3, \dots\}$), a f.m.p. é dada por:
@@ -5615,7 +5381,7 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
                 </div>
 
                 <div class="texto-livreAuto">
-                    <h4>Distribuição Binomial Negativa (Pascal)</h4>
+                    <h2>Distribuição Binomial Negativa (Pascal)</h2>
                 </div>
 
                 A distribuição binomial negativa (também denominada distribuição de Pascal) constitui a generalização direta da distribuição geométrica. Ela modela a variável aleatória $X$ correspondente ao número total de ensaios de Bernoulli independentes que devem ser realizados até se alcançar um número prefixado de $k$ sucessos.
@@ -5643,7 +5409,7 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
                 </blockquote>
 
                 <div class="texto-livreAuto">
-                    <h4>Distribuição Hipergeométrica</h4>
+                    <h2>Distribuição Hipergeométrica</h2>
                 </div>
 
                 A distribuição hipergeométrica descreve o número de sucessos $k$ obtidos numa amostra de dimensão $n$ extraída aleatoriamente e sem reposição de uma população finita de dimensão $N$, na qual existem exatamente $M$ elementos portadores da característica de interesse (sucessos) e $N - M$ elementos destituídos dessa característica (fracassos).
@@ -5669,7 +5435,7 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
                 Quando a dimensão populacional $N$ é substancialmente grande em comparação com a dimensão amostral $n$ (convencionalmente quando $n < 0,1 N$), o impacto da não reposição torna-se negligenciável. Nestas circunstâncias, a distribuição hipergeométrica converge e pode ser aproximada pela distribuição binomial de parâmetros $n$ e $p = M/N$.
 
                 <div class="texto-livreAuto">
-                    <h4>Distribuição de Poisson</h4>
+                    <h2>Distribuição de Poisson</h2>
                 </div>
 
                 A distribuição de Poisson destina-se a modelar a contagem do número de ocorrências de eventos raros (com probabilidade individual de sucesso muito reduzida, $p \to 0$) ao longo de um suporte de exposição contínuo fixado (como intervalos de tempo, áreas, volumes ou extensões físicas). Aplicações biológicas comuns englobam a contagem de mutações por unidade de genoma, o número de acidentes vasculares por ano numa comunidade ou a contagem de colónias bacterianas por unidade de superfície.
@@ -5692,7 +5458,293 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
                     <span class="rotulo-equacao"></span>
                 </div>
 
-                A distribuição de Poisson deriva matematicamente como a distribuição limite do modelo binomial. Quando o número de ensaios $n$ é elevado ($n \to \infty$ ou $n > 20$) e a probabilidade de sucesso $p$ é muito pequena ($p \to 0$ ou $p < 0,1$), de tal forma que o produto $n \cdot p = \lambda$ se mantenha constante e moderado, a distribuição binomial $b(n, p)$ pode ser aproximada com elevada precisão pela distribuição de Poisson com parâmetro $\lambda = np$.
+                <div class="texto-livreAuto">
+                    <h2>APROXIMAÇÕES DAS DISTRIBUIÇÕES DISCRETAS</h2>
+                </div>
+
+                No âmbito da Teoria das Probabilidades Discretas, a determinação exata da função de probabilidade de variáveis aleatórias exige frequentemente o cálculo de expressões combinatórias complexas, tais como fatoriais de elevada dimensão ($\binom{n}{k} = \frac{n!}{k!(n-k)!}$ ou $\frac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}$).
+
+                À medida que o tamanho das amostras ($n$) ou a dimensão das populações ($N$) cresce consideravelmente, o cálculo direto destas probabilidades pontuais e acumuladas torna-se computacionalmente exaustivo, suscetível a erros de <i>overflow</i> ou subfluxo numérico. Para ultrapassar estas limitações mantendo o rigor estatístico, utilizam-se teoremas de limitação e convergência assintótica estritamente discretos, nos quais uma distribuição discreta complexa é convergida e aproximada por outra distribuição discreta mais simples.
+
+                A substituição de um modelo discreto exato por uma distribuição aproximativa discreta fundamenta-se nas seguintes razões:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Simplificação Analítica e Computacional</b>: Elimina a necessidade de computar fatoriais gigantescos (como $10.000!$), substituindo-os por potências ou funções exponenciais simples.</li>
+                        <li><b>Modelação de Eventos Raros (Lei dos Pequenos Números)</b>: Em ensaios de Bernoulli massivos onde a contagem de ensaios $n$ é extremamente elevada, mas a probabilidade de sucesso $p$ em cada ensaio individual é infinitesimalmente pequena, o comportamento estocástico da contagem total estabiliza sob a forma de uma Distribuição de Poisson com um único parâmetro de taxa $\lambda = n \cdot p$.</li>
+                        <li><b>Transição de Amostragem sem Reposição para Amostragem com Reposição</b>: Ao extrair amostras de dimensão $n$ sem reposição a partir de uma população finita $N$, a probabilidade de sucesso altera-se a cada extração (modelo Hipergeométrico). No entanto, quando a fração de amostragem $\frac{n}{N}$ é insignificante ($\le 0{,}05$), as alterações nas probabilidades condicionadas tornam-se desprezáveis, permitindo utilizar o modelo Binomial com probabilidade constante $p = \frac{M}{N}$.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Aproximação da Distribuição Binomial pela Distribuição de Poisson</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Distribuição Original (Exata)</b>: $X \sim Bin(n, p)$, com função de probabilidade $P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$.</li>
+                        <li><b>Parâmetro da Distribuição de Ajuste (Poisson)</b>: $\lambda = n \cdot p$ (representando o valor esperado $\mu = E[X]$).</li>
+                        <li><b>Condições Práticas de Validade</b>: Número de ensaios elevado ($n \ge 20$ ou $n &gt; 30$), probabilidade de sucesso reduzida ($p \le 0{,}05$ ou $p &lt; 0{,}10$) e valor esperado moderado ($n \cdot p \le 10$).</li>
+                    </ul>
+                </div>
+
+                <blockquote>
+                    <b><g>Teorema 1: Convergência da Binomial para a Poisson</g></b>: Seja $(X_n)_{n \in \mathbb{N}}$ uma sequência de variáveis aleatórias discretas com distribuição Binomial $Bin(n, p_n)$. Se $n \to \infty$ e $p_n \to 0$ de tal forma que o produto $n \cdot p_n = \lambda &gt; 0$ se mantenha constante, então, para qualquer valor inteiro fixo $k \in \{0, 1, 2, \dots\}$:
+
+                    <div class="equacao">
+                        \begin{equation}
+                        \lim_{n \to \infty} P(X_n = k) = \frac{e^{-\lambda} \lambda^k}{k!}
+                        \end{equation}
+                        <span class="rotulo-equacao"></span>
+                    </div>
+                </blockquote>
+
+                <b>Demonstração Matemática Rigorosa (Passo a Passo)</b>: Substituindo a relação $p_n = \frac{\lambda}{n}$ e $q_n = 1 - p_n = 1 - \frac{\lambda}{n}$ na função de probabilidade binomial:
+
+                <div class="equacao">
+                    \begin{equation}
+                    P(X_n = k) = \binom{n}{k} p_n^k (1-p_n)^{n-k} = \frac{n!}{k!(n-k)!} \left(\frac{\lambda}{n}\right)^k \left(1 - \frac{\lambda}{n}\right)^{n-k}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Expandindo o fatorial do numerador em termos descendentes $n! = n(n-1)(n-2)\dots(n-k+1)(n-k)!$:
+
+                <div class="equacao">
+                    \begin{equation}
+                    P(X_n = k) = \frac{n(n-1)(n-2)\dots(n-k+1)}{k!(n-k)!} (n-k)! \cdot \frac{\lambda^k}{n^k} \cdot \left(1 - \frac{\lambda}{n}\right)^n \cdot \left(1 - \frac{\lambda}{n}\right)^{-k}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Reorganizando os termos numa decomposição de quatro fatores distintos:
+
+                <div class="equacao">
+                    \begin{equation}
+                    P(X_n = k) = \frac{\lambda^k}{k!} \cdot \left[ \frac{n(n-1)(n-2)\dots(n-k+1)}{n^k} \right] \cdot \left(1 - \frac{\lambda}{n}\right)^n \cdot \left(1 - \frac{\lambda}{n}\right)^{-k}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Analisando o comportamento limite de cada um dos fatores quando $n \to \infty$:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Primeiro Fator (Constante em relação a $n$)</b>:
+                            $\lim_{n \to \infty} \frac{\lambda^k}{k!} = \frac{\lambda^k}{k!}$.
+                        </li>
+                        <li>
+                            <b>Segundo Fator (Fatorial Descendente Normalizado)</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \frac{n(n-1)(n-2)\dots(n-k+1)}{n^k} = 1 \cdot \left(1 - \frac{1}{n}\right) \left(1 - \frac{2}{n}\right) \dots \left(1 - \frac{k-1}{n}\right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Como $k$ é uma constante finita em relação a $n$, cada termo $\frac{j}{n} \to 0$ quando $n \to \infty$, logo o limite é $1 \cdot 1 \dots 1 = 1$.
+                        </li>
+                        <li>
+                            <b>Terceiro Fator (Limite Fundamental da Função Exponencial)</b>:
+                            Pela definição clássica $e^x = \lim_{n \to \infty} \left(1 + \frac{x}{n}\right)^n$, fazendo $x = -\lambda$, obtém-se $\lim_{n \to \infty} \left(1 - \frac{\lambda}{n}\right)^n = e^{-\lambda}$.
+                        </li>
+                        <li>
+                            <b>Quarto Fator (Termo Residual Negativo)</b>:
+                            $\lim_{n \to \infty} \left(1 - \frac{\lambda}{n}\right)^{-k} = (1 - 0)^{-k} = 1$.
+                        </li>
+                    </ul>
+                </div>
+
+                Multiplicando os limites obtidos dos quatro fatores:
+
+                <div class="equacao">
+                    \begin{equation}
+                    \lim_{n \to \infty} P(X_n = k) = \frac{\lambda^k}{k!} \cdot 1 \cdot e^{-\lambda} \cdot 1 = \frac{e^{-\lambda} \lambda^k}{k!}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Aproximação da Distribuição Hipergeométrica pela Distribuição Binomial</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Distribuição Original (Exata)</b>: $X \sim Hip(N, M, n)$, com $P(X = k) = \frac{\binom{M}{k} \binom{N-M}{n-k}}{\binom{N}{n}}$.</li>
+                        <li><b>Parâmetros da Distribuição de Ajuste (Binomial)</b>: $n$ (tamanho da amostra) e $p = \frac{M}{N}$ (proporção de elementos com o atributo na população).</li>
+                        <li><b>Condição Prática de Validade</b>: Fração de amostragem reduzida: $\frac{n}{N} \le 0{,}05$ (ou $\frac{n}{N} \le 0{,}10$).</li>
+                    </ul>
+                </div>
+
+                <blockquote>
+                    <b><g>Teorema 2: Limite Assecutório da Distribuição Hipergeométrica para a Binomial</g></b>: Seja $X \sim Hip(N, M, n)$ a variável aleatória representando o número de sucessos numa amostra sem reposição. Se $N \to \infty$ e $M \to \infty$ de tal forma que $\frac{M}{N} \to p \in (0, 1)$, mantendo $n$ fixo, então para qualquer $k \in \{0, 1, \dots, n\}$:
+
+                    <div class="equacao">
+                        \begin{equation}
+                        \lim_{N, M \to \infty, \frac{M}{N} \to p} P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}
+                        \end{equation}
+                        <span class="rotulo-equacao"></span>
+                    </div>
+                </blockquote>
+
+                <b>Demonstração Matemática Rigorosa (Passo a Passo)</b>: A função de probabilidade da distribuição Hipergeométrica é dada por:
+
+                <div class="equacao">
+                    \begin{equation}
+                    P(X = k) = \frac{\binom{M}{k} \binom{N-M}{n-k}}{\binom{N}{n}} = \frac{\frac{M!}{k!(M-k)!} \cdot \frac{(N-M)!}{(n-k)!(N-M-n+k)!}}{\frac{N!}{n!(N-n)!}}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Reagrupando os termos binomiais em relação ao coeficiente $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ e expandindo os fatoriais parciais:
+
+                <div class="equacao">
+                    \begin{equation}
+                    P(X = k) = \binom{n}{k} \cdot \frac{\left[ M(M-1)\dots(M-k+1) \right] \cdot \left[ (N-M)(N-M-1)\dots(N-M-(n-k)+1) \right]}{N(N-1)(N-2)\dots(N-n+1)}
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Dividindo o numerador e o denominador por $N^n = N^k \cdot N^{n-k}$:
+
+                <div class="equacao">
+                    \begin{equation}
+                    P(X = k) = \binom{n}{k} \cdot \left[ \frac{M}{N} \dots \left(\frac{M-k+1}{N}\right) \right] \cdot \left[ \left(\frac{N-M}{N}\right) \dots \left(\frac{N-M-n+k+1}{N}\right) \right] \cdot \left[ \frac{1}{1 \left(1-\frac{1}{N}\right) \dots \left(1-\frac{n-1}{N}\right)} \right]
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                Passando ao limite quando $N, M \to \infty$ sob $\frac{M}{N} \to p$ (o que implica $\frac{N-M}{N} \to 1-p$): o primeiro bloco de $k$ fatores converge para $p^k$, o segundo bloco de $(n-k)$ fatores converge para $(1-p)^{n-k}$ e o denominador converge para $1$. Logo:
+
+                <div class="equacao">
+                    \begin{equation}
+                    \lim_{N, M \to \infty, \frac{M}{N} \to p} P(X = k) = \binom{n}{k} p^k (1-p)^{n-k} \quad \blacksquare
+                    \end{equation}
+                    <span class="rotulo-equacao"></span>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Aproximação da Distribuição Hipergeométrica pela Distribuição de Poisson</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Distribuição Original (Exata)</b>: $X \sim Hip(N, M, n)$.</li>
+                        <li><b>Parâmetro da Distribuição de Ajuste (Poisson)</b>: $\lambda = n \cdot \left(\frac{M}{N}\right)$.</li>
+                        <li><b>Condições Práticas de Validade</b>: $\frac{n}{N} \le 0{,}05$, $n \ge 20$ e a proporção populacional $\frac{M}{N} \le 0{,}05$.</li>
+                    </ul>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Uma companhia de seguros de âmbito internacional detém uma carteira ativa com $n = 10.000$ apólices individuais de seguro de vida associadas a acidentes de trabalho. Estudos atuariais históricos indicam que a probabilidade anual de um segurado sofrer um acidente de trabalho fatal é constante e igual a $p = 0{,}0001$.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Verifique se as condições para aproximar $X \sim \text{Bin}(n, p)$ por uma distribuição de Poisson são atendidas e indique o valor de $\lambda$</li>
+                            <li>Calcule $P(X \ge 4)$ pela aproximação de Poisson</li>
+                            <li>Calcule $P(X \ge 4)$ pela distribuição Binomial exata e determine o erro absoluto e o erro relativo percentual da aproximação</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Um hospital central mantém no seu stock farmacêutico um lote de $N = 5.000$ ampolas cirúrgicas de um anestésico raro. Sabe-se por controlo de qualidade que $M = 150$ ampolas possuem microfissuras impercetíveis na vedação (atributo defeituoso). Um enfermeiro de cirurgia retira aleatoriamente uma amostra de $n = 40$ ampolas sem reposição para utilização hospitalar urgente.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Calcule a fração amostral $n/N$, a proporção $p = M/N$ e o parâmetro $\lambda = n \cdot p$.</li>
+                            <li>Calcule $P(X \le 1)$ pelos três modelos: Hipergeométrico (exato), Binomial e Poisson.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Uma plataforma de pagamentos eletrónicos processa diariamente $n = 50.000$ transações financeiras com cartão de crédito. Devido a instabilidades pontuais na rede de transmissão de dados, a probabilidade de uma transação sofrer um erro técnico de duplicação é de $p = 0{,}00008$.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Formule o modelo estocástico exato para o número diário de transações duplicadas e demonstre a viabilidade da aplicação da aproximação pela distribuição de Poisson.</li>
+                            <li>Calcule a probabilidade aproximada de ocorrerem exatamente $3$ transações duplicadas num determinado dia, $P(X = 3)$.</li>
+                            <li>Determine a probabilidade de ocorrerem pelo menos $2$ transações duplicadas num dia de operação, $P(X \ge 2)$.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Num lote industrial de $N = 2.000$ próteses ortopédicas destinadas a implantes cirúrgicos, sabe-se que $M = 60$ unidades contêm pequenas imperfeições superficiais de polimento. Uma comissão médica inspeciona uma amostra aleatória de $n = 50$ próteses sem reposição.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Calcule a fração de amostragem $\frac{n}{N}$ e valide a utilização da distribuição Binomial como aproximação ao modelo Hipergeométrico original.</li>
+                            <li>Utilizando a distribuição Binomial aproximada, determine a probabilidade de encontrar no máximo $2$ próteses com imperfeições na amostra, $P(X \le 2)$.</li>
+                            <li>Verifique se os parâmetros da Binomial ajustada cumprem os critérios do Teorema do Limite de Poisson e efetue o cálculo aproximado correspondente a $P(X \le 2)$ via Poisson, comparando analiticamente os resultados obtidos.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Num armazém de exportação em São Tomé existem $N = 10$ sacos de cacau, dos quais $M = 3$ apresentam humidade acima do limite ($X_i = 1$, sucesso no teste de não conformidade) e $N - M = 7$ estão conformes ($X_i = 0$). Um inspetor retira sem reposição uma amostra de $n = 4$ sacos.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Calcule a probabilidade de encontrar exatamente $k = 1$ saco não conforme usando a distribuição hipergeométrica.</li>
+                            <li>Determine o valor esperado $E(X)$ e a variância $\text{Var}(X)$ da amostra hipergeométrica, incluindo o fator de correção para populações finitas.</li>
+                            <li>Se o ensaio fosse uma única prova de Bernoulli com $p = 0{,}3$, quais seriam $E(X)$ e $\text{Var}(X)$?</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Uma central de cadeia de frio nas Neves acompanha o número de inspeções semanais até à primeira ocorrência de falha crítica, modelado por uma distribuição geométrica com probabilidade de falha $p = 0{,}25$ em cada inspeção independente.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Calcule a probabilidade de a primeira falha ocorrer exatamente na $x = 3$-ésima inspeção.</li>
+                            <li>Determine o valor esperado $E(X)$ e a variância $\text{Var}(X)$.</li>
+                            <li>Usando a propriedade da falta de memória, explique o que significa $P(X &gt; k + x \mid X &gt; k) = P(X &gt; x)$ para a gestão preventiva da central.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Num programa municipal em Água Grande:
+
+                    <div class="texto-livreAuto">
+                        <ul class="quadrado">
+                            <li><b>Parte A</b>: Um sorteio de $n = 4$ bolsas de estudo tem atribuição uniforme discreta sobre o conjunto de valores de apoio $\{2, 4, 6, 8\}$ (em milhares de dobras, STN).</li>
+                            <li><b>Parte B</b>: O número de pedidos urgentes de habitação que chegam ao balcão por hora segue uma distribuição de Poisson com taxa média $\lambda = 2$.</li>
+                        </ul>
+                    </div>
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Na Parte A, calcule $E(X)$ e $\text{Var}(X)$ da distribuição uniforme discreta.</li>
+                            <li>Na Parte B, calcule $P(X = 0)$ e $P(X = 2)$ pela f.m.p. de Poisson (use $e^{-2} \approx 0{,}1353$).</li>
+                            <li>Indique a relação teórica entre média e variância na distribuição de Poisson e o que ela implica para o planeamento do atendimento.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Uma agência de comunicação em São Tomé avalia duas métricas:
+
+                    <div class="texto-livreAuto">
+                        <ul class="quadrado">
+                            <li>Em $n = 5$ inserções independentes de um <i>spot</i> educativo, cada ouvinte consultado responde ao apelo com probabilidade $p = 0{,}4$ (modelo binomial).</li>
+                            <li>O número de interações comentadas por minuto num programa de debate segue uma distribuição de Poisson com $\lambda = 1{,}5$ (use $e^{-1{,}5} \approx 0{,}2231$).</li>
+                        </ul>
+                    </div>
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Calcule a probabilidade de obter exatamente $k = 2$ respostas na amostra binomial e indique o sentido da assimetria da distribuição ($p = 0{,}4$).</li>
+                            <li>Calcule $E(X)$ e $\text{Var}(X)$ da variável binomial.</li>
+                            <li>Calcule a probabilidade de ocorrer exatamente $k = 1$ interação por minuto no modelo de Poisson.</li>
+                        </ol>
+                    </div>
+                </div>
 
             </div>
             <div class="bloco-container">
@@ -5725,6 +5777,12 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
         <section id="distribuicao-continua-de-probabilidade" class="conteudo-seccao" data-grupo="estat2" data-capitulo="20">
             <h2>DISTRIBUIÇÕES CONTÍNUAS DE PROBABILIDADES</h2>
             <div class="texto-livreAuto">
+
+                As <b>distribuições contínuas de probabilidades</b> estendem a modelação estocástica a variáveis aleatórias que assumem valores em intervalos reais — como tempos de vida, medições físicas, taxas de falha ou estatísticas amostrais. Em vez de atribuir probabilidade pontual a cada valor isolado, a distribuição é descrita por uma função densidade de probabilidade (f.d.p.), sendo as probabilidades obtidas por integração ao longo de um intervalo.
+
+                Neste capítulo, apresentam-se os modelos contínuos fundamentais da teoria estatística e da inferência, agrupados por função analítica: o referencial simétrico em sino (<b>Normal</b> e <b>Normal Padronizada</b>), a modelação de durações e intervalos até falhas com falta de memória (<b>Exponencial</b>) e as distribuições derivadas da amostragem normal para estimação e testes de hipóteses (<b>Qui-Quadrado</b>, <b>$t$ de Student</b> e <b>$F$ de Snedecor</b>).
+
+                Ao longo das secções seguintes, cada modelo é formalizado com a respetiva f.d.p., propriedades geométricas e momentos principais, destacando-se as relações de padronização, independência e convergência assintótica que sustentam a análise inferencial.
 
                 <div class="texto-livreAuto">
                     <h2>A Distribuição Normal (Gaussiana) e Derivações</h2>
@@ -5950,6 +6008,304 @@ cat("Mediana (Q2):", round(mediana, 4), "dias\n")
                             </div>
                         </li>
                     </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>APROXIMAÇÕES DAS DISTRIBUIÇÕES DISCRETAS PELAS CONTÍNUAS</h2>
+                </div>
+
+                Na Teoria das Probabilidades e na Inferência Estatística, o estudo de variáveis aleatórias discretas (como as distribuições Binomial e de Poisson) enfrenta limitações computacionais e analíticas quando o número de ensaios $n$ ou o parâmetro de intensidade $\lambda$ assume valores elevados. Nesses cenários, o cálculo direto de probabilidades acumuladas envolve o somatório de centenas ou milhares de termos combinatórios e potências elevadas, tornando os cálculos manuais inviáveis e os cálculos computacionais suscetíveis a erros de precisão ou ordenamento numérico.
+
+                Para ultrapassar esta complexidade, recorre-se a teoremas de aproximação assintótica contínua, nos quais uma variável aleatória discreta é aproximada por uma variável aleatória contínua — em particular, a <b>Distribuição Normal</b> $\mathcal{N}(\mu, \sigma^2)$. A transição de um suporte discreto para a reta real contínua requer o recurso a ferramentas teóricas fundamentais, como o <b>Teorema de De Moivre-Laplace</b> (uma forma estocástica primordial do Teorema do Limite Central) e a <b>Correção de Continuidade de Yates</b>.
+
+                A substituição de um modelo discreto por um modelo contínuo normal baseia-se nas seguintes razões chave:
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Eficiência Computacional e Simplificação Analítica</b>: Permite exprimir somatórios de distribuições discretas em termos da função de distribuição acumulada da Normal Padrão $\Phi(z)$, cuja avaliação requer apenas a padronização da variável aleatória.</li>
+                        <li><b>Fundamentação Inferencial (Construção de Intervalos de Confiança e Testes de Hipóteses)</b>: Permite utilizar a distribuição normal padronizada $Z \sim \mathcal{N}(0, 1)$ como variável fulcral para estimar proporções e médias populacionais.</li>
+                        <li><b>Comportamento Simétrico Limite</b>: Pelo Teorema do Limite Central, à medida que $n$ cresce, a soma de variáveis aleatórias independentes e identicamente distribuídas (<i>i.i.d.</i>) de Bernoulli converge em distribuição para a curva de Gauss, assumindo a forma de sino perfeitamente simétrica em torno do valor esperado $\mu = n p$.</li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Aproximação da Distribuição Binomial pela Distribuição Normal</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Modelo Discreto Exato</b>: $X \sim Bin(n, p)$, com valor esperado $E[X] = n p$ e variância $Var(X) = n p (1-p)$.</li>
+                        <li><b>Modelo Contínuo Aproximado</b>: $\tilde{X} \sim \mathcal{N}(\mu = n p,\, \sigma^2 = n p (1-p))$.</li>
+                        <li>
+                            <b>Variável Normal Padronizada</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                Z = \frac{X - n p}{\sqrt{n p (1-p)}} \xrightarrow{d} \mathcal{N}(0, 1) \quad \text{quando } n \to \infty
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Condições Práticas de Validade</b>: A aproximação normal é considerada de elevada precisão quando se verificam simultaneamente:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                n \ge 20, \quad n p \ge 5 \quad \text{e} \quad n(1-p) \ge 5
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h4>Aproximação da Distribuição de Poisson pela Distribuição Normal</h4>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li><b>Modelo Discreto Exato</b>: $Y \sim Poisson(\lambda)$, com $E[Y] = \lambda$ e $Var(Y) = \lambda$.</li>
+                        <li><b>Modelo Contínuo Aproximado</b>: $\tilde{Y} \sim \mathcal{N}(\mu = \lambda,\, \sigma^2 = \lambda)$.</li>
+                        <li>
+                            <b>Variável Normal Padronizada</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                Z = \frac{Y - \lambda}{\sqrt{\lambda}} \xrightarrow{d} \mathcal{N}(0, 1) \quad \text{quando } \lambda \to \infty
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Condição Prática de Validade</b>: A aproximação normal à distribuição de Poisson é satisfatória sempre que o parâmetro de intensidade for elevado: $\lambda &gt; 20$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>4. Teoremas, Lemas e Correção de Continuidade</h2>
+                </div>
+
+                <blockquote>
+                    <b><g>Teorema 1: Teorema de De Moivre-Laplace</g></b>: Seja $X_n$ uma sequência de variáveis aleatórias discretas com distribuição Binomial $Bin(n, p)$, onde $p \in (0, 1)$ é constante. Então, para quaisquer constantes reais $a &lt; b$:
+
+                    <div class="equacao">
+                        \begin{equation}
+                        \lim_{n \to \infty} P\left( a \le \frac{X_n - n p}{\sqrt{n p (1-p)}} \le b \right) = \int_{a}^{b} \frac{1}{\sqrt{2\pi}} e^{-\frac{z^2}{2}} \, dz = \Phi(b) - \Phi(a)
+                        \end{equation}
+                        <span class="rotulo-equacao"></span>
+                    </div>
+                </blockquote>
+
+                <div class="texto-livreAuto">
+                    <h4>Lema: Correção de Continuidade de Yates</h4>
+                </div>
+
+                Como a distribuição discreta atribui massa de probabilidade a pontos isolados sobre os inteiros $x \in \mathbb{Z}$, enquanto a distribuição contínua possui probabilidade pontual nula $P(\tilde{X} = x) = 0$, a aproximação de intervalos discretos por intervalos contínuos exige ajustar os limites do intervalo em $\pm \frac{1}{2}$ (ou $\pm \frac{\Delta}{2}$, para passos discretos $\Delta = 1$).
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Probabilidade Pontual</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P(X = x) \approx P\left( x - 0{,}5 \le \tilde{X} \le x + 0{,}5 \right) = \Phi\left( \frac{x + 0{,}5 - \mu}{\sigma} \right) - \Phi\left( \frac{x - 0{,}5 - \mu}{\sigma} \right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Desigualdades Estritas / Não-Estritas à Esquerda e à Direita</b>:
+                            $P(X \le x) \approx P(\tilde{X} \le x + 0{,}5) = \Phi\left( \frac{x + 0{,}5 - \mu}{\sigma} \right)$;
+                            $P(X &lt; x) = P(X \le x - 1) \approx P(\tilde{X} \le x - 0{,}5) = \Phi\left( \frac{x - 0{,}5 - \mu}{\sigma} \right)$;
+                            $P(X \ge x) \approx P(\tilde{X} \ge x - 0{,}5) = 1 - \Phi\left( \frac{x - 0{,}5 - \mu}{\sigma} \right)$;
+                            $P(X &gt; x) = P(X \ge x + 1) \approx P(\tilde{X} \ge x + 0{,}5) = 1 - \Phi\left( \frac{x + 0{,}5 - \mu}{\sigma} \right)$.
+                        </li>
+                        <li>
+                            <b>Intervalo Fechado</b>:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                P(a \le X \le b) \approx P(a - 0{,}5 \le \tilde{X} \le b + 0{,}5) = \Phi\left( \frac{b + 0{,}5 - \mu}{\sigma} \right) - \Phi\left( \frac{a - 0{,}5 - \mu}{\sigma} \right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>5. Demonstração Matemática Rigorosa</h2>
+                </div>
+
+                <b>Objetivo</b>: Demonstrar que a variável aleatória padronizada $Z_n = \frac{X_n - n p}{\sqrt{n p q}}$ (onde $q = 1-p$) converge em distribuição para $Z \sim \mathcal{N}(0, 1)$, provando que a sua Função Geradora de Momentos (FGM) $M_{Z_n}(t)$ converge para $M_Z(t) = e^{\frac{t^2}{2}}$ quando $n \to \infty$.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Passo 1 — Decomposição em soma de Bernoullis i.i.d.</b>: Seja $X_n = \sum_{i=1}^n Y_i$, em que $Y_1, Y_2, \dots, Y_n$ são variáveis independentes de Bernoulli com $P(Y_i = 1) = p$ e $P(Y_i = 0) = q$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                Z_n = \frac{\sum_{i=1}^n (Y_i - p)}{\sqrt{n p q}} = \sum_{i=1}^n \left( \frac{Y_i - p}{\sqrt{n p q}} \right) = \sum_{i=1}^n W_i
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            onde $W_i = \frac{Y_i - p}{\sqrt{n p q}}$ são variáveis <i>i.i.d.</i>
+                        </li>
+                        <li>
+                            <b>Passo 2 — FGM da variável individual $W_i$</b>: Dado que $Y_i$ toma os valores $1$ (com prob. $p$) e $0$ (com prob. $q$), $E\left[ e^{\frac{t Y_i}{\sqrt{n p q}}} \right] = q \cdot e^0 + p \cdot e^{\frac{t}{\sqrt{n p q}}} = q + p\, e^{\frac{t}{\sqrt{n p q}}}$, logo:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                M_{W_i}(t) = E\left[ e^{t W_i} \right] = e^{-\frac{t p}{\sqrt{n p q}}} \left( q + p \, e^{\frac{t}{\sqrt{n p q}}} \right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Passo 3 — Expansão em Série de Taylor do logaritmo natural</b>: Usando $e^u = 1 + u + \frac{u^2}{2!} + \frac{u^3}{3!} + \mathcal{O}(u^3)$ com $u = \frac{t}{\sqrt{n p q}}$, temos $q + p\, e^u = 1 + p u + \frac{p u^2}{2} + \mathcal{O}(u^3)$. Aplicando $\ln(1 + v) = v - \frac{v^2}{2} + \mathcal{O}(v^3)$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \ln \left( 1 + p u + \frac{p u^2}{2} + \mathcal{O}(u^3) \right) = p u + \frac{p u^2}{2} - \frac{p^2 u^2}{2} + \mathcal{O}(u^3)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Substituindo $u = \frac{t}{\sqrt{n p q}}$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \ln M_{W_i}(t) = -\frac{t p}{\sqrt{n p q}} + \left[ \frac{t p}{\sqrt{n p q}} + \frac{t^2 p (1-p)}{2 n p q} + \mathcal{O}\left(\frac{1}{n^{3/2}}\right) \right] = \frac{t^2}{2n} + \mathcal{O}\left(\frac{1}{n^{3/2}}\right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Passo 4 — FGM da soma $Z_n$ e limite assintótico</b>: Pela independência estocástica das variáveis $W_i$, $M_{Z_n}(t) = \prod_{i=1}^n M_{W_i}(t) = [M_{W_i}(t)]^n$, logo:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \ln M_{Z_n}(t) = n \cdot \ln M_{W_i}(t) = n \left[ \frac{t^2}{2n} + \mathcal{O}\left(\frac{1}{n^{3/2}}\right) \right] = \frac{t^2}{2} + \mathcal{O}\left(\frac{1}{n^{1/2}}\right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Aplicando o limite quando $n \to \infty$: $\lim_{n \to \infty} \ln M_{Z_n}(t) = \frac{t^2}{2} \implies \lim_{n \to \infty} M_{Z_n}(t) = e^{\frac{t^2}{2}}$. Como $e^{\frac{t^2}{2}}$ é a FGM da Normal Padrão $\mathcal{N}(0, 1)$, pelo Teorema de Continuidade de Lévy conclui-se que $Z_n \xrightarrow{d} \mathcal{N}(0, 1)$ $\blacksquare$.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>6. Exemplos Resolvidos com Resolução Computacional em R</h2>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Uma instituição bancária processa semanalmente $n = 400$ pedidos de empréstimo pessoal. Com base no histórico de análise de risco, a probabilidade de aprovação de um pedido é constante e igual a $p = 0{,}60$.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Verifique as condições de validação e determine os parâmetros da aproximação normal ($\mu$, $\sigma^2$ e $\sigma$).</li>
+                            <li>Calcule a probabilidade aproximada de serem aprovados entre $230$ e $255$ pedidos (inclusive), $P(230 \le X \le 255)$, com correção de continuidade.</li>
+                            <li>Repita o cálculo sem correção de continuidade.</li>
+                            <li>Compare ambos os resultados com a probabilidade exata $P_{\text{exato}}(230 \le X \le 255)$, apresentando o erro absoluto e o erro relativo da aproximação corrigida.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Num grande centro hospitalar, o número de admissões diárias de pacientes com episódios de hipertensão aguda segue uma distribuição de Poisson com uma média de $\lambda = 100$ casos por dia.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Verifique a condição de validação ($\lambda > 20$) e determine os parâmetros da aproximação normal ($\mu$ e $\sigma$).</li>
+                            <li>Calcule a probabilidade aproximada de ocorrerem mais de $110$ admissões, $P(Y > 110)$, utilizando a aproximação normal com correção de continuidade.</li>
+                            <li>Compare o resultado com o valor exato de Poisson e calcule o erro absoluto e o erro relativo da aproximação.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Uma corretora de valores mobiliários realiza mensalmente um volume elevado de $n = 900$ operações de <i>trading</i> algorítmico de alta frequência. Sabe-se que a probabilidade de uma operação ser executada com derrapagem de preço (<i>slippage</i> superior ao limite fixado) é de $p = 0{,}15$.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Valide o cumprimento dos critérios para a aproximação da variável Binomial pela distribuição Normal.</li>
+                            <li>Utilizando a distribuição Normal aproximada com a devida correção de continuidade de Yates, determine a probabilidade de ocorrerem no máximo $120$ operações com derrapagem num mês, $P(X \le 120)$.</li>
+                            <li>Calcule a probabilidade de o número de operações com derrapagem se situar entre $125$ e $150$ (inclusive), $P(125 \le X \le 150)$.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Num estudo de vigilância epidemiológica, o número de novos diagnósticos de uma infeção viral crónica registados num estado regional durante um trimestre segue uma distribuição de Poisson com parâmetro $\lambda = 144$ casos.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Identifique os parâmetros $\mu$ e $\sigma$ da distribuição Normal aproximativa.</li>
+                            <li>Determine a probabilidade aproximada (com correção de continuidade) de o número de diagnósticos num trimestre se encontrar estritamente entre $130$ e $160$ casos, isto é, $P(130 &lt; Y &lt; 160)$.</li>
+                            <li>Calcule a probabilidade de se registarem pelo menos $155$ novos diagnósticos num trimestre, $P(Y \ge 155)$.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Numa cooperativa de secagem de cacau no distrito de Caué, o peso líquido dos lotes ensacados segue uma distribuição normal $X \sim N(\mu = 60\text{ kg},\; \sigma^2 = 16\text{ kg}^2)$.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Indique a média, a mediana, a moda, o valor máximo da função densidade $f(\mu)$ e os dois pontos de inflexão da curva.</li>
+                            <li>Calcule o $Z$-score correspondente a um lote de $52\text{ kg}$ e a um lote de $68\text{ kg}$.</li>
+                            <li>Sabendo que $\Phi(2) \approx 0{,}9772$, utilize a relação de simetria $\Phi(-z) = 1 - \Phi(z)$ para determinar a probabilidade de um lote pesar menos de $52\text{ kg}$ e a probabilidade de estar entre $52\text{ kg}$ e $68\text{ kg}$.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: O tempo (em meses) até à próxima falha de um transformador auxiliar de distribuição elétrica na cidade de São Tomé é modelado por uma distribuição exponencial $X \sim \text{Exp}(\lambda = 0{,}2)$.
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Calcule o tempo médio esperado até à falha $E(X)$ e a respetiva variância $\text{Var}(X)$.</li>
+                            <li>Determine a probabilidade de o transformador falhar nos primeiros $5$ meses, $P(X \le 5)$ (use $e^{-1} \approx 0{,}3679$).</li>
+                            <li>Sabendo que o equipamento já operou sem falhar durante $s = 12$ meses, calcule a probabilidade de continuar a funcionar por mais de $t = 5$ meses adicionais, aplicando a propriedade da falta de memória.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Uma equipa de sociólogos em Mé-Zóchi utiliza duas distribuições derivadas da Normal para validar inquéritos domiciliares:
+
+                    <div class="texto-livreAuto">
+                        <ul class="quadrado">
+                            <li>Uma estatística de teste de ajustamento $X = \sum_{i=1}^{10} Z_i^2 \sim \chi^2_{10}$.</li>
+                            <li>Uma variável $T \sim t_{6}$ para inferir sobre a média de despesas familiares com variância populacional desconhecida.</li>
+                        </ul>
+                    </div>
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Para a variável $X \sim \chi^2_{10}$, calcule o valor esperado $E(X)$ e a variância $\text{Var}(X)$.</li>
+                            <li>Para a variável $T \sim t_{6}$, indique o valor esperado $E(T)$ e calcule a variância $\text{Var}(T)$.</li>
+                            <li>Explique o motivo estatístico de a distribuição $t$ de Student possuir caudas mais pesadas do que a normal padronizada $N(0,1)$ e o que acontece quando $\nu \to \infty$.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div id="exemplo-30" class="bloco-exemplo">
+                    <span class="rotulo-exemplo"></span>: Uma agência de comunicação em São Tomé realiza uma Análise de Variância (ANOVA) para comparar a dispersão do tempo médio de visualização diária de três campanhas digitais diferentes. A estatística de teste segue uma distribuição $F$ de Snedecor com $\nu_1 = 2$ graus de liberdade no numerador e $\nu_2 = 12$ graus de liberdade no denominador ($X \sim F_{2, 12}$).
+
+                    <div class="texto-livreAuto">
+                        <ol class="letras-minusculas">
+                            <li>Calcule o valor esperado $E(X)$ da distribuição $F_{2, 12}$ e indique por que razão ele não depende de $\nu_1$.</li>
+                            <li>Indique o suporte e o tipo de assimetria da distribuição $F$ de Snedecor.</li>
+                            <li>Suponha que, numa comparação isolada entre apenas dois formatos de vídeo, se obteve uma estatística $T \sim t_{12}$. Qual é a distribuição exata de $T^2$?</li>
+                        </ol>
+                    </div>
                 </div>
             </div>
         </section>
