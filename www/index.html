@@ -215,7 +215,7 @@
 
             <!-- MENU: MODELOS DE REGRESSÃO (Com Submenus em Cascata) -->
             <div class="dropdown">
-                <a href="#modelos-lineares">Regressão</a>
+                <a href="#modelos-lineares">Regrssão</a>
                 <div class="dropdown-content">
                     <a href="#regressão-linear-simples">Regressão L. Simples</a>
                     <!-- Submenu 2: Teoria da Amostragem -->
@@ -6266,6 +6266,70 @@
                                 \end{equation}
                                 <span class="rotulo-equacao"></span>
                             </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="texto-livreAuto">
+                    <h2>5. Demonstração Matemática Rigorosa</h2>
+                </div>
+
+                <b>Objetivo</b>: Demonstrar que a variável aleatória padronizada $Z_n = \frac{X_n - n p}{\sqrt{n p q}}$ (onde $q = 1-p$) converge em distribuição para $Z \sim \mathcal{N}(0, 1)$, provando que a sua Função Geradora de Momentos (FGM) $M_{Z_n}(t)$ converge para $M_Z(t) = e^{\frac{t^2}{2}}$ quando $n \to \infty$.
+
+                <div class="texto-livreAuto">
+                    <ul class="quadrado">
+                        <li>
+                            <b>Passo 1 — Decomposição em soma de Bernoullis i.i.d.</b>: Seja $X_n = \sum_{i=1}^n Y_i$, em que $Y_1, Y_2, \dots, Y_n$ são variáveis independentes de Bernoulli com $P(Y_i = 1) = p$ e $P(Y_i = 0) = q$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                Z_n = \frac{\sum_{i=1}^n (Y_i - p)}{\sqrt{n p q}} = \sum_{i=1}^n \left( \frac{Y_i - p}{\sqrt{n p q}} \right) = \sum_{i=1}^n W_i
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            onde $W_i = \frac{Y_i - p}{\sqrt{n p q}}$ são variáveis <i>i.i.d.</i>
+                        </li>
+                        <li>
+                            <b>Passo 2 — FGM da variável individual $W_i$</b>: Dado que $Y_i$ toma os valores $1$ (com prob. $p$) e $0$ (com prob. $q$), $E\left[ e^{\frac{t Y_i}{\sqrt{n p q}}} \right] = q \cdot e^0 + p \cdot e^{\frac{t}{\sqrt{n p q}}} = q + p\, e^{\frac{t}{\sqrt{n p q}}}$, logo:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                M_{W_i}(t) = E\left[ e^{t W_i} \right] = e^{-\frac{t p}{\sqrt{n p q}}} \left( q + p \, e^{\frac{t}{\sqrt{n p q}}} \right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Passo 3 — Expansão em Série de Taylor do logaritmo natural</b>: Usando $e^u = 1 + u + \frac{u^2}{2!} + \frac{u^3}{3!} + \mathcal{O}(u^3)$ com $u = \frac{t}{\sqrt{n p q}}$, temos $q + p\, e^u = 1 + p u + \frac{p u^2}{2} + \mathcal{O}(u^3)$. Aplicando $\ln(1 + v) = v - \frac{v^2}{2} + \mathcal{O}(v^3)$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \ln \left( 1 + p u + \frac{p u^2}{2} + \mathcal{O}(u^3) \right) = p u + \frac{p u^2}{2} - \frac{p^2 u^2}{2} + \mathcal{O}(u^3)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Substituindo $u = \frac{t}{\sqrt{n p q}}$:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \ln M_{W_i}(t) = -\frac{t p}{\sqrt{n p q}} + \left[ \frac{t p}{\sqrt{n p q}} + \frac{t^2 p (1-p)}{2 n p q} + \mathcal{O}\left(\frac{1}{n^{3/2}}\right) \right] = \frac{t^2}{2n} + \mathcal{O}\left(\frac{1}{n^{3/2}}\right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Passo 4 — FGM da soma $Z_n$ e limite assintótico</b>: Pela independência estocástica das variáveis $W_i$, $M_{Z_n}(t) = \prod_{i=1}^n M_{W_i}(t) = [M_{W_i}(t)]^n$, logo:
+
+                            <div class="equacao">
+                                \begin{equation}
+                                \ln M_{Z_n}(t) = n \cdot \ln M_{W_i}(t) = n \left[ \frac{t^2}{2n} + \mathcal{O}\left(\frac{1}{n^{3/2}}\right) \right] = \frac{t^2}{2} + \mathcal{O}\left(\frac{1}{n^{1/2}}\right)
+                                \end{equation}
+                                <span class="rotulo-equacao"></span>
+                            </div>
+
+                            Aplicando o limite quando $n \to \infty$: $\lim_{n \to \infty} \ln M_{Z_n}(t) = \frac{t^2}{2} \implies \lim_{n \to \infty} M_{Z_n}(t) = e^{\frac{t^2}{2}}$. Como $e^{\frac{t^2}{2}}$ é a FGM da Normal Padrão $\mathcal{N}(0, 1)$, pelo Teorema de Continuidade de Lévy conclui-se que $Z_n \xrightarrow{d} \mathcal{N}(0, 1)$ $\blacksquare$.
                         </li>
                     </ul>
                 </div>
